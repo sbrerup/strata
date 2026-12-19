@@ -1,0 +1,12 @@
+{
+  "queries": [
+    {"tool":"check_build","summary":true,"expect":{"checked":273,"issues":0}},
+    {"tool":"read_region","changes":true,"expect":{"total":54}},
+    {"tool":"read_region","block":"oak_stairs[facing=west,half=bottom]","expect":{"total":27}},
+    {"tool":"read_region","block":"oak_stairs[facing=east,half=bottom]","expect":{"total":27}},
+    {"tool":"read_region","block":"spruce_stairs","expect":{"total":0}},
+    {"tool":"read_region","block":"oak_slab[type=bottom]","y":8,"expect":{"total":9}},
+    {"tool":"read_region","part":"Roof profile","copies":true,"verify":true,
+     "expect":{"total":8,"pending_updates":0,"exception_count":0}}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Briarwind Mill · Light blue sails",
+  "steps": [
+    {"op":"replace","label":"Upper sail","area":[[-6,25,6],[-1,31,6]],"from":"white_wool","to":"light_blue_wool"},
+    {"op":"replace","label":"Right sail","area":[[0,16,6],[6,21,6]],"from":"white_wool","to":"light_blue_wool"},
+    {"op":"replace","label":"Lower sail","area":[[-9,9,6],[-4,15,6]],"from":"white_wool","to":"light_blue_wool"},
+    {"op":"replace","label":"Left sail","area":[[-16,19,6],[-10,24,6]],"from":"white_wool","to":"light_blue_wool"}
+  ]
+}

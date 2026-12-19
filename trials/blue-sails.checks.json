@@ -1,0 +1,11 @@
+{
+  "queries": [
+    {"tool":"read_region","changes":true,"limit":128},
+    {"tool":"read_region","block":"smooth_quartz","limit":128},
+    {"tool":"read_region","block":"red_wool"},
+    {"tool":"read_region","area":[[-18,7,6],[8,32,6]]},
+    {"tool":"trace_route","start":[-5,6,2],"finish":[-5,11,1]},
+    {"tool":"check_build","summary":true},
+    {"tool":"inspect_project","summary":true}
+  ]
+}

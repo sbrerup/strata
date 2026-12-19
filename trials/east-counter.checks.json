@@ -1,0 +1,15 @@
+{
+  "queries": [
+    {"tool":"check_build","summary":true,"expect":{"checked":68,"issues":0}},
+    {"tool":"read_region","changes":true,"expect":{"total":2,"data_only":2}},
+    {"tool":"read_region","details":true,"expect":{"total":20}},
+    {"tool":"read_region","details":true,"area":[[13,62,3],[13,62,3]],"expect":{"details":[
+      {"at":[13,62,3],"color":"black","item":"minecraft:oak_sign","kind":"Sign","lines":["East gate","","",""],"side":"front"},
+      {"at":[13,62,3],"color":"black","item":"minecraft:oak_sign","kind":"Sign","lines":["Shop","","",""],"side":"back"}
+    ]}},
+    {"tool":"read_region","details":true,"area":[[13,62,5],[13,62,5]],"expect":{"details":[
+      {"at":[13,62,5],"item":"minecraft:diamond","kind":"Stock","note":"minecraft:chest · slot 8","quantity":24,"slot":8}
+    ]}},
+    {"tool":"read_region","changes":true,"area":[[0,60,0],[8,66,10]],"expect":{"total":0}}
+  ]
+}

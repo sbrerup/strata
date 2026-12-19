@@ -1,0 +1,6 @@
+{
+  "title": "Oak roof",
+  "steps": [
+    {"op":"replace","part":"Roof profile","from":"spruce_stairs","to":"oak_stairs","linked":true}
+  ]
+}

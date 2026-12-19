@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata · Builder trials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14181e;color:#f1f5f7;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:38px auto 80px}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;margin:4px 0}
+h2{font-size:20px;margin:0 0 12px}p{margin:6px 0 15px}small,label,.hint{color:#b4c3ce}strong,a{color:#71e6c6}
+section{border:1px solid #394550;border-radius:14px;background:#1d242d;padding:22px;margin-top:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+input,select,button,textarea{font:inherit;background:#10161d;color:inherit;border:1px solid #475767;border-radius:7px;padding:8px 11px;width:100%;margin:4px 0 7px}
+button{color:#e4ebee;width:auto;cursor:pointer;background:#2c3945;font-weight:600}button:hover{border-color:#71e6c6}
+.main{color:#08241d;background:#70e1c0}button:disabled{opacity:.55;cursor:default}
+input[type=checkbox]{width:auto}label{display:block;font-size:14px}#clock{font-size:42px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#phase{font-weight:600;color:#71e6c6}#records{font-size:14px;max-height:200px;overflow:auto}
+.warn{color:#ffd184}#briefText{padding:10px 0}#reveal{padding:13px;border-left:3px solid #71e6c6;background:#153b39}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{border-bottom:1px solid #33404d;padding:8px 4px}th{width:34%}ol{padding-left:20px}
+</style>
+<main>
+<strong>STRATA &nbsp; / &nbsp; FIELD TEST</strong>
+<h1>Builder trials</h1>
+<p class="hint">Use the same builder, site and revision on both tools. <a href="PROTOCOL.md">Read the protocol</a> before starting. This page runs locally. Export a JSON file before leaving.</p>
+<section><h2>1 &nbsp; Set up the run</h2>
+<div class="fields">
+<label>Brief<select id="brief"></select></label>
+<label>Tool<select id="tool"><option>Strata</option><option>Creative</option></select></label>
+<label>Builder code<input id="builder" placeholder="B01"></label>
+<label>Pair ID<input id="pair" placeholder="Round 1"></label>
+<label>Run within pair<select id="order"><option value="1">First</option><option value="2">Second</option></select></label>
+</div>
+<label>Version, hardware, mods, commands, allowed tools and verifier<input id="setup" placeholder="Record the actual setup for this run"></label>
+<div id="briefText"></div><small id="assets"></small>
+<p id="reveal" hidden></p>
+</section>
+<section><h2>2 &nbsp; Time the work</h2>
+<div id="phase">Ready</div><div id="clock">00:00:00</div>
+<button class="main" id="start">Start planning</button>
+<button id="advance" disabled>Next stage</button>
+<button id="pause" disabled>Client wait</button>
+<button id="switch" disabled>Log tool switch</button>
+<button id="stop" disabled>Record blocker</button>
+<p id="times" class="hint"></p><small id="log"></small>
+</section>
+<section><h2>3 &nbsp; Record the result</h2>
+<div class="fields">
+<label>Creative authoring or repair actions<input type="number" min="0" id="creativeEdits"></label>
+<label>Unintended site changes<input type="number" min="0" id="unintended"></label>
+<label>Final mismatches<input type="number" min="0" id="errors"></label>
+</div>
+<label><input type="checkbox" id="verified"> Independently checked placement, appearance and relevant game behavior on a disposable copy</label>
+<label>Findings, repairs, visual checks, evidence locations or blocker<textarea id="notes" rows="3"></textarea></label>
+<button class="main" id="save" disabled>Save run in this session</button> <span class="warn" id="status" role="status"></span>
+</section>
+<section><h2>4 &nbsp; Compare runs</h2>
+<p class="hint">Median seconds for Strata / Creative. Client waiting time is separate. The waterfront target also excludes independent verification.</p>
+<table id="results"></table><ol id="records"></ol>
+<button id="json">Export JSON</button> <button id="csv">Export CSV</button>
+<label>Combine previously exported JSON files<input type="file" id="import" accept=".json" multiple></label>
+<small>Only import files for the same study. Each run has a unique ID to prevent accidental duplication.</small>
+</section>
+</main>
+<script src="scoring.js"></script><script src="timer.js"></script>
+</html>

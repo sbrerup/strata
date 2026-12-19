@@ -1,0 +1,15 @@
+{
+  "title": "Lantern Walk",
+  "steps": [
+    {"op":"generate","kind":"floor","name":"Promenade","area":[[-4,63,-10],[4,63,10]],"variant":1,"material":"stone_bricks","trim":"polished_deepslate"},
+    {"op":"mix","part":"Promenade","from":"stone_bricks","palette":["stone_bricks","mossy_stone_bricks","andesite"],"weights":[12,2,1],"seed":507},
+    {"op":"pattern","origin":[-3,64,-8],"name":"Lantern arch","palette":["chiseled_stone_bricks","stripped_mangrove_log","dark_oak_stairs[half=top,facing=west]","dark_oak_stairs[half=top,facing=east]","lantern[hanging=true]","dark_oak_log[axis=x]","gold_block"],"layers":[["A.....A"],["B.....B"],["B.....B"],["BC.E.DB"],["FFFGFFF"]]},
+    {"op":"copy","part":"Lantern arch","offset":[0,0,4],"count":4,"linked":true},
+    {"op":"draw","block":"dark_oak_fence","area":[[-4,64,-9],[-4,64,9]],"name":"Railing"},
+    {"op":"copy","part":"Railing","origin":[4,64,-9],"linked":true},
+    {"op":"draw","block":"sea_lantern","points":[[-4,64,-10],[4,64,-10],[-4,64,10],[4,64,10]]},
+    {"op":"generate","kind":"roof","name":"Canopy","area":[[-5,69,-10],[5,69,10]],"material":"dark_prismarine_stairs","trim":"dark_oak_log","variant":1},
+    {"op":"draw","block":"spruce_planks","area":[[-4,69,-9],[4,69,9]],"name":"Soffit"},
+    {"op":"route","area":[[-4,63,-10],[4,69,10]],"start":[0,64,-10],"finish":[0,64,10],"doors":false,"ladders":false}
+  ]
+}

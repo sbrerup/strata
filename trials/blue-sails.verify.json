@@ -1,0 +1,13 @@
+{
+  "queries": [
+    {"tool":"check_build","summary":true,"expect":{"checked":9869,"issues":0}},
+    {"tool":"read_region","changes":true,
+     "expect":{"total":75,"transitions":[{"before":"white_wool","after":"light_blue_wool","count":75}]}},
+    {"tool":"read_region","block":"white_wool","expect":{"total":0}},
+    {"tool":"read_region","block":"light_blue_wool","expect":{"total":75}},
+    {"tool":"read_region","block":"smooth_quartz","expect":{"total":21}},
+    {"tool":"read_region","block":"red_wool","expect":{"total":4}},
+    {"tool":"trace_route","start":[-5,6,2],"finish":[-5,11,1],"summary":true,
+     "expect":{"reachable":true,"horizontal":13,"vertical":5,"uncertain":0}}
+  ]
+}

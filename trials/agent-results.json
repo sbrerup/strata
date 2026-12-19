@@ -1,0 +1,648 @@
+{
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 5900X 12-Core Processor",
+    "node": "v26.15.0",
+    "binary": "46ba8fa27811b52ca39a7d88e327777735722d915c9bc318672ac62f669b4249",
+    "baseline": "91aeca6acc2fb9fd850a072930b106bf077075ed4c7be4abc8b2be3cc01f3ca6"
+  },
+  "baseline": {
+    "catalog": {
+      "reply": 9534,
+      "tools": 9
+    },
+    "cottage_index": {
+      "request": 97,
+      "reply": 1544,
+      "text": 676
+    },
+    "cottage_selection": {
+      "request": 107,
+      "reply": 7418,
+      "text": 3440
+    },
+    "cottage_preview": {
+      "request": 211,
+      "reply": 14343,
+      "text": 6794,
+      "runs": 21,
+      "median_ms": 1.485,
+      "p95_ms": 2.352
+    },
+    "cottage_draft": {
+      "request": 150,
+      "reply": 1377,
+      "text": 596
+    },
+    "cottage_flow": {
+      "calls": 3,
+      "request": 458,
+      "reply": 17264,
+      "text": 8066
+    },
+    "viaduct_index": {
+      "request": 97,
+      "reply": 3884,
+      "text": 1803
+    },
+    "viaduct_preview": {
+      "request": 245,
+      "reply": 15379,
+      "text": 7253,
+      "runs": 9,
+      "median_ms": 4.877,
+      "p95_ms": 7.704
+    },
+    "viaduct_draft": {
+      "request": 160,
+      "reply": 3547,
+      "text": 1635
+    },
+    "viaduct_flow": {
+      "calls": 3,
+      "request": 502,
+      "reply": 22810,
+      "text": 10691
+    },
+    "waterfront_index": {
+      "request": 97,
+      "reply": 9936,
+      "text": 4645
+    },
+    "route": {
+      "request": 152,
+      "reply": 679,
+      "text": 271,
+      "runs": 31,
+      "median_ms": 7.678,
+      "p95_ms": 9.567
+    },
+    "waterfront_preview": {
+      "request": 172,
+      "reply": 14429,
+      "text": 6759,
+      "runs": 5,
+      "median_ms": 388.453,
+      "p95_ms": 400.472
+    },
+    "waterfront_draft": {
+      "request": 160,
+      "reply": 10289,
+      "text": 4814
+    },
+    "waterfront_flow": {
+      "calls": 3,
+      "request": 429,
+      "reply": 34654,
+      "text": 16218
+    }
+  },
+  "full": {
+    "catalog": {
+      "reply": 15089,
+      "tools": 13
+    },
+    "cottage_index": {
+      "request": 97,
+      "reply": 1544,
+      "text": 676
+    },
+    "cottage_selection": {
+      "request": 107,
+      "reply": 1350,
+      "text": 585
+    },
+    "cottage_preview": {
+      "request": 211,
+      "reply": 2391,
+      "text": 1071,
+      "runs": 21,
+      "median_ms": 0.848,
+      "p95_ms": 1.372
+    },
+    "cottage_draft": {
+      "request": 150,
+      "reply": 1719,
+      "text": 760
+    },
+    "cottage_flow": {
+      "calls": 3,
+      "request": 458,
+      "reply": 5654,
+      "text": 2507
+    },
+    "viaduct_index": {
+      "request": 97,
+      "reply": 3884,
+      "text": 1803
+    },
+    "viaduct_preview": {
+      "request": 245,
+      "reply": 3289,
+      "text": 1511,
+      "runs": 9,
+      "median_ms": 2.381,
+      "p95_ms": 2.863
+    },
+    "viaduct_draft": {
+      "request": 160,
+      "reply": 4091,
+      "text": 1898
+    },
+    "viaduct_flow": {
+      "calls": 3,
+      "request": 502,
+      "reply": 11264,
+      "text": 5212
+    },
+    "waterfront_index": {
+      "request": 97,
+      "reply": 9936,
+      "text": 4645
+    },
+    "route": {
+      "request": 152,
+      "reply": 749,
+      "text": 304,
+      "runs": 31,
+      "median_ms": 0.2,
+      "p95_ms": 0.292
+    },
+    "waterfront_preview": {
+      "request": 172,
+      "reply": 4189,
+      "text": 1942,
+      "runs": 5,
+      "median_ms": 371.684,
+      "p95_ms": 392.773
+    },
+    "waterfront_draft": {
+      "request": 160,
+      "reply": 10325,
+      "text": 4831
+    },
+    "waterfront_flow": {
+      "calls": 3,
+      "request": 429,
+      "reply": 24450,
+      "text": 11418
+    }
+  },
+  "compact": {
+    "catalog": {
+      "reply": 7392,
+      "tools": 9
+    },
+    "cottage_index": {
+      "request": 111,
+      "reply": 514,
+      "text": 190
+    },
+    "cottage_preview": {
+      "request": 201,
+      "reply": 2381,
+      "text": 1071,
+      "runs": 21,
+      "median_ms": 0.79,
+      "p95_ms": 1.471
+    },
+    "cottage_draft": {
+      "request": 175,
+      "reply": 711,
+      "text": 280
+    },
+    "cottage_flow": {
+      "calls": 3,
+      "request": 487,
+      "reply": 3606,
+      "text": 1541
+    },
+    "cottage_combined": {
+      "calls": 2,
+      "request": 381,
+      "reply": 2505,
+      "text": 1078
+    },
+    "roof_checks_ordinary": {
+      "request": 547,
+      "reply": 11219,
+      "text": 5197,
+      "runs": 15,
+      "median_ms": 0.494,
+      "p95_ms": 0.944
+    },
+    "roof_checks_paged": {
+      "request": 607,
+      "reply": 2449,
+      "text": 1096,
+      "runs": 15,
+      "median_ms": 0.455,
+      "p95_ms": 0.514
+    },
+    "roof_checks_verified": {
+      "request": 752,
+      "reply": 405,
+      "text": 139,
+      "runs": 15,
+      "median_ms": 0.316,
+      "p95_ms": 0.509
+    },
+    "viaduct_index": {
+      "request": 111,
+      "reply": 876,
+      "text": 362
+    },
+    "viaduct_preview": {
+      "request": 245,
+      "reply": 3289,
+      "text": 1511,
+      "runs": 9,
+      "median_ms": 2.101,
+      "p95_ms": 2.311
+    },
+    "viaduct_draft": {
+      "request": 175,
+      "reply": 1083,
+      "text": 457
+    },
+    "viaduct_flow": {
+      "calls": 3,
+      "request": 531,
+      "reply": 5248,
+      "text": 2330
+    },
+    "viaduct_combined": {
+      "calls": 2,
+      "request": 425,
+      "reply": 4225,
+      "text": 1910
+    },
+    "waterfront_index": {
+      "request": 111,
+      "reply": 1186,
+      "text": 481
+    },
+    "route": {
+      "request": 105,
+      "reply": 777,
+      "text": 316,
+      "runs": 31,
+      "median_ms": 0.227,
+      "p95_ms": 0.472
+    },
+    "waterfront_preview": {
+      "request": 172,
+      "reply": 4189,
+      "text": 1942,
+      "runs": 5,
+      "median_ms": 354.828,
+      "p95_ms": 367.33
+    },
+    "waterfront_draft": {
+      "request": 175,
+      "reply": 1397,
+      "text": 578
+    },
+    "waterfront_flow": {
+      "calls": 3,
+      "request": 458,
+      "reply": 6772,
+      "text": 3001
+    },
+    "waterfront_combined": {
+      "calls": 2,
+      "request": 352,
+      "reply": 5915,
+      "text": 2658
+    }
+  },
+  "fresh": {
+    "cottage": {
+      "baseline": {
+        "request": 740,
+        "reply": 27088,
+        "total": 27828,
+        "elapsed_ms": [
+          19.357,
+          18.67,
+          18.921,
+          18.992,
+          19.838,
+          18.004,
+          19.618,
+          18.923,
+          21.034,
+          18.897,
+          20.731,
+          18.794
+        ],
+        "runs": 12,
+        "median_ms": 18.957,
+        "p95_ms": 21.034
+      },
+      "full": {
+        "request": 740,
+        "reply": 21318,
+        "total": 22058,
+        "elapsed_ms": [
+          20.033,
+          21.784,
+          20.203,
+          20.404,
+          19.579,
+          19.621,
+          19.342,
+          18.406,
+          18.103,
+          22.298,
+          18.41,
+          20.458
+        ],
+        "runs": 12,
+        "median_ms": 19.827,
+        "p95_ms": 22.298
+      },
+      "compact": {
+        "request": 783,
+        "reply": 12167,
+        "total": 12950,
+        "elapsed_ms": [
+          17.855,
+          20.551,
+          20.45,
+          17.171,
+          18.997,
+          20.237,
+          19.421,
+          18.675,
+          18.766,
+          20.398,
+          19.489,
+          21.071
+        ],
+        "runs": 12,
+        "median_ms": 19.455,
+        "p95_ms": 21.071
+      }
+    },
+    "viaduct": {
+      "baseline": {
+        "request": 784,
+        "reply": 32634,
+        "total": 33418,
+        "elapsed_ms": [
+          22.815,
+          25.543,
+          25.353,
+          25.204,
+          22.997,
+          25.424,
+          26.794,
+          23.584,
+          24.067,
+          25.2,
+          21.174,
+          23.118
+        ],
+        "runs": 12,
+        "median_ms": 24.633,
+        "p95_ms": 26.794
+      },
+      "full": {
+        "request": 784,
+        "reply": 26928,
+        "total": 27712,
+        "elapsed_ms": [
+          22.543,
+          20.414,
+          22.121,
+          22.226,
+          20.025,
+          20.877,
+          22.055,
+          22.804,
+          24.197,
+          21.256,
+          19.503,
+          19.877
+        ],
+        "runs": 12,
+        "median_ms": 21.655,
+        "p95_ms": 24.197
+      },
+      "compact": {
+        "request": 826,
+        "reply": 14195,
+        "total": 15021,
+        "elapsed_ms": [
+          23.576,
+          21.435,
+          22.267,
+          20.624,
+          23.086,
+          20.057,
+          20.289,
+          20.686,
+          20.464,
+          22.225,
+          25.167,
+          21.373
+        ],
+        "runs": 12,
+        "median_ms": 21.404,
+        "p95_ms": 25.167
+      }
+    },
+    "waterfront": {
+      "baseline": {
+        "request": 711,
+        "reply": 44478,
+        "total": 45189,
+        "elapsed_ms": [
+          362.928,
+          368.076,
+          360.48,
+          357.56,
+          357.724,
+          376.43,
+          377.141,
+          352.419,
+          362.761,
+          378.166,
+          394.729,
+          425.952
+        ],
+        "runs": 12,
+        "median_ms": 365.502,
+        "p95_ms": 425.952
+      },
+      "full": {
+        "request": 711,
+        "reply": 40114,
+        "total": 40825,
+        "elapsed_ms": [
+          487.887,
+          334.093,
+          329.843,
+          337.473,
+          338.507,
+          325.513,
+          357.473,
+          329.044,
+          336.335,
+          324.161,
+          393.101,
+          440.993
+        ],
+        "runs": 12,
+        "median_ms": 336.904,
+        "p95_ms": 487.887
+      },
+      "compact": {
+        "request": 755,
+        "reply": 15105,
+        "total": 15860,
+        "elapsed_ms": [
+          329.044,
+          316.624,
+          315.561,
+          315.575,
+          316.317,
+          333.32,
+          325.713,
+          316.616,
+          307.921,
+          321.559,
+          314.733,
+          433.48
+        ],
+        "runs": 12,
+        "median_ms": 316.62,
+        "p95_ms": 433.48
+      }
+    }
+  },
+  "cli": {
+    "help": {
+      "stdout": 1343,
+      "runs": 15,
+      "median_ms": 16.165,
+      "p95_ms": 18.43
+    },
+    "map": {
+      "stdout": 255,
+      "runs": 15,
+      "median_ms": 15.934,
+      "p95_ms": 19.835
+    },
+    "route": {
+      "stdout": 317,
+      "runs": 15,
+      "median_ms": 34.217,
+      "p95_ms": 39.101
+    },
+    "courtyard": {
+      "individual": {
+        "processes": 32,
+        "stdout": 18795,
+        "runs": 7,
+        "median_ms": 561.568,
+        "p95_ms": 586.171
+      },
+      "grouped": {
+        "processes": 3,
+        "stdout": 13531,
+        "runs": 7,
+        "median_ms": 57.266,
+        "p95_ms": 63.582
+      }
+    }
+  },
+  "visual": {
+    "cottage": {
+      "views": [
+        0,
+        2
+      ],
+      "pixels": [
+        [
+          318,
+          220
+        ],
+        [
+          880,
+          183
+        ]
+      ],
+      "blocks": 273,
+      "png_bytes": 243139,
+      "warnings": [],
+      "hits": 2,
+      "pick": {
+        "request": 138,
+        "reply": 1073,
+        "text": 449,
+        "runs": 15,
+        "median_ms": 0.197,
+        "p95_ms": 0.226
+      }
+    },
+    "mill": {
+      "views": [
+        0,
+        2
+      ],
+      "pixels": [
+        [
+          318,
+          220
+        ],
+        [
+          880,
+          183
+        ]
+      ],
+      "blocks": 9869,
+      "png_bytes": 202126,
+      "warnings": [],
+      "hits": 2,
+      "pick": {
+        "request": 138,
+        "reply": 795,
+        "text": 320,
+        "runs": 15,
+        "median_ms": 2.636,
+        "p95_ms": 4.821
+      }
+    },
+    "waterfront": {
+      "views": [
+        0,
+        2
+      ],
+      "pixels": [
+        [
+          318,
+          220
+        ],
+        [
+          880,
+          183
+        ]
+      ],
+      "blocks": 113149,
+      "png_bytes": 323043,
+      "warnings": [],
+      "hits": 2,
+      "pick": {
+        "request": 138,
+        "reply": 899,
+        "text": 368,
+        "runs": 15,
+        "median_ms": 16.114,
+        "p95_ms": 19.19
+      }
+    }
+  }
+}

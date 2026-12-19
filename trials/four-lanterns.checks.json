@@ -1,0 +1,13 @@
+{
+  "queries": [
+    {"tool":"inspect_project","summary":true},
+    {"tool":"check_build","summary":true},
+    {"tool":"read_region","part":"Lantern arch","copies":true,"verify":true},
+    {"tool":"read_region","changes":true,"limit":1,"transition_limit":64},
+    {"tool":"trace_route","start":[-8,64,0],"finish":[8,64,0],"doors":false,"ladders":false},
+    {"tool":"trace_route","start":[0,64,-8],"finish":[0,64,8],"doors":false,"ladders":false},
+    {"tool":"trace_route","start":[8,64,0],"finish":[-8,64,0],"doors":false,"ladders":false},
+    {"tool":"trace_route","start":[0,64,8],"finish":[0,64,-8],"doors":false,"ladders":false},
+    {"tool":"read_region","area":[[-8,63,-8],[8,71,8]]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "queries": [
+    {"tool":"check_build","summary":true,"expect":{"checked":873,"issues":0}},
+    {"tool":"read_region","changes":true,"expect":{"total":873,"scope":[[-8,63,-8],[8,71,8]]}},
+    {"tool":"read_region","area":[[-8,63,-8],[8,63,8]],"block":"stone","expect":{"total":289}},
+    {"tool":"read_region","area":[[-8,64,0],[8,68,0]],"expect":{"occupied":0}},
+    {"tool":"read_region","area":[[0,64,-8],[0,68,8]],"expect":{"occupied":0}},
+    {"tool":"read_region","block":"lantern[hanging=true]","expect":{"total":16}},
+    {"tool":"read_region","part":"Lantern arch","copies":true,"verify":true,
+     "expect":{"total":3,"pending_updates":0,"exception_count":0}},
+    {"tool":"trace_route","start":[-8,64,0],"finish":[8,64,0],"doors":false,"ladders":false,"summary":true,
+     "expect":{"reachable":true,"horizontal":16,"vertical":0,"uncertain":0}},
+    {"tool":"trace_route","start":[0,64,-8],"finish":[0,64,8],"doors":false,"ladders":false,"summary":true,
+     "expect":{"reachable":true,"horizontal":16,"vertical":0,"uncertain":0}},
+    {"tool":"trace_route","start":[8,64,0],"finish":[-8,64,0],"doors":false,"ladders":false,"summary":true,
+     "expect":{"reachable":true,"horizontal":16,"vertical":0,"uncertain":0}},
+    {"tool":"trace_route","start":[0,64,8],"finish":[0,64,-8],"doors":false,"ladders":false,"summary":true,
+     "expect":{"reachable":true,"horizontal":16,"vertical":0,"uncertain":0}}
+  ]
+}

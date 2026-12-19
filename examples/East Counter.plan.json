@@ -1,0 +1,7 @@
+{
+  "title": "East counter",
+  "steps": [
+    {"op":"detail","at":[13,62,3],"side":"front","line":1,"text":"East gate"},
+    {"op":"detail","at":[13,62,5],"slot":8,"item":"diamond","quantity":24}
+  ]
+}

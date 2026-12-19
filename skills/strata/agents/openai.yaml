@@ -1,0 +1,4 @@
+interface:
+  display_name: "Strata"
+  short_description: "Inspect and edit Minecraft builds in Strata"
+  default_prompt: "Use $strata to inspect my build, preview a linked edit, and check its impact."

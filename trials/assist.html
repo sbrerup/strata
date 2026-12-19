@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata · Assist revision trial</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14191f;color:#eef3f6;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:40px auto 80px}
+h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;margin:4px 0}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:6px 0 14px}small,label,.hint{color:#bbcad5}strong,a,summary{color:#7ce6c8}
+section,details{border:1px solid #3a4855;border-radius:12px;background:#1d252e;padding:20px;margin-top:16px}
+summary,button{cursor:pointer;font-weight:650}li+li{margin-top:8px}ol{padding-left:22px}
+form,fieldset{padding:0;margin:0;border:0;min-width:0}
+.grid,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px 12px}
+input,select,button,textarea{font:inherit;background:#11171f;color:#f0f5f8;border:1px solid #526473;border-radius:6px;padding:8px 10px;width:100%;margin:4px 0 8px}
+label{display:block;font-size:14px}input[type=checkbox]{width:auto;margin-right:8px}
+button{color:#edf4fc;background:#344351;font-weight:650;cursor:pointer;width:auto;font-size:15px}
+button:hover,button:focus{border-color:#71e6c6}.main{color:#08241d;background:#70e1c0}
+button:disabled,fieldset:disabled{opacity:.55;cursor:default}
+#clock{font-size:44px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#request{border-left:3px solid #78e2c2;padding:10px 15px;background:#123937}
+#status,#feedback{color:#ffd184;min-height:1.5em}
+#records,table{font-size:14px}#records{max-height:210px;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid #394550;padding:9px 5px}
+th{width:25%}#combine{max-width:440px}#times{font-variant-numeric:tabular-nums}
+@media(max-width:730px){.grid{display:block}main{margin-top:22px}section{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<strong>STRATA &nbsp; / &nbsp; PAIRED REVISION TRIAL</strong>
+<h1>Does Assist save revision time?</h1>
+<p class="hint">Compare two ways to revise the same build in Strata. This optional timer runs offline. It sends nothing and keeps records only in this tab. Export JSON before leaving.</p>
+<details>
+<summary>Read the trial protocol before starting</summary>
+<ol>
+<li>Take part only by choice. Use a builder code and verifier initials. Keep private prompts, credentials and client data out of notes and shared exports. This trial is separate from the <a href="START.html">Creative comparison</a>.</li>
+<li>Practice on another project first. Give each pair a consecutive round number within its brief. Odd rounds start with manual editing and even rounds start with Assist. Use equal numbers of both orders and rotate brief order across builders. Keep one Assist planner and version per study.</li>
+<li>Match the builder, device, Strata version, Minecraft version, pack, placement tools and settings within a pair. Open a fresh starter for each run. Keep both project copies and evidence separate. Prepare one untouched disposable target per format. Never test on a live build.</li>
+<li><b>Manual</b> uses the normal Strata editor without Assist. <b>Assist</b> uses the built-in panel for the requested change. Record the planner, requests, rejected drafts and any manual fallback. Allow the same normal editor tools in both runs. Exclude macros, scripts, automated solutions and external authoring. Use the local planner to stay offline.</li>
+<li>Reveal the order at the start of revision. Include planning, prompts, model latency, reviews, corrections, approval and undo/redo checks. Transfer covers saving and preparing both reviewed exports. Verification covers reopening the project and independently placing and checking each export. Repair includes all corrections, re-export and rechecks. Pause only for client wait.</li>
+<li>Compare the delivered build with its starter at the same coordinates. Count additions plus replacements once per position. Count removed positions separately. Check block states, intentionally cleared cells and neighboring updates. Check links after reopening the native file. Record unintended edits even if corrected. A zero means the verifier actually checked.</li>
+<li>Keep every attempt, including blocks and incomplete verification. A faster outcome requires matched, independently verified runs, balanced orders and strictly lower Assist medians for revision and total delivery. Both runs must match the measured targets with zero outside edits, unintended changes and final errors. Waterfront also reports attempts under 20 minutes for revision, transfer and repair together. See the <a href="../ROADMAP.md#how-we-will-measure-success">roadmap</a> for the separate release criteria.</li>
+</ol>
+</details>
+<div class="grid">
+<section>
+<h2>1 &nbsp; Match the runs</h2>
+<fieldset id="setupFields">
+<label>Revision brief<select id="brief"></select></label>
+<div class="fields">
+<label>Builder code<input id="builder" placeholder="B01" maxlength="60"></label>
+<label>Round number<input type="number" id="round" value="1" min="1" step="1"></label>
+</div>
+<label>Assist planner and version for this pair<input id="planner" placeholder="Local planner · build number"></label>
+<label>Device, versions, pack, tools and verifier initials<textarea id="setup" rows="2"></textarea></label>
+</fieldset>
+<p id="starter"></p>
+<small>Open a fresh copy. Set the indicated starting selection before revealing the request.</small>
+</section>
+<section>
+<h2>2 &nbsp; Time the revision</h2>
+<strong id="order"></strong>
+<p id="request" hidden></p>
+<div id="phase" aria-live="polite">Ready</div>
+<div id="clock">00:00:00</div>
+<p class="hint" id="times"></p>
+<button class="main" id="start">Reveal request and start</button>
+<button class="main" id="advance" hidden></button>
+<button id="repair" hidden>Start repairs</button>
+<button id="pause" hidden>Client wait</button>
+<button id="block" hidden>Record blocker</button>
+<p id="status" role="status"></p>
+</section>
+</div>
+<section>
+<h2>3 &nbsp; Check delivery</h2>
+<p id="target" class="hint">The verification criteria appear with the request.</p>
+<fieldset id="resultFields" disabled>
+<div class="fields">
+<label>Added + replaced<input type="number" id="changed" min="0"></label>
+<label>Removed cells<input type="number" id="removed" min="0"></label>
+<label>Final blocks<input type="number" id="blocks" min="0"></label>
+<label>Unintended edits<input type="number" id="unintended" min="0"></label>
+<label>Final errors<input type="number" id="errors" min="0"></label>
+<label>Outside edits<input type="number" id="external" min="0"></label>
+</div>
+<label><input type="checkbox" id="native">Checked undo, redo, reopening and retained native links or protections.</label>
+<label><input type="checkbox" id="placed">A verifier independently placed the Axiom and Litematica exports on separate disposable targets.</label>
+<label><input type="checkbox" id="verified">Checked the brief, appearance, coordinates and relevant in-game behavior on both targets.</label>
+<label><input type="checkbox" id="condition">Followed the assigned editing method. Recorded every fallback and tool switch.</label>
+<label>Evidence references, requests, changes, errors, repairs and rechecks or reason for blocking
+<textarea rows="3" id="notes" placeholder="Include both export names and where the verifier kept the comparison records."></textarea></label>
+<button class="main" id="save">Record run</button> <span id="feedback" role="status"></span>
+</fieldset>
+<small>Leave unmeasured counts blank. A missing check or count keeps the comparison open.</small>
+</section>
+<section>
+<h2>4 &nbsp; Compare pairs</h2>
+<p class="hint">Medians in seconds, manual / Assist. Delivery includes verification and repairs. Client wait is separate. Only recorded sessions contribute.</p>
+<table id="results"></table>
+<ol id="records"></ol>
+<button id="download" disabled>Export session JSON</button>
+<label>Combine exports from this study<input type="file" id="combine" accept=".json" multiple></label>
+</section>
+</main>
+<script src="assist.js"></script>
+</body>
+</html>

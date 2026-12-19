@@ -1,0 +1,9 @@
+build*/
+*.user
+.cache/
+
+# Keep the printable tutorial linked from README.md.
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/Strata-Builder-Tutorial.pdf

@@ -1,0 +1,343 @@
+#include "assistlive.h"
+#include "assistread.h"
+#include "editor.h"
+#include "metadata.h"
+#include <QLocalSocket>
+
+namespace assist {
+namespace {
+using Object = QJsonObject;
+constexpr int maxReply = 16 * 1024 * 1024;
+constexpr int timeout = 60000;
+const QStringList editorFlags{"--mcp", "--compact", "--editor"};
+
+QString quotedBinary() {
+    auto path = QCoreApplication::applicationFilePath();
+    return "'" + path.replace("'", "'\\''") + "'";
+}
+
+QByteArray message(const Object &object) {
+    return QJsonDocument(object).toJson(QJsonDocument::Compact) + '\n';
+}
+QString serverId(const QString &code) {
+    static const QRegularExpression format(R"(\A[0-9a-f]{32}\z)");
+    if (!format.match(code).hasMatch())
+        fail("Use the session code from Strata's Local agent dialog.");
+    // Do not put the session credential in a discoverable socket filename.
+    return QString::fromLatin1(
+        QCryptographicHash::hash(code.toLatin1(), QCryptographicHash::Sha256).toHex().left(32));
+}
+QString serverName(const QString &code) {
+    return "strata-" + serverId(code);
+}
+bool sameRevision(const World &a, const World &b) {
+    return a.serial == b.serial && a.revision == b.revision && a.selection == b.selection &&
+           a.title == b.title && a.dataVersion == b.dataVersion && a.author == b.author &&
+           a.description == b.description;
+}
+QByteArray cameraState(const View &v) {
+    QByteArray data;
+    QDataStream out(&data, QIODevice::WriteOnly);
+    out << v.size() << v.devicePixelRatioF() << v.freeCam << v.ortho << v.fieldOfView << v.distance
+        << v.target.x << v.target.y << v.target.z << v.pitch << v.yaw << v.planeAxis << v.depth() << v.cut
+        << v.planeOrigin.y << v.showTerrain << v.night << v.assets.generation;
+    return data;
+}
+} // namespace
+
+Object editorMcpConfig() {
+    Object server{{"command", QCoreApplication::applicationFilePath()},
+                  {"args", QJsonArray::fromStringList(editorFlags)}};
+    return {{"mcpServers", Object{{"strata", server}}}};
+}
+QString editorCodexSetup() {
+    return "codex mcp add strata_editor -- " + quotedBinary() + " " + editorFlags.join(' ');
+}
+QString LocalAgent::inspectCommand() const {
+    if (!active())
+        return {};
+    return quotedBinary() + " --agent --live " + key + " inspect_project '{\"summary\":true}'";
+}
+
+LocalAgent::LocalAgent(Editor &e, QObject *parent) : QObject(parent), editor(e) {
+    session.live = true;
+    session.editorAssets = &editor.assets;
+    session.editorView = [this](const Object &args) { return view(args); };
+    listener.setSocketOptions(QLocalServer::UserAccessOption);
+    listener.setMaxPendingConnections(8);
+    connect(&listener, &QLocalServer::newConnection, this, [this] {
+        while (auto client = listener.nextPendingConnection())
+            connectClient(client);
+    });
+}
+LocalAgent::~LocalAgent() {
+    stop();
+}
+void LocalAgent::start() {
+    if (active())
+        return;
+    key = QUuid::createUuid().toString(QUuid::Id128);
+    if (!listener.listen(serverName(key))) {
+        key.clear();
+        fail("Could not start the local session. " + listener.errorString());
+    }
+    window.invalidate();
+}
+void LocalAgent::stop() {
+    key.clear();
+    invitation.clear();
+    viewId.clear();
+    session.snapshotId.clear();
+    lastReview = {};
+    reviewId.clear();
+    listener.close();
+    for (auto client : std::as_const(clients)) {
+        client->disconnect(this);
+        client->abort();
+        client->deleteLater();
+    }
+    clients.clear();
+    session.clearDraft();
+    session.world = World{};
+}
+QString LocalAgent::invite() {
+    if (!active())
+        fail("Start sharing first.");
+    // The address is public. The random second half grants one exchange for
+    // this document. The actual session key stays out of saved MCP settings.
+    invitation = serverId(key) + "-" + QUuid::createUuid().toString(QUuid::Id128);
+    invited.start();
+    return invitation;
+}
+void LocalAgent::expireSnapshot() {
+    if (session.draft && session.reviewed)
+        lastReview = {{"proposal_id", session.proposalId}, {"outcome", "expired"}};
+    session.clearDraft();
+    session.snapshotId.clear();
+    viewId.clear();
+}
+void LocalAgent::sync() {
+    const auto &w = editor.w;
+    auto modal = QApplication::activeModalWidget();
+    if (w.active || editor.play.active() || !reviewId.isEmpty() ||
+        (modal && modal->objectName() != "assistLocal"))
+        fail("Editor busy. Finish the current stroke, dialog or Play session and retry.");
+    const auto &old = session.world;
+    if (!session.snapshotId.isEmpty() && sameRevision(old, w) && old.chunks == w.chunks &&
+        old.extensions == w.extensions && old.parts == w.parts && old.intent == w.intent &&
+        old.entities == w.entities)
+        return;
+    expireSnapshot();
+    session.world = metadata::snapshot(w);
+    session.world.selection = w.selection;
+    session.world.serial = w.serial;
+    session.world.revision = w.revision;
+    session.snapshotId = metadata::uid();
+}
+
+Object LocalAgent::view(const Object &args) {
+    auto &v = *editor.v;
+    if (args.isEmpty()) {
+        QJsonArray palette;
+        for (auto id : std::as_const(editor.hotbar->items))
+            palette.append(nameOf(id));
+        Object plane{{"axis", QString("xyz").mid(v.planeAxis, 1)}, {"level", v.depth()}};
+        Object state{{"tool", editor.currentToolName()},
+                     {"block", nameOf(v.selected)},
+                     {"hotbar", palette},
+                     {"plane", plane},
+                     {"night", v.night},
+                     {"terrain_visible", v.showTerrain}};
+        if (v.cut)
+            state["cut_y"] = v.planeOrigin.y;
+        if (!lastReview.isEmpty()) {
+            auto result = lastReview;
+            if (result["outcome"] == "applied")
+                result["current_revision"] = reviewRevision == editor.w.revision;
+            state["last_review"] = result;
+        }
+        return state;
+    }
+    if (!v.isVisible() || !v.isValid() || v.dragging)
+        fail("The 3D viewport is unavailable. Use render_view without viewport for a model view.");
+    if (args.value("viewport").toBool()) {
+        // Use the existing clean 3D framebuffer. This excludes Qt widgets,
+        // overlays, the OS desktop and other applications.
+        auto image = v.renderImage();
+        if (image.width() > 1280 || image.height() > 900)
+            image = image.scaled(1280, 900, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        Object result{{"viewport", true}};
+        attachImage(result, image);
+        imageSize = image.size();
+        camera = cameraState(v);
+        viewId = QUuid::createUuid().toString(QUuid::Id128);
+        result["view_id"] = viewId;
+        return result;
+    }
+    if (viewId.isEmpty() || args["view_id"] != viewId || camera != cameraState(v))
+        fail("The editor view changed or expired. Request render_view with viewport=true again.");
+    QJsonArray cells;
+    for (auto item : args["pixels"].toArray()) {
+        const auto pixel = item.toArray();
+        int x = pixel.at(0).toInt(), y = pixel.at(1).toInt();
+        if (x >= imageSize.width() || y >= imageSize.height())
+            fail(QString("Pixel outside the %1×%2 viewport PNG.")
+                     .arg(imageSize.width())
+                     .arg(imageSize.height()));
+        // The image may be scaled and the framebuffer may be HiDPI. The
+        // native ray picker uses logical widget coordinates and pixel centers.
+        QPoint screen(int((x + .5) * v.width() / imageSize.width()),
+                      int((y + .5) * v.height() / imageSize.height()));
+        auto hit = v.trace(screen);
+        Object result;
+        if (hit.found) {
+            Object query{{"points", QJsonArray{point(hit.p)}}, {"design_only", !v.showTerrain}};
+            result = readRegion(session.world, {}, query)["cells"].toArray().first().toObject();
+            result["normal"] = point(hit.n);
+        } else if (hit.valid)
+            result["plane"] = point(hit.p);
+        result["pixel"] = pixel;
+        cells.append(result);
+    }
+    return {{"cells", cells}};
+}
+void LocalAgent::invalidateIfChanged() {
+    if (!session.snapshotId.isEmpty() && !sameRevision(session.world, editor.w))
+        expireSnapshot();
+}
+bool LocalAgent::ready() const {
+    return active() && session.reviewed && session.draft && sameRevision(session.world, editor.w);
+}
+Object LocalAgent::takeProposal() {
+    sync();
+    if (!ready())
+        fail("This proposal expired. Ask the agent to preview the current project again.");
+    auto plan = session.draft->plan;
+    reviewId = session.proposalId;
+    session.clearDraft();
+    return plan;
+}
+void LocalAgent::finishReview(const Preview *applied, bool revised) {
+    if (reviewId.isEmpty())
+        return;
+    // Report what the builder actually accepted, including a partial or
+    // refined proposal. Keep neither the draft nor any private review text.
+    lastReview = {{"proposal_id", reviewId}, {"outcome", applied ? "applied" : "not_applied"}};
+    reviewId.clear();
+    if (!applied)
+        return;
+    reviewRevision = editor.w.revision;
+    lastReview["revised"] = revised;
+    lastReview["steps"] = applied->plan["steps"].toArray().size();
+    for (auto k : {"added", "removed", "replaced", "blocks"})
+        lastReview[k] = applied->report[k];
+    if (applied->report.contains("data_only"))
+        lastReview["data_only"] = applied->report["data_only"];
+}
+void LocalAgent::connectClient(QLocalSocket *client) {
+    if (!active() || clients.size() >= 8) {
+        client->abort();
+        client->deleteLater();
+        return;
+    }
+    client->setReadBufferSize(maxRequest + 1);
+    clients.insert(client);
+    connect(client, &QLocalSocket::disconnected, this, [this, client] {
+        clients.remove(client);
+        client->deleteLater();
+    });
+    connect(client, &QLocalSocket::readyRead, this, [this, client] { receive(client); });
+    QTimer::singleShot(timeout, client, &QLocalSocket::abort);
+    receive(client);
+}
+void LocalAgent::receive(QLocalSocket *client) {
+    if (!active() || client->property("replied").toBool())
+        return;
+    if (!client->canReadLine()) {
+        if (client->bytesAvailable() > maxRequest)
+            client->abort();
+        return;
+    }
+    client->setProperty("replied", true);
+    QByteArray reply;
+    auto previous = session.proposalId;
+    bool before = session.reviewed;
+    try {
+        auto body = client->readLine(maxRequest + 1);
+        auto request = QJsonDocument::fromJson(body).object();
+        if (!body.endsWith('\n'))
+            fail("Invalid local session request.");
+        const bool pairing = request.size() == 1 && request.contains("pair");
+        if (pairing) {
+            if (invitation.isEmpty() || request["pair"] != invitation || invited.elapsed() >= 120000)
+                fail("Pairing code expired or already used. Copy a fresh code in the Local agent dialog.");
+        } else if (request.value("code") != key || !request.value("arguments").isObject())
+            fail("Invalid local session request.");
+        if (!window.isValid() || window.elapsed() >= 1000) {
+            window.start();
+            calls = 0;
+        }
+        if (++calls > 120)
+            fail("Too many tool calls. Retry in a second.");
+        sync();
+        Object result;
+        if (pairing) {
+            result["project"] = session.call("inspect_project", {{"summary", true}});
+            result["session"] = key;
+            invitation.clear();
+        } else
+            result = session.call(request.value("name").toString(), request.value("arguments").toObject());
+        reply = message({{"result", result}});
+        if (reply.size() > maxReply)
+            fail("Result exceeds 16 MiB. Choose a smaller region.");
+    } catch (const std::exception &ex) {
+        reply = message({{"error", QString::fromUtf8(ex.what())}});
+    }
+    client->write(reply);
+    client->disconnectFromServer();
+    if (changed && (previous != session.proposalId || before != session.reviewed))
+        changed();
+}
+
+static Object sendLocal(const QString &address, const Object &request) {
+    auto bytes = message(request);
+    if (bytes.size() > maxRequest)
+        fail("Request exceeds one MiB.");
+    QLocalSocket socket;
+    socket.setReadBufferSize(maxReply + 1);
+    socket.connectToServer(address);
+    if (!socket.waitForConnected(3000))
+        fail("No active local agent session. Check the Local agent dialog in Strata.");
+    if (socket.write(bytes) != bytes.size())
+        fail("Could not send this request to Strata.");
+    QElapsedTimer timer;
+    timer.start();
+    while (!socket.canReadLine() && socket.bytesAvailable() <= maxReply && timer.elapsed() < timeout) {
+        if (!socket.waitForReadyRead(qMax(1, timeout - int(timer.elapsed()))))
+            break;
+    }
+    if (!socket.canReadLine() || socket.bytesAvailable() > maxReply)
+        fail("Local editor did not return a complete response. Check the session and inspect before "
+             "retrying.");
+    auto response = QJsonDocument::fromJson(socket.readLine()).object();
+    if (!response.value("result").isObject())
+        fail(response.value("error").toString("Invalid local response."));
+    return response.value("result").toObject();
+}
+Object pairEditor(const QString &invitation, QString &sessionKey) {
+    static const QRegularExpression format(R"(\A[0-9a-f]{32}-[0-9a-f]{32}\z)");
+    if (!format.match(invitation).hasMatch())
+        fail("Use Copy pairing code in Strata’s Local agent dialog.");
+    auto result = sendLocal("strata-" + invitation.left(32), {{"pair", invitation}});
+    auto key = result["session"].toString();
+    if (serverId(key) != invitation.left(32) || !result["project"].isObject())
+        fail("Invalid reply from the local editor.");
+    sessionKey = key;
+    return result["project"].toObject();
+}
+Object callLive(const QString &code, const QString &name, const Object &args) {
+    if (toolInfo(name, true).isEmpty())
+        fail("Unknown or unavailable tool. Only the builder can apply a live proposal.");
+    return sendLocal(serverName(code), {{"code", code}, {"name", name}, {"arguments", args}});
+}
+} // namespace assist
