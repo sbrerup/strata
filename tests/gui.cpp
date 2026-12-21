@@ -109,7 +109,7 @@ void furnishedShop(Editor &e) {
     view.night = false;
     QTemporaryDir tmp;
     QString pack = tmp.filePath("local.zip");
-    auto archive = zip_open(QFile::encodeName(pack), ZIP_CREATE, nullptr);
+    auto archive = zip_open(pack.toUtf8(), ZIP_CREATE, nullptr);
     check(archive, "create local pack");
     QByteArray data;
     QBuffer buffer(&data);
@@ -181,7 +181,23 @@ void furnishedShop(Editor &e) {
 }
 } // namespace
 
+namespace {
+// Exercise real layouts (including their smaller variants) without flashing
+// a procession of windows on the desktop or changing the user's settings. On
+// Windows, closing a visible one also hands the keyboard to another program.
+struct HiddenDialogs : QObject {
+    bool eventFilter(QObject *obj, QEvent *event) override {
+        if (event->type() == QEvent::Polish)
+            if (auto dialog = qobject_cast<QDialog *>(obj))
+                dialog->setAttribute(Qt::WA_DontShowOnScreen);
+        return false;
+    }
+};
+} // namespace
+
 int guiChecks(Editor &e) {
+    HiddenDialogs guard;
+    qApp->installEventFilter(&guard);
     // This test window never maps to the user's desktop.
     QT_WARNING_PUSH
     QT_WARNING_DISABLE_DEPRECATED

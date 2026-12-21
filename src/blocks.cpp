@@ -4,17 +4,39 @@
 #include "placement.h"
 #include "player.h"
 #include <glm/gtc/matrix_transform.hpp>
+#ifdef Q_OS_WIN
+// Launchers keep their files in the roaming profile on Windows.
+static QString roaming(const QString &name) {
+    const auto fallback = QDir::homePath() + "/AppData/Roaming";
+    return QDir::fromNativeSeparators(qEnvironmentVariable("APPDATA", fallback)) + "/" + name;
+}
+QString prism() {
+    return roaming("PrismLauncher");
+}
+static QString minecraft() {
+    return roaming(".minecraft");
+}
+#else
 QString prism() {
     return QDir::homePath() + "/.local/share/PrismLauncher";
 }
+static QString minecraft() {
+    return QDir::homePath() + "/.minecraft";
+}
+#endif
 QString instanceDir() {
     QDir dir(prism() + "/instances");
-    for (auto d : dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Time)) {
-        auto path = dir.filePath(d + "/minecraft");
-        if (QDir(path + "/config/axiom").exists() || QDir(path + "/schematics").exists())
-            return path;
-    }
-    return QDir::homePath() + "/.minecraft";
+    QString newest;
+    for (auto d : dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Time))
+        for (auto game : {"/minecraft", "/.minecraft"}) {
+            auto path = dir.filePath(d + game);
+            if (QDir(path + "/config/axiom").exists() || QDir(path + "/schematics").exists())
+                return path;
+            if (newest.isEmpty() && QDir(path).exists())
+                newest = path;
+        }
+    // Neither mod has run yet. Use an installation that exists.
+    return newest.isEmpty() || QDir(minecraft()).exists() ? minecraft() : newest;
 }
 QString pretty(Id id) {
     auto words = base(nameOf(id)).section(':', -1).split('_');
@@ -26,15 +48,14 @@ QString pretty(Id id) {
 Assets::Assets() {
     QStringList paths;
     paths << qEnvironmentVariable("STRATA_CLIENT");
-    for (QString root :
-         {prism() + "/libraries/com/mojang/minecraft", QDir::homePath() + "/.minecraft/versions"}) {
+    for (QString root : {prism() + "/libraries/com/mojang/minecraft", minecraft() + "/versions"}) {
         QDir dir(root);
         for (auto d : dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Time))
             paths << dir.filePath(d + "/minecraft-" + d + "-client.jar")
                   << dir.filePath(d + "/" + d + ".jar");
     }
     for (auto path : paths)
-        if (!path.isEmpty() && (jar = zip_open(QFile::encodeName(path), ZIP_RDONLY, nullptr)))
+        if (!path.isEmpty() && (jar = zip_open(path.toUtf8(), ZIP_RDONLY, nullptr)))
             break;
     version = json("version.json")["id"].toString();
     registry = blockRegistry();
@@ -71,7 +92,7 @@ void Assets::setPack(const QString &path) {
         if (!source.open(QIODevice::ReadOnly) || !sha.addData(&source))
             fail("Cannot read the resource pack.");
         digest = QString::fromLatin1(sha.result().toHex());
-        next = zip_open(QFile::encodeName(path), ZIP_RDONLY, nullptr);
+        next = zip_open(path.toUtf8(), ZIP_RDONLY, nullptr);
         if (!next || zip_name_locate(next, "pack.mcmeta", 0) < 0) {
             if (next)
                 zip_close(next);

@@ -239,6 +239,7 @@ void modelingChecks(Editor &);
 void detailPanelChecks(Editor &);
 void inspectorChecks(Editor &);
 void editorSafetyChecks(Editor &);
+void recoveryChecks(Editor &);
 void testPlayer();
 void testBuildPlacement();
 void testBuildInventory(Editor &);
@@ -279,6 +280,7 @@ int editorChecks() {
         siteChecks(e);
         modelingChecks(e);
         editorSafetyChecks(e);
+        recoveryChecks(e);
         paletteChecks(e);
         QTemporaryDir dir;
         check(dir.isValid(), "temporary directory");

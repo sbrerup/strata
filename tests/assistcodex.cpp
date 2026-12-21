@@ -12,14 +12,29 @@ struct LoginCapture : QTextBrowser {
     QUrl received;
     void doSetSource(const QUrl &url, QTextDocument::ResourceType) override { received = url; }
 };
+
+// Windows cannot run a script directly. npm installs codex as a command file too.
+QFileInfo server(const QString &fixture, [[maybe_unused]] const QString &node,
+                 [[maybe_unused]] const QTemporaryDir &home) {
+#ifdef Q_OS_WIN
+    QFile wrapper(home.filePath("codex.cmd"));
+    expect(QFileInfo(node).isExecutable() && wrapper.open(QIODevice::WriteOnly), "command wrapper");
+    wrapper.write(QString("@\"%1\" \"%2\" %*\r\n")
+                      .arg(QDir::toNativeSeparators(node), QDir::toNativeSeparators(fixture))
+                      .toUtf8());
+    return QFileInfo(wrapper.fileName());
+#else
+    return QFileInfo(fixture);
+#endif
+}
 } // namespace
 
-int codexChecks(const QString &fixture) {
+int codexChecks(const QString &fixture, const QString &node) {
     try {
         QTemporaryDir home;
-        const QFileInfo program(fixture);
-        expect(home.isValid() && program.isExecutable() && program.fileName() == "codexfixture.js",
-               "missing test server");
+        expect(home.isValid() && QFileInfo(fixture).fileName() == "codexfixture.js", "missing test server");
+        const auto program = server(fixture, node, home);
+        expect(program.isExecutable(), "missing test server");
         const auto log = home.filePath("calls");
         qputenv("HOME", home.path().toUtf8());
         qputenv("CODEX_HOME", home.path().toUtf8());

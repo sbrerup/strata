@@ -74,7 +74,7 @@ QIcon icon(QString name, QString color) {
 }
 QString style() {
     return R"(
-QWidget{color:#e0e5eb;font-size:13px;font-family:"Adwaita Sans","Noto Sans";}
+QWidget{color:#e0e5eb;font-size:13px;font-family:"Adwaita Sans","Noto Sans","Segoe UI";}
 QMainWindow,QDialog,QMessageBox,#root,#rail,#side,#toolarea,QMenuBar{background:#1b1e24;}
 #header,#bottom{background:#181b20;}
 #divider{background:#31353c;}

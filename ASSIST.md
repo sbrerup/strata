@@ -1,6 +1,6 @@
 # Strata Assist
 
-Press **Ctrl+K** or choose **Plan → Strata Assist**. Codex is selected by default. Opening Assist starts no sign-in and sends no project data.
+Press **Ctrl+K** or choose **Plan → Strata Assist**. Codex is selected by default. Opening Assist starts no sign-in and sends no project data. To work with Claude on a Claude subscription, [connect Claude Code](MCP.md#set-up-mcp-once) through **Plan → Local agent…** instead.
 
 ## Connect Codex
 
@@ -20,7 +20,7 @@ Each request starts a temporary, read-only Codex session with built-in tools and
 **Setup and troubleshooting**
 
 - Strata looks for the `codex` executable on your PATH, then checks `/usr/lib/chatgpt/resources/codex` on Linux. Set `STRATA_CODEX_BIN` to an absolute executable path if needed. The [Codex CLI](https://learn.chatgpt.com/docs/cli) is installed separately.
-- If **Connect Codex** reports a read-only profile, launch Strata from your desktop and check that Codex can write to `CODEX_HOME` (usually `~/.codex`). You can select and copy the error under the Assist button.
+- If **Connect Codex** reports a read-only profile, launch Strata from your desktop and check that Codex can write to `CODEX_HOME` (usually `~/.codex`, or `%USERPROFILE%\.codex` on Windows). You can select and copy the error under the Assist button.
 - If Codex uses an API key, Strata stops before sending. Use the ChatGPT sign-in in Codex and reconnect when ready. This can affect other apps sharing that Codex profile. **Custom endpoint** is a separate choice.
 - Strata briefly waits if Codex is still looking up your workspace. If the account or workspace changes, reconnect and review the destination. If you hit a usage limit, check your Codex plan. Strata never retries through a paid API key.
 - The integration requires a Codex app server with isolated dynamic tools. This feature is experimental. If the server cannot confirm isolation, Strata stops before sharing project data. Update the Codex installation and try again.

@@ -1,6 +1,6 @@
 # Strata 2.0 preview · Builder tutorial
 
-Launch `./build/strata` from the project folder. Choose **Help → Builder tutorial** to follow these steps beside the model. Click a picture in the panel to enlarge it. Choose a lesson from the dropdown or use **Next step** to move on. You can close the panel and return to the same step during this session.
+Open **Strata** from the Start menu or launch `./build/strata` from the project folder. Choose **Help → Builder tutorial** to follow these steps beside the model. Click a picture in the panel to enlarge it. Choose a lesson from the dropdown or use **Next step** to move on. You can close the panel and return to the same step during this session.
 
 Each lesson starts a new project or opens an example. Save any work you want to keep first. For a first build, start with the room. To practice a specific task, jump to the [linked roof](#change-a-linked-roof), [furnished shop](#revise-a-furnished-shop) or [route check](#check-a-route).
 

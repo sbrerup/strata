@@ -278,7 +278,7 @@ QImage Builder::text(const Tag &data, bool sign, bool hanging) {
                   sign ? (hanging ? 52 : 48) : rows.size() * step + 2, QImage::Format_ARGB32_Premultiplied);
     canvas.fill(sign ? 0u : unsigned(data.value("background", 0x40000000)));
     QPainter painter(&canvas);
-    QFont alt("monospace");
+    QFont alt(QStringList{"monospace", "Consolas"});
     alt.setPixelSize(8);
     painter.setFont(alt);
     int top = sign ? (canvas.height() - 40) / 2 + 1 : 1;

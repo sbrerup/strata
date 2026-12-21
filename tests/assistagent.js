@@ -50,6 +50,14 @@ function verify(proc,cmd,error) {
   return JSON.parse(proc.stdout);
 }
 async function cli() {
+  if (process.platform === "win32") {
+    // PowerShell waits only for console programs. A library can ask for a windowed one.
+    const program = fs.readFileSync(binary);
+    assert.equal(program.readUInt16LE(program.readUInt32LE(0x3c) + 0x5c),3,"console program");
+    // Windows PowerShell passes {"summary":true} like this.
+    const failed = spawnSync(binary,["--agent","inspect_project","{summary:true}"],{env,encoding:"utf8"});
+    assert.match(failed.stderr,/PowerShell removes double quotes/);
+  }
   const help = agent([]);
   assert(size(help) < 1400);
   const top = spawnSync(binary, ["--help","render_view","draw"], {env,encoding:"utf8",timeout:10000});
@@ -67,6 +75,10 @@ async function cli() {
   assert.equal(agent([cottage]).blocks, 273);
   assert.equal((await pipe([cottage,"read_region"],json(roof))).occupied,7);
   assert.equal((await pipe([cottage]," ".repeat(600000)+json({steps:[replace]}))).report.replaced,54);
+  // Windows PowerShell saves redirected output as UTF-16.
+  fs.writeFileSync(output("utf16.json"),"\uFEFF" + json({steps:[replace]}),"utf16le");
+  assert.equal(agent([cottage,"@" + output("utf16.json")]).report.replaced,54);
+  fs.unlinkSync(output("utf16.json"));
   await pipe([],"[".repeat(1024*1024+1),/MiB/);
   await pipe(["lookup_blocks"],"{",/Invalid JSON/);
   agent(["lookup_blocks","[]"], {error:/object/});
@@ -338,7 +350,7 @@ function court() {
   assert.deepEqual(combined.results,results);
   assert.deepEqual(combined.view.views,[0,"south"]);
   assert.equal(combined.review_token,preview.review_token);
-  assert.equal(combined.png,image);
+  assert.equal(path.normalize(combined.png),image);
   assert(fs.statSync(image).size>1000);
   agent(["@"+plan,"--checks",{"queries":[{"tool":"apply_proposal"}]}],{error:/tool/});
   agent(["@"+plan,"--checks","@"+plan],{error:/only queries/});
@@ -808,7 +820,7 @@ function exportsFromDraft() {
     const preview = agent([...args,"--png",png]);
     const {review_token,export:delivery} = preview;
     assert(delivery.roundtrip_verified && !preview.saved && delivery.format===format && delivery.thumbnail);
-    assert.equal(preview.png,png);
+    assert.equal(path.normalize(preview.png),png);
     const image = fs.readFileSync(png);
     assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[512,512]);
     agent([...args,"--png",png],{error:/new .png/});

@@ -7,16 +7,6 @@
 #include <iostream>
 
 namespace {
-// Exercise real layouts (including their smaller variants) without flashing
-// a procession of windows on the desktop or changing the user's settings.
-struct HiddenDialogs : QObject {
-    bool eventFilter(QObject *obj, QEvent *event) override {
-        if (event->type() == QEvent::Polish)
-            if (auto dialog = qobject_cast<QDialog *>(obj))
-                dialog->setAttribute(Qt::WA_DontShowOnScreen);
-        return false;
-    }
-};
 void require(bool ok, const QString &what) {
     if (!ok)
         fail("UX check failed · " + what);
@@ -24,8 +14,6 @@ void require(bool ok, const QString &what) {
 } // namespace
 
 void uxChecks(Editor &e) {
-    HiddenDialogs guard;
-    qApp->installEventFilter(&guard);
     QDir dir("build/ux");
     require(dir.mkpath("."), "screenshot directory");
     const auto requested = e.size();
@@ -369,6 +357,15 @@ void uxChecks(Editor &e) {
             e.load(loadFile(":/examples/Furnished Shop.strata"));
         dialog(item.toLower().replace(' ', '-').remove(','), [&] { (*action)->trigger(); });
     }
+    QTemporaryDir leftovers;
+    auto project = loadFile(":/examples/Gabled Cottage.strata");
+    project.title = "West entrance and " + QString(60, 'W');
+    project.extensions["Recovery"]["Path"] =
+        leftovers.filePath("A client folder with a long name/Phase two/West entrance.strata");
+    writeFile(project, leftovers.filePath("copy.strata"), project.bounds());
+    e.recovery = std::make_unique<Recovery>(e, leftovers.path());
+    dialog("recovery", [&] { e.recovery->offer(); });
+    e.recovery.reset();
     require(problems.isEmpty(), problems.join("\n"));
     std::cout << "UX checks passed · " << captures.size() << " views, " << dialogs
               << " dialogs, compact layout, tools and placement\n";

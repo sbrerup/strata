@@ -31,6 +31,7 @@ Object help(const QString &name) {
                 {"limits", "Up to 64 transitions and eight sample locations. File inputs only."}};
     if (name == "live")
         return {{"start", "Plan → Local agent… → Start sharing. Keep CODE private."},
+                {"claude_setup", editorClaudeSetup()},
                 {"codex_setup", editorCodexSetup()},
                 {"mcp_config", editorMcpConfig()},
                 {"pair", "After setup call connect_editor with pairing_code from Copy pairing code."},
@@ -125,33 +126,36 @@ Object parse(const QString &value) {
     if (value.isEmpty())
         return {};
     QByteArray bytes;
-    if (value == "-" || value.startsWith('@')) {
-        QFile file;
-        if (value == "-") {
-            if (!file.open(stdin, QIODevice::ReadOnly))
-                fail("Cannot read stdin.");
-        } else {
-            file.setFileName(value.mid(1));
-            if (!QFileInfo(file).isFile() || !file.open(QIODevice::ReadOnly))
-                fail("Choose a readable JSON file.");
-        }
-        // A pipe can return a short read at any byte boundary.
-        while (bytes.size() <= maxRequest) {
-            auto chunk = file.read(maxRequest + 1 - bytes.size());
-            if (file.error() != QFileDevice::NoError)
-                fail("Cannot read JSON input. " + file.errorString());
-            if (chunk.isEmpty())
-                break;
-            bytes += chunk;
-        }
+    if (value == "-") {
+        // QFile reports the end of a pipe as an error on Windows.
+        bytes.resize(maxRequest + 1);
+        bytes.truncate(std::fread(bytes.data(), 1, bytes.size(), stdin));
+        if (std::ferror(stdin))
+            fail("Cannot read stdin.");
+    } else if (value.startsWith('@')) {
+        QFile file(value.mid(1));
+        if (!QFileInfo(file).isFile() || !file.open(QIODevice::ReadOnly))
+            fail("Choose a readable JSON file.");
+        bytes = file.read(maxRequest + 1);
+        if (file.error() != QFileDevice::NoError)
+            fail("Cannot read JSON input. " + file.errorString());
     } else
         bytes = value.toUtf8();
     if (bytes.size() > maxRequest)
         fail("JSON exceeds one MiB.");
+    bytes = utf8(bytes);
     QJsonParseError error;
     auto doc = QJsonDocument::fromJson(bytes, &error);
-    if (doc.isNull())
-        fail(QString("Invalid JSON at byte %1: %2").arg(error.offset).arg(error.errorString()));
+    if (doc.isNull()) {
+        auto reason = QString("Invalid JSON at byte %1: %2").arg(error.offset).arg(error.errorString());
+#ifdef Q_OS_WIN
+        // Windows PowerShell drops the double quotes inside an argument.
+        if (value.size() > 2 && value.startsWith('{') && !value.contains('"'))
+            reason += ". Windows PowerShell removes double quotes from arguments. Write \\\" for each one, "
+                      "use @file, or pipe the JSON to -";
+#endif
+        fail(reason);
+    }
     if (!doc.isObject())
         fail("Supply one JSON object. Use {\"steps\":[...]} for a multi-step plan.");
     return doc.object();
@@ -486,13 +490,31 @@ Object run(QStringList args) {
 }
 } // namespace
 
+// PowerShell decodes program output with a legacy code page. Escaped characters
+// are the same JSON and survive it.
+static QByteArray printable(const Object &value) {
+    auto bytes = compact(value);
+#ifdef Q_OS_WIN
+    QByteArray ascii;
+    ascii.reserve(bytes.size());
+    for (auto c : QString::fromUtf8(bytes))
+        if (c.unicode() < 128)
+            ascii += char(c.unicode());
+        else
+            ascii += "\\u" + QByteArray::number(c.unicode(), 16).rightJustified(4, '0');
+    return ascii;
+#else
+    return bytes;
+#endif
+}
+
 int runAssistAgent(const QStringList &args) {
     try {
         auto result = run(args.mid(args.value(1) == "--help" ? 1 : 2));
-        std::cout << compact(result).constData() << std::endl;
+        std::cout << printable(result).constData() << std::endl;
         return 0;
     } catch (const std::exception &ex) {
-        std::cerr << compact({{"error", QString::fromUtf8(ex.what())}}).constData() << std::endl;
+        std::cerr << printable({{"error", QString::fromUtf8(ex.what())}}).constData() << std::endl;
         return 1;
     }
 }

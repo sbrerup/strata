@@ -240,14 +240,7 @@ Editor::Editor(bool test) : testing(test) {
     sep(main);
     bottom(main);
     overlays();
-    connect(&peerTimer, &QTimer::timeout, this, [this] {
-        try {
-            syncDraft(*this);
-        } catch (const std::exception &ex) {
-            leaveTeam(*this);
-            notify("Sharing stopped    ·    " + QString::fromUtf8(ex.what()));
-        }
-    });
+    connect(&peerTimer, &QTimer::timeout, this, [this] { syncDraft(*this); });
     v->commitEdit = [this] { finishEdit(); };
     v->playImpact = [this](Id material, bool remove) { audio.play(material, remove); };
     v->changed = [this] { updateUi(true); };
@@ -292,6 +285,8 @@ Editor::Editor(bool test) : testing(test) {
     shortcuts();
     qApp->installEventFilter(this);
     load(sample());
+    if (!testing)
+        recovery = std::make_unique<Recovery>(*this, Recovery::location());
     use(hotbar->items[0]);
     filter();
     chooseTool(Tool::Build);
@@ -2133,6 +2128,8 @@ void Editor::load(World data, QString path) {
     projectPath = path;
     saved = 0;
     metaDirty = false;
+    if (recovery)
+        recovery->clear();
     toastTimer.stop();
     toast->hide();
     v->resetPlanes();
@@ -2305,6 +2302,8 @@ bool Editor::save(bool as) {
         projectPath = path;
         saved = w.revision;
         metaDirty = false;
+        if (recovery)
+            recovery->clear();
         updateUi();
         notify("Saved " + QFileInfo(path).fileName());
         if (!testing)

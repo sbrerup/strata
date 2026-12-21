@@ -11,7 +11,7 @@ Use the [Strata skill](skills/strata/SKILL.md) with the local executable or conn
 
 ## Try a design
 
-[Build Strata](README.md#build-and-verification), then run these commands from the checkout. The PNG must be a new file. The last command opens an interactive review on a blank site.
+[Build Strata](README.md#build-and-verification), then run these commands from the checkout. The PNG must be a new file. The last command opens an interactive review on a blank site. On Windows, use Git Bash or make [a few changes for PowerShell](#use-windows-powershell).
 
 ```sh
 ./build/strata --agent help draw pattern radial
@@ -106,6 +106,19 @@ To change the 27 west-facing stairs, give `replace` the same filter as a block s
 - In an MCP or live session, pass `proposal_id` instead of replaying the plan. One successful draft replaces the previous draft. To revise one, call `preview_changes` with its ID, `keep_steps` set to the prefix length and optional new `steps`. To append, keep every existing step. To undo the tail, keep just the steps you want. Failed validation preserves the last good draft.
 - Use explicit `part` names or UIDs, or inclusive `area` corners `[[x,y,z],[x,y,z]]`. X increases east, Y up, Z south. Part names identify source regions. Named parts are convenient across replays because newly created parts receive new UIDs.
 
+### Use Windows PowerShell
+
+`./build/strata` starts `strata.exe` there too. An installed copy is `& "$env:LOCALAPPDATA\Programs\Strata\strata.exe"`.
+
+- Pipe JSON to `-`. Windows PowerShell 5.1 removes the double quotes inside an argument.
+- Quote `@file` arguments. Files can be UTF-8 or the UTF-16 that `>` writes. Use a file for accents and other non-ASCII text, because pipes send plain ASCII by default.
+- Write each command on one line. Set variables with `$house = 'examples/Gabled Cottage.strata'`, or `$env:NAME = 'value'` for a setting that precedes a command.
+
+```powershell
+'{"summary":true}' | ./build/strata --agent 'examples/Gabled Cottage.strata' inspect_project -
+./build/strata --agent 'examples/Gabled Cottage.strata' '@examples/Oak Roof.plan.json' --checks '@trials/oak-roof.checks.json'
+```
+
 ## Work in the open editor
 
 **Plan → Local agent…** starts with sharing off. Choose **Start sharing** only for a trusted local client. A connected client can inspect project notes, prices, coordinates, survey geometry, furnishings, images and unsaved work. Its model provider may receive the results.
@@ -114,7 +127,9 @@ To change the 27 west-facing stairs, give `replace` the same filter as a block s
 
 ### Set up MCP once
 
-1. Choose **Copy Codex setup** and run the copied [Codex CLI registration command](https://learn.chatgpt.com/docs/extend/mcp?surface=cli#configure-with-the-cli) in a terminal to add `strata_editor`. For clients that use `mcpServers` JSON, choose **Copy MCP config** instead. Both start `strata --mcp --compact --editor` and contain no credentials. Sharing can stay off during setup. You can also get both settings with `./build/strata --agent help live`.
+1. Choose **Copy Claude Code setup** or **Copy Codex setup** and run the copied command in a terminal to add `strata_editor`. On Windows use PowerShell. These are the [Claude Code](https://code.claude.com/docs/en/mcp) and [Codex CLI](https://learn.chatgpt.com/docs/extend/mcp?surface=cli#configure-with-the-cli) registration commands. For clients that use `mcpServers` JSON, choose **Copy MCP config** instead. All three start `strata --mcp --compact --editor` and contain no credentials. Sharing can stay off during setup. You can also get these settings with `./build/strata --agent help live`. Start a new agent session to load the server.
+
+   The Claude desktop app shares the Claude Code settings. Without the `claude` command, save the text from **Copy MCP config** as `.mcp.json` in the folder you open in the app and approve the server when Claude asks.
 2. With the desired project open, choose **Start sharing → Copy pairing code**. Give the code privately to your trusted client and ask it to call `connect_editor` with `pairing_code`. The client receives the project summary, including the current brush and hotbar.
 3. Check that the summary describes the intended project. Ask for a preview. The pairing code works once within two minutes. Copying another code replaces an unused one. A new connection attempt clears the previous connection in that client. Use **Stop sharing** to revoke access for all clients.
 
@@ -126,7 +141,7 @@ strata --agent --live CODE ask 'Make the whole roof lighter'
 strata --mcp --compact --live CODE
 ```
 
-Use the command or the MCP connection. Both see the same pending proposal. The connection uses a user-local socket. There is no TCP listener. The client cannot change the editor selection or save or apply a proposal. A successful review request makes **Review agent proposal…** available in **Assist**. The builder opens it, inspects the actual changes and chooses **Apply** or **Discard**. One undo reverses an accepted change.
+Use the command or the MCP connection. Both see the same pending proposal. The connection uses a user-local socket (a named pipe on Windows). There is no TCP listener. The client cannot change the editor selection or save or apply a proposal. A successful review request makes **Review agent proposal…** available in **Assist**. The builder opens it, inspects the actual changes and chooses **Apply** or **Discard**. One undo reverses an accepted change.
 
 For edits based on the open project, pass the `snapshot_id` from `inspect_project` to `preview_changes`. If the document or selection changed, the request fails before editing. Inspect the new state before retrying. Use `proposal_id` for subsequent reads of the draft.
 
@@ -162,7 +177,9 @@ Register a local **stdio** server. Use absolute paths and separate arguments. Th
 }
 ```
 
-`--compact` advertises the core tools and lists operation names. Use `describe_step` for fields. Omit the flag for the full field catalog and three convenience tools. Both modes validate all arguments. The install target also includes the skill at `share/strata/skills/strata` under the install prefix. Point your agent at that folder or [the copy in this repository](skills/strata). A server configuration and a skill serve separate purposes. The skill is optional.
+On Windows the command looks like `"C:\\Users\\builder\\AppData\\Local\\Programs\\Strata\\strata.exe"`. Prefer the installed copy. A running server locks its program file, which would block a rebuild of `build\strata.exe`.
+
+`--compact` advertises the core tools and lists operation names. Use `describe_step` for fields. Omit the flag for the full field catalog and three convenience tools. Both modes validate all arguments. The install target also includes the skill at `share/strata/skills/strata` under the install prefix, or `skills\strata` in the program folder on Windows. Point your agent at that folder or [the copy in this repository](skills/strata). A server configuration and a skill serve separate purposes. The skill is optional.
 
 ## Read and verify
 

@@ -4,13 +4,15 @@ Strata is a native Qt 6 and OpenGL build editor for Minecraft Java Edition. Sket
 
 **New to Strata?** Open **Help → Builder tutorial** in the preview, read the [illustrated walkthrough](TUTORIAL.md) or [download the printable tutorial](output/pdf/Strata-Builder-Tutorial.pdf). Build a stone room, edit a linked roof, prepare a furnished shop for a crew and check a route to an upper floor.
 
-Run `build/strata` from the project directory for this preview. An older desktop installation can remain on 1.1. Use **Save project as** to keep a compatible original when upgrading older projects. You can pass a project, schematic or blueprint as the first argument. **Ctrl+N** starts on a blank grid. **Ctrl+O** opens a build. **File → Insert as clipboard** places another build inside the current one.
+Run `build/strata` from the project directory for this preview. On Windows you can also [install it](#build-on-windows) and open **Strata** from the Start menu. An older desktop installation can remain on 1.1. Use **Save project as** to keep a compatible original when upgrading older projects. You can pass a project, schematic or blueprint as the first argument. **Ctrl+N** starts on a blank grid. **Ctrl+O** opens a build. **File → Insert as clipboard** places another build inside the current one.
 
 **Build in Free cam.** Press **B**, right-click to place and left-click to break. Middle-drag to look around. Fly with **WASD**, **Space** and **Shift**. Use **Ctrl + scroll** to change speed or **F7** to adjust the [camera settings](#editor-controls).
 
 **Build in first person.** Click **Play** or point at a block and press **F6**. Press **Esc** to pause or **F6** to return to the editor with your changes. [See the Play controls](#play-in-first-person).
 
 **[Connect Codex](ASSIST.md#connect-codex).** Press **Ctrl+K** and choose **Connect Codex**. Strata uses your local Codex sign-in with an eligible ChatGPT plan. Try **File → Open example → Gabled Cottage**, select **Roof profile** and ask for a lighter roof across all linked copies. Review the request before sending, then inspect the proposed blocks in 3D.
+
+**[Connect Claude Code](MCP.md#set-up-mcp-once).** Choose **Plan → Local agent… → Copy Claude Code setup** and run the command once in a terminal, or [use the desktop app](MCP.md#set-up-mcp-once). Then share the open project, give Claude the pairing code and describe a change. Claude proposes and you review. This uses your Claude Code sign-in, so a Claude subscription is enough. Strata needs no API key for it.
 
 **[Work with an agent](MCP.md).** Run `./build/strata --agent` for offline help, use the [Strata skill](skills/strata/SKILL.md) or connect `strata --mcp --compact`. To include unsaved work, choose **Plan → Local agent… → Start sharing**. Only the builder can apply a live proposal. Try the result of an [agent design trial](AGENT_EVAL.md) in **File → Open example → Four Lanterns Court**, or drop [its plan](examples/Four%20Lanterns%20Court.plan.json) on an empty grid to review the five steps.
 
@@ -168,6 +170,7 @@ Blank projects start at player eye height, facing the center of the first grid c
 ## Formats and limits
 
 - **.strata** stores the complete project. The preview reads native versions 1–3. New features, placement instructions and named parts use version 3. Plain projects can still use version 1 or 2. Older editors cannot reopen version 3. Native saves use atomic replacement. Undo is session-only. Save checkpoints for durable recovery.
+- **Recovery copies** protect unsaved work. While a project has unsaved changes, Strata writes a separate copy on this computer about every 20 seconds, in the background. After a crash or power cut, the next start offers to recover it. Your saved file stays as it is until you save. The copy is deleted when you save, discard the changes or close Strata normally.
 - **.litematic** preserves disjoint region footprints, intentional empty margins and world-relative coordinates. Sparse exports can produce many small regions. Overlapping regions are partitioned to avoid duplicate placements. A very fragmented selection may require a smaller volume or Axiom. Litematica skips structure void.
 - **.bp** reads legacy and current blueprint palettes. Exports distinguish intentional clear cells from skipped cells and include a version 2 header and thumbnail.
 - Imports open as editable copies. Keep originals for scheduled ticks, Axiom tags and specialized mod data. Compatible sign and container changes preserve data. Some transformations, including unsupported coordinate references and display reflections, stop with an explanation. The preview has no live-world write path.
@@ -194,17 +197,51 @@ build/strata --snapshot 1520 970 --check-ui
 cmake --install build
 ```
 
+### Build on Windows
+
+Tested on Windows 11 with the free [MSYS2](https://www.msys2.org) compiler and libraries.
+
+1. Install MSYS2 in `C:\msys64`. Open **MSYS2 UCRT64** from the Start menu and run:
+
+   ```sh
+   pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,pkgconf,qt6-base,qt6-svg,glm,libzip,zlib,sdl3,nodejs}
+   ```
+
+2. Build and test in PowerShell from the project folder. The first line lasts until you close the terminal.
+
+   ```powershell
+   $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+   cmake --build build
+   ctest --test-dir build --output-on-failure -j 4
+   build\strata.exe --snapshot 1520 970 --check-ui
+   ```
+
+3. Install Strata, or update an existing installation:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File windows\install.ps1
+   ```
+
+The installer copies the program and its libraries to `%LOCALAPPDATA%\Programs\Strata` and adds **Strata** to the Start menu. It needs no administrator rights. You can run it while Strata is open. To uninstall, delete that folder and the shortcut.
+
+Strata reads block textures from a Minecraft version that Prism Launcher or the official launcher has downloaded. If blocks appear as solid colors, launch Minecraft 26.3 once.
+
+The commands in these guides use Unix shell syntax. Run them in Git Bash or see [the changes for PowerShell](MCP.md#use-windows-powershell).
+
+### What the tests cover
+
 CTest runs core checks and an offscreen Qt workflow. The separate snapshot test uses the graphics driver. It checks placement on all three planes, selection and clipboard transforms, undo and redo, catalog rendering, the linked cottage revision and a dense 2,048,000-block build. It generates the example exports and screenshots under `build/`.
 
 Run `build/strata --snapshot 1366 768 --check-ui --ux-check` to exercise the compact layout, tools, keyboard navigation, menus, forms and placement previews. It saves captures under `build/ux/`. Use `--placement-timings` in place of `--ux-check` to measure click, drag and graphics costs. See the [UX review and verification notes](UX.md).
 
 Run `build/strata --snapshot 1520 970 --check-ui --play-check` for the focused Play check. It captures the mill, a blank project, placement, paired items and blocked targets under `build/play*.png`.
 
-Run `build/strata --snapshot 1520 970 --check-ui --assist-check` for the focused Assist walkthrough. It captures the sidebar, local sharing dialog, linked roof and castle comparison, then exports the castle and both agent plans in all three formats. With Node.js available, CTest also exercises the file CLI, MCP server, offline commands and three revision targets. The live editor test needs permission to open a local socket. On Unix the Codex test runs a simulated app server and intercepts browser sign-in. These tests require no account and make no model requests. See [agent evaluation](AGENT_EVAL.md) for timings and the optional installed-client test.
+Run `build/strata --snapshot 1520 970 --check-ui --assist-check` for the focused Assist walkthrough. It captures the sidebar, local sharing dialog, linked roof and castle comparison, then exports the castle and both agent plans in all three formats. With Node.js available, CTest also exercises the file CLI, MCP server, offline commands and three revision targets. The live editor test needs permission to open a local socket. The Codex test runs a simulated app server and intercepts browser sign-in. These tests require no account and make no model requests. See [agent evaluation](AGENT_EVAL.md) for timings and the optional installed-client test.
 
 Run `build/strata --snapshot 1520 970 --check-ui --tutorial-images` to check the tutorial panel, rehearse the four lessons and regenerate the walkthrough screenshots under `build/tutorial/`. The panel reads the embedded copy of [TUTORIAL.md](TUTORIAL.md).
 
-Run `tests/check-interop.sh` after the snapshot test on this Prism installation. It uses the installed Java 25 runtime, Minecraft 26.3, Litematica, MaLiLib and Axiom to compare exported block positions and states, verify the cottage stair directions, check lantern, door and ladder support with Minecraft’s static placement rules and write fresh Axiom blueprints for re-import. The script accepts `PRISM_HOME`, `MINECRAFT_MODS` and `JAVA` overrides. Run `tests/check-states.sh` to compare rotations and reflections with the local Java 26.3 registry. Mirroring an assembly swaps handedness on paired chests and corner stairs, which can differ from mirroring an isolated block in Java. The local metadata generators are [Registry.java](tests/Registry.java) and [Items.java](tests/Items.java). See the [roadmap](ROADMAP.md) for the next build trials.
+Run `tests/check-interop.sh` after the snapshot test on this Prism installation. It uses the installed Java 25 runtime, Minecraft 26.3, Litematica, MaLiLib and Axiom to compare exported block positions and states, verify the cottage stair directions, check lantern, door and ladder support with Minecraft’s static placement rules and write fresh Axiom blueprints for re-import. The script uses the first Prism instance that has Litematica and accepts `PRISM_HOME`, `MINECRAFT_MODS` and `JAVA` overrides. Run `tests/check-states.sh` to compare rotations and reflections with the local Java 26.3 registry. On Windows, run both scripts in Git Bash. Mirroring an assembly swaps handedness on paired chests and corner stairs, which can differ from mirroring an isolated block in Java. The local metadata generators are [Registry.java](tests/Registry.java) and [Items.java](tests/Items.java). See the [roadmap](ROADMAP.md) for the next build trials.
 
 Run `node tests/trials.js` for offline timer and scoring tests with synthetic data. To regenerate the paired starter files in a separate directory, create that directory and run `STRATA_TRIAL_KIT=/absolute/output/path build/strata -platform offscreen --test-editor`. The interop tests additionally compare all five starter sites, furnished room data, explicit clears, installed display corrections and both Waterfront packages. The editor workflow writes a sample crew PDF, CSV, native project and disposable installation copies when you set `STRATA_SHOP_FIXTURES` to an output directory.
 

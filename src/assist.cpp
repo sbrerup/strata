@@ -440,6 +440,11 @@ Object route(const World &w, Box &area, const Object &step, WalkRoute &walk) {
     return result;
 }
 
+QByteArray utf8(const QByteArray &file) {
+    const auto encoding = QStringConverter::encodingForData(file);
+    return encoding ? QString(QStringDecoder(*encoding)(file)).toUtf8() : file;
+}
+
 Preview preview(const World &source, const Object &plan) {
     if (source.active)
         fail("Finish the current edit before asking Assist.");

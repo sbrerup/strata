@@ -212,7 +212,7 @@ void leaveTeam(Editor &e) {
     e.v->peerClashes.clear();
     e.v->update();
 }
-void syncDraft(Editor &e) {
+static void exchangeDrafts(Editor &e) {
     if (e.draftPath.isEmpty() || e.w.active || QApplication::activeModalWidget())
         return;
     if (approvedRevision(e.w) != e.sharedBase) {
@@ -252,6 +252,20 @@ void syncDraft(Editor &e) {
     if (!e.v->peerCells.empty() || !e.v->peerClashes.empty())
         e.notify("Team updates    ·    Plan → Team review");
 }
+void syncDraft(Editor &e) {
+    try {
+        exchangeDrafts(e);
+        e.draftFailures = 0;
+    } catch (const std::exception &ex) {
+        // Windows cannot replace a draft while someone reads it, or open one that is
+        // being replaced. Try again on the next tick, unless the problem lasts.
+        e.peerVersions.clear();
+        if (++e.draftFailures < 5)
+            return;
+        leaveTeam(e);
+        e.notify("Sharing stopped    ·    " + QString::fromUtf8(ex.what()));
+    }
+}
 void shareDraft(Editor &e, QString folder, QString author) {
     if (approvedRevision(e.w).isEmpty())
         fail("Approve a common revision before sharing.");
@@ -265,6 +279,7 @@ void shareDraft(Editor &e, QString folder, QString author) {
     e.sharedPath = folder;
     e.sharedBase = approvedRevision(e.w);
     e.lastPublished = e.w.revision;
+    e.draftFailures = 0;
     e.peerTimer.setInterval(1250);
     e.peerTimer.start();
 }

@@ -1164,8 +1164,10 @@ void AssistPanel::refresh() {
     }
 }
 void AssistPanel::loadReference() {
+    // Qt reads WebP only with its optional image formats installed.
+    const QString webp = QImageReader::supportedImageFormats().contains("webp") ? " *.webp" : "";
     auto path = QFileDialog::getOpenFileName(this, "Choose a design reference", {},
-                                             "Images (*.png *.jpg *.jpeg *.webp)");
+                                             "Images (*.png *.jpg *.jpeg" + webp + ")");
     if (path.isEmpty())
         return;
     try {
@@ -1405,7 +1407,7 @@ void AssistPanel::reviewFile(const QString &path) {
         status->setText("Unable to read a complete plan from this file.");
         return;
     }
-    run(Source::File, QString::fromUtf8(bytes));
+    run(Source::File, QString::fromUtf8(assist::utf8(bytes)));
 }
 
 void AssistPanel::localAgent() {
@@ -1439,19 +1441,33 @@ void AssistPanel::localAgent() {
     row->addWidget(copy);
     body->addLayout(row);
     layout->addWidget(config);
+#ifdef Q_OS_WIN
+    const QString terminal = "PowerShell";
+#else
+    const QString terminal = "a terminal";
+#endif
+    layout->addWidget(label("Set up your client once with its command or the MCP JSON.", "tiny"));
     auto connectRow = new QHBoxLayout;
+    auto claude = button("Copy Claude Code setup", "assistLocalClaude");
+    claude->setToolTip("Copy a command to register this editor with Claude Code. Run it once in " +
+                       terminal + ".");
     auto codex = button("Copy Codex setup", "assistLocalCodex");
-    codex->setToolTip("Copy a command to register this editor with Codex CLI. Run it once in a terminal.");
+    codex->setToolTip("Copy a command to register this editor with Codex CLI. Run it once in " + terminal +
+                      ".");
     auto mcp = button("Copy MCP config", "assistLocalMcp");
     mcp->setToolTip("Copy JSON for clients that use mcpServers.");
     auto pair = button("Copy pairing code", "assistLocalPair");
+    connectRow->addWidget(claude);
     connectRow->addWidget(codex);
     connectRow->addWidget(mcp);
-    connectRow->addWidget(pair);
     layout->addLayout(connectRow);
-    layout->addWidget(label("Set up your client once with the Codex CLI command or MCP JSON. Then give it "
-                            "a one-use pairing code for this project. The code expires after two minutes.",
-                            "tiny"));
+    auto pairRow = new QHBoxLayout;
+    pairRow->addWidget(label("Then give it a one-use pairing code for this project. The code expires after "
+                             "two minutes.",
+                             "tiny"),
+                       1);
+    pairRow->addWidget(pair);
+    layout->addLayout(pairRow);
     auto lifetime = label({}, "tiny");
     layout->addWidget(lifetime);
     auto status = label({}, "assistLocalStatus");
@@ -1504,9 +1520,15 @@ void AssistPanel::localAgent() {
         QApplication::clipboard()->setText(command->text());
         feedback("Command copied. Open Assist with Ctrl+K to review proposals.");
     });
+    connect(claude, &QPushButton::clicked, &d, [&] {
+        QApplication::clipboard()->setText(assist::editorClaudeSetup());
+        feedback("Command copied. Run it once in " + terminal +
+                 " to add strata_editor to Claude Code. New sessions can use it.");
+    });
     connect(codex, &QPushButton::clicked, &d, [&] {
         QApplication::clipboard()->setText(assist::editorCodexSetup());
-        feedback("Command copied. Run it once in a terminal to add strata_editor to your Codex settings.");
+        feedback("Command copied. Run it once in " + terminal +
+                 " to add strata_editor to your Codex settings.");
     });
     connect(mcp, &QPushButton::clicked, &d, [&] {
         QApplication::clipboard()->setText(json(assist::editorMcpConfig()));

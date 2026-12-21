@@ -2,15 +2,52 @@
 #include "assistagent.h"
 #include "assistpanel.h"
 #include "layers.h"
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <fcntl.h>
+#include <io.h>
+#endif
 int checks(QString, QString);
+int stateOracle();
 int guiChecks(Editor &);
 int editorChecks();
 int liveAgentChecks(bool fixture);
-int codexChecks(const QString &fixture);
+int codexChecks(const QString &fixture, const QString &node);
+int recoveryFixture(const QString &folder);
+#ifdef Q_OS_WIN
+static void prepareWindows(bool commands, bool offscreen) {
+    if (commands) {
+        // Exchange the same bytes as other systems, without newline or Ctrl+Z handling.
+        _setmode(_fileno(stdin), _O_BINARY);
+        _setmode(_fileno(stdout), _O_BINARY);
+    } else {
+        // One program serves terminals and the desktop. Windows 11 opens no console
+        // for a desktop launch (strata.manifest). Close the one older versions open.
+        DWORD attached[2];
+        if (GetConsoleProcessList(attached, 2) == 1)
+            FreeConsole();
+    }
+    // Without a console, Qt sends messages to a debugger even if stderr is redirected.
+    if (GetFileType(GetStdHandle(STD_ERROR_HANDLE)) != FILE_TYPE_UNKNOWN)
+        qputenv("QT_FORCE_STDERR_LOGGING", "1");
+    // Qt's offscreen platform has no fonts of its own on Windows.
+    if (offscreen && !qEnvironmentVariableIsSet("QT_QPA_FONTDIR"))
+        qputenv("QT_QPA_FONTDIR", qgetenv("WINDIR") + "\\Fonts");
+}
+#endif
 int main(int argc, char **argv) {
     const bool mcp = argc > 1 && QByteArray(argv[1]) == "--mcp";
     const bool help = argc > 1 && QByteArrayView(argv[1]) == "--help";
     const bool agent = help || (argc > 1 && QByteArrayView(argv[1]) == "--agent");
+#ifdef Q_OS_WIN
+    prepareWindows(mcp || agent,
+                   mcp || agent || qgetenv("QT_QPA_PLATFORM") == "offscreen" ||
+                       std::any_of(argv + 1, argv + argc,
+                                   [](const char *arg) { return QByteArrayView(arg) == "offscreen"; }));
+#endif
     // Text commands, including the live client, need neither a GUI platform
     // plugin nor font/style initialization. Rendering or picking model views
     // can require Qt fonts for text on signs and other furnishings.
@@ -46,6 +83,8 @@ int main(int argc, char **argv) {
         return runAssistAgent(args);
     if (args.value(1) == "--test")
         return checks(args.value(2), args.value(3));
+    if (args.value(1) == "--test-states")
+        return stateOracle();
     app.setStyle("Fusion");
     auto pal = app.palette();
     pal.setColor(QPalette::Window, QColor("#1b1e24"));
@@ -63,7 +102,9 @@ int main(int argc, char **argv) {
     if (args.value(1) == "--test-live")
         return liveAgentChecks(args.value(2) == "--fixture");
     if (args.value(1) == "--test-codex")
-        return codexChecks(args.value(2));
+        return codexChecks(args.value(2), args.value(3));
+    if (args.value(1) == "--test-recovery")
+        return recoveryFixture(args.value(2));
     bool snapshot = args.value(1) == "--snapshot";
     QString plan;
     Editor e(snapshot);
@@ -100,6 +141,8 @@ int main(int argc, char **argv) {
         e.v->setFocus();
         if (!plan.isEmpty())
             e.assistPanel->reviewFile(plan);
+        else if (e.recovery)
+            e.recovery->offer();
     });
     if (snapshot)
         QTimer::singleShot(550, &e, [&] {

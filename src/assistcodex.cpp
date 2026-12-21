@@ -28,11 +28,17 @@ QString executable() {
 QProcessEnvironment environment() {
     auto env = QProcessEnvironment::systemEnvironment();
     // Keep CODEX_HOME so the user's own Codex installation manages the session.
-    for (auto key : env.keys())
+    for (auto name : env.keys()) {
+#ifdef Q_OS_WIN
+        const auto key = name.toUpper(); // Windows ignores case in these names.
+#else
+        const auto &key = name;
+#endif
         if (key.startsWith("OPENAI_") || key.startsWith("STRATA_AI_") || key.startsWith("CHATGPT_") ||
             key == "CODEX_API_KEY" || key == "CODEX_THREAD_ID" || key == "CODEX_APP_SERVER_URL" ||
             key == "CODEX_INTERNAL_ORIGINATOR_OVERRIDE")
-            env.remove(key);
+            env.remove(name);
+    }
     return env;
 }
 

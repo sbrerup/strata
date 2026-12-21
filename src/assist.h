@@ -46,6 +46,8 @@ struct Preview {
     std::optional<Box> selection;
 };
 Preview preview(const World &world, const QJsonObject &plan);
+// Accept the UTF-16 that Windows PowerShell writes when output is saved to a file.
+QByteArray utf8(const QByteArray &file);
 // Called inside an active transaction. Commits and approvals belong to caller.
 void accept(World &w, const Preview &proposal);
 // Orthographic, headless diagram of proposal or source including the survey.

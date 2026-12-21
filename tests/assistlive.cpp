@@ -113,7 +113,7 @@ static void resourcePackChecks(Editor &e, const QString &key) {
     QTemporaryDir tmp;
     expect(tmp.isValid(), "temporary pack folder");
     auto pack = tmp.filePath("local.zip");
-    auto archive = zip_open(QFile::encodeName(pack), ZIP_CREATE, nullptr);
+    auto archive = zip_open(pack.toUtf8(), ZIP_CREATE, nullptr);
     expect(archive, "create pack");
     QByteArray data;
     QBuffer buffer(&data);
@@ -172,12 +172,25 @@ static void liveAgentChecks(Editor &e) {
             auto command = d->findChild<QLineEdit *>("assistLocalCommand");
             auto change = d->findChild<QPushButton *>("assistLocalToggle");
             auto pair = d->findChild<QPushButton *>("assistLocalPair");
+            auto claude = d->findChild<QPushButton *>("assistLocalClaude");
             auto codex = d->findChild<QPushButton *>("assistLocalCodex");
             auto config = d->findChild<QPushButton *>("assistLocalMcp");
-            if (command && change && pair && config && codex && pair->isEnabled() != start &&
+            if (command && change && pair && config && claude && codex && pair->isEnabled() != start &&
                 command->text().isEmpty() == start) {
-                codex->click();
-                auto setup = QApplication::clipboard()->text();
+#ifdef Q_OS_WIN
+                const QString separator = " '--' '";
+#else
+                const QString separator = " -- '";
+#endif
+                auto registers = [&](QPushButton *button, const QString &expected, const QString &client) {
+                    button->click();
+                    const auto setup = QApplication::clipboard()->text();
+                    return setup == expected && setup.startsWith(client + " strata_editor" + separator) &&
+                           setup.endsWith(" --mcp --compact --editor") && !setup.contains("--live");
+                };
+                const bool setups =
+                    registers(claude, assist::editorClaudeSetup(), "claude mcp add --scope user") &&
+                    registers(codex, assist::editorCodexSetup(), "codex mcp add");
                 config->click();
                 auto body = QJsonDocument::fromJson(QApplication::clipboard()->text().toUtf8()).object();
                 auto server = body["mcpServers"].toObject()["strata"].toObject();
@@ -187,9 +200,7 @@ static void liveAgentChecks(Editor &e) {
                     savedConfig << arg.toString();
                 change->click();
                 reason = d->findChild<QLabel *>("assistLocalStatus")->text();
-                seen = pair->isEnabled() == start && setup == assist::editorCodexSetup() &&
-                       setup.startsWith("codex mcp add strata_editor -- ") &&
-                       setup.endsWith(" --mcp --compact --editor") && !setup.contains("--live") &&
+                seen = pair->isEnabled() == start && setups &&
                        savedConfig == QStringList{"--mcp", "--compact", "--editor"} && server.size() == 2 &&
                        server["command"] == QCoreApplication::applicationFilePath();
                 if (start) {

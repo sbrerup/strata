@@ -3,6 +3,7 @@
 #include "icons.h"
 #include "play.h"
 #include "placementaudio.h"
+#include "recovery.h"
 class PartsPanel;
 class AssistPanel;
 struct Tiles : QAbstractScrollArea {
@@ -67,6 +68,8 @@ struct Editor : QMainWindow {
     QStringList peerFiles;
     QMap<QString, QPair<qint64, qint64>> peerVersions;
     qint64 lastPublished = -1;
+    int draftFailures = 0;
+    std::unique_ptr<Recovery> recovery;
     explicit Editor(bool test = false);
     void header(QVBoxLayout *);
     void rail(QHBoxLayout *);
@@ -113,6 +116,10 @@ struct Editor : QMainWindow {
         play.leave();
         if (!confirm())
             e->ignore();
+        else if (recovery) {
+            recovery->clear();
+            recovery.reset();
+        }
     }
     bool eventFilter(QObject *, QEvent *) override;
     void dragEnterEvent(QDragEnterEvent *) override;

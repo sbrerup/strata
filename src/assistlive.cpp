@@ -11,10 +11,21 @@ constexpr int maxReply = 16 * 1024 * 1024;
 constexpr int timeout = 60000;
 const QStringList editorFlags{"--mcp", "--compact", "--editor"};
 
+// Builders paste these commands into PowerShell on Windows and a POSIX shell
+// elsewhere. PowerShell drops a bare -- when a client was installed as a script.
+#ifdef Q_OS_WIN
+constexpr auto endOfOptions = " '--' ";
+QString quotedBinary() {
+    auto path = QDir::toNativeSeparators(QCoreApplication::applicationFilePath());
+    return "'" + path.replace("'", "''") + "'";
+}
+#else
+constexpr auto endOfOptions = " -- ";
 QString quotedBinary() {
     auto path = QCoreApplication::applicationFilePath();
     return "'" + path.replace("'", "'\\''") + "'";
 }
+#endif
 
 QByteArray message(const Object &object) {
     return QJsonDocument(object).toJson(QJsonDocument::Compact) + '\n';
@@ -51,12 +62,22 @@ Object editorMcpConfig() {
     return {{"mcpServers", Object{{"strata", server}}}};
 }
 QString editorCodexSetup() {
-    return "codex mcp add strata_editor -- " + quotedBinary() + " " + editorFlags.join(' ');
+    return "codex mcp add strata_editor" + (endOfOptions + quotedBinary()) + " " + editorFlags.join(' ');
+}
+QString editorClaudeSetup() {
+    // User scope makes the editor available in every folder.
+    return "claude mcp add --scope user strata_editor" + (endOfOptions + quotedBinary()) + " " +
+           editorFlags.join(' ');
 }
 QString LocalAgent::inspectCommand() const {
     if (!active())
         return {};
+#ifdef Q_OS_WIN
+    // Windows PowerShell strips the quotes from inline JSON. Send it through stdin.
+    return "'{\"summary\":true}' | & " + quotedBinary() + " --agent --live " + key + " inspect_project -";
+#else
     return quotedBinary() + " --agent --live " + key + " inspect_project '{\"summary\":true}'";
+#endif
 }
 
 LocalAgent::LocalAgent(Editor &e, QObject *parent) : QObject(parent), editor(e) {

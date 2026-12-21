@@ -3,7 +3,25 @@
 #include "details.h"
 namespace {
 QHash<QString, Id> ids{{"minecraft:air", 0}};
-std::deque<QString> names{"minecraft:air"};
+// Names never move once added. A background autosave can read the states in its
+// snapshot while the editor adds new ones.
+struct Names {
+    std::array<std::unique_ptr<QString[]>, 256> pages;
+    std::atomic_int count = 0;
+    Names() { add("minecraft:air"); }
+    void add(const QString &name) {
+        auto &page = pages[count >> 8];
+        if (!page)
+            page = std::make_unique<QString[]>(256);
+        page[count & 255] = name;
+        ++count;
+    }
+    const QString &at(int id) const {
+        if (id >= count)
+            throw std::out_of_range("Unknown block state");
+        return pages[id >> 8][id & 255];
+    }
+} names;
 } // namespace
 QString base(QString n) {
     return n.section('[', 0, 0);
@@ -30,10 +48,10 @@ Id block(QString name) {
         name = state(name, properties(name));
     if (auto it = ids.constFind(name); it != ids.cend())
         return *it;
-    if (names.size() >= 65536)
+    if (names.count >= 65536)
         fail("Too many distinct block states");
-    Id id = names.size();
-    names.push_back(name);
+    Id id = names.count;
+    names.add(name);
     ids.insert(name, id);
     return id;
 }
@@ -41,7 +59,7 @@ const QString &nameOf(Id id) {
     return names.at(id);
 }
 int stateCount() {
-    return names.size();
+    return names.count;
 }
 const QJsonObject &blockRegistry() {
     static const auto registry = [] {

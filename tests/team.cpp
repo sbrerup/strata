@@ -25,6 +25,13 @@ void teamChecks(Editor &e) {
         local.put(gate, block("spruce_planks"));
         pinReview(local, Box(gate, gate), "Deepen the arch");
     });
+    {
+        // Windows cannot replace a draft while a peer reads it.
+        QFile reader(e.draftPath);
+        check(reader.open(QIODevice::ReadOnly), "open a shared draft");
+        syncDraft(e);
+        check(!e.draftPath.isEmpty(), "keep sharing while a peer reads");
+    }
     syncDraft(e);
     auto branch = loadFile(e.draftPath);
     check(branch.get(west) == local.get(west), "publish local draft");
@@ -91,5 +98,16 @@ void teamChecks(Editor &e) {
               !loadFile(path).get(west),
           "approved merged version and independent peer branch");
     check(!checkpointDesign(reopened, base)->get(east), "previous revision recoverable");
+    {
+        QTemporaryDir unplugged;
+        shareDraft(e, unplugged.path(), "west");
+        check(unplugged.remove(), "remove the shared folder");
+        e.apply("Edit", [&] { local.put({0, 5, 0}, block("stone")); });
+        syncDraft(e);
+        check(!e.draftPath.isEmpty(), "allow a short interruption");
+        for (int i = 0; i < 4; ++i)
+            syncDraft(e);
+        check(e.draftPath.isEmpty() && !e.peerTimer.isActive(), "stop sharing when the folder stays away");
+    }
     e.load({});
 }

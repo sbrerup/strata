@@ -47,6 +47,7 @@ class LocalAgent final : public QObject {
 
 QJsonObject editorMcpConfig();
 QString editorCodexSetup();
+QString editorClaudeSetup();
 QJsonObject callLive(const QString &code, const QString &name, const QJsonObject &args);
 QJsonObject pairEditor(const QString &invitation, QString &sessionKey);
 } // namespace assist

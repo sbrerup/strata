@@ -170,9 +170,12 @@ void PlayMode::leave() {
     editor.arrange();
     v->setFocus();
     v->stopNavigation();
-    if (canWarp && !editor.testing)
-        QCursor::setPos(previousCursor);
-    v->cursorPos = v->mapFromGlobal(previousCursor);
+    // Checks run in an unseen window. The desktop's own pointer must not aim there.
+    if (!editor.testing) {
+        if (canWarp)
+            QCursor::setPos(previousCursor);
+        v->cursorPos = v->mapFromGlobal(previousCursor);
+    }
     v->camera();
     v->refreshHover();
     v->planeChanged();

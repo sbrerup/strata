@@ -24,7 +24,7 @@ static bool assemblyMirror(QString source, QString expected, QString actual) {
     return state(expected, props) == actual;
 }
 
-int main() {
+int stateOracle() {
     int states = 0, defaults = 0, exceptions = 0, errors = 0;
     auto compare = [&](const QString &input, const QStringList &row, bool bare) {
         for (auto op : {Transform::Rotate, Transform::MirrorX, Transform::MirrorZ}) {
@@ -44,8 +44,9 @@ int main() {
         }
     };
     QTextStream in(stdin);
-    while (!in.atEnd()) {
-        auto row = in.readLine().split('\t');
+    QString line;
+    while (in.readLineInto(&line)) {
+        const auto row = line.split('\t');
         if (row.size() != 5) {
             std::cerr << "Malformed Java oracle row " << states + 1 << '\n';
             return 1;
