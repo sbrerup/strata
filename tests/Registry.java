@@ -18,7 +18,7 @@ class Registry {
         return key.getName((Comparable)v);
     }
 
-    // Bits follow dirs[] in world.h. Horizontal bits account for exceptions to
+    // Bits follow DIRS in crates/core/src/pos.rs. Horizontal bits account for exceptions to
     // fence connections. Block tags are not bound during this registry bootstrap.
     static int[] support(Block block, SortedMap<String, List<String>> props) {
         var directions = new Direction[]{Direction.EAST, Direction.WEST, Direction.UP,

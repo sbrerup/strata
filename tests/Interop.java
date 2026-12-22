@@ -129,7 +129,7 @@ class Interop {
         }
         if (blocks != count)
             throw new AssertionError("Count mismatch in " + file);
-        if (file.equals("cottage")) {
+        if (file.equals("Gabled Cottage")) {
             if (blocks != 273)
                 throw new AssertionError("Incomplete cottage");
             for (int z=0;z<9;z++)
@@ -142,8 +142,8 @@ class Interop {
                 }
         }
         int checked = checkSupports(axiom);
-        if ((file.equals("assist-court") && (blocks != 873 || checked != 20)) ||
-            (file.equals("assist-walk") && (blocks != 723 || checked != 5)))
+        if ((file.equals("Four Lanterns Court") && (blocks != 873 || checked != 20)) ||
+            (file.equals("Lantern Walk") && (blocks != 723 || checked != 5)))
             throw new AssertionError("Wrong block or lantern count for " + file);
         if (checked == 0)
             throw new AssertionError("No supported details in " + file);

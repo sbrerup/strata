@@ -7,9 +7,15 @@ const path = require("node:path");
 const {performance} = require("node:perf_hooks");
 const {once} = require("node:events");
 const {createInterface} = require("node:readline");
-// A host may inherit a desktop theme but have no display. The CLI must take
-// care of Qt initialization without support from the client.
-const env = {...process.env, DISPLAY: "", WAYLAND_DISPLAY: "", QT_QPA_PLATFORMTHEME: "gtk3",
+
+// The program to test: the release build, or the one that a suite is given.
+function program(file) {
+  const full = path.resolve(file || path.join(__dirname, "../target/release/strata"));
+  return process.platform === "win32" && !path.extname(full) ? full + ".exe" : full;
+}
+const binary = program(process.argv[2]);
+// Agents can run where there is no display.
+const env = {...process.env, DISPLAY: "", WAYLAND_DISPLAY: "",
   // Never join a project the builder has open.
   STRATA_SHARING_DIR: path.join(os.tmpdir(), "strata-no-sessions")};
 const modern = {
@@ -18,8 +24,8 @@ const modern = {
   "io.modelcontextprotocol/clientInfo": {name: "strata-test", version: "1"}
 };
 
-async function session(args, run, metadata, {binary = process.argv[2], observe, wire, preflight = true} = {}) {
-  const child = spawn(binary, ["--mcp", ...args], {env, timeout: 25000});
+async function session(args, run, metadata, {strata = binary, observe, wire, preflight = true} = {}) {
+  const child = spawn(strata, ["--mcp", ...args], {env, timeout: 25000});
   const done = once(child, "close");
   const lines = createInterface({input: child.stdout})[Symbol.asyncIterator]();
   let errors = "", counter = 0;
@@ -97,4 +103,4 @@ async function session(args, run, metadata, {binary = process.argv[2], observe, 
   }
 }
 
-module.exports = {env, modern, session};
+module.exports = {binary, env, modern, program, session};

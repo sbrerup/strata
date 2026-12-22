@@ -76,7 +76,7 @@ function score(rows, key) {
   if (relevant.some(r => r.status === "blocked")) return "Open · blocked attempt recorded";
   if (Array.from(pairs.values()).some(p => !p.Manual || !p.Assist)) return "Open · awaiting matched runs";
   if (Array.from(pairs.values()).some(p => p.Manual.setup !== p.Assist.setup) ||
-      new Set(relevant.map(r => r.planner)).size !== 1) return "Open · check setup and planner";
+      new Set(relevant.map(r => r.planner)).size !== 1) return "Open · check the choice in Assist and the computer";
   if (!relevant.every(verified)) return "Open · missing evidence or count";
   const first = relevant.filter(r => r.order === 1 && r.mode === "Manual").length;
   if (first * 2 !== pairs.size) return "Open · balance the two starting orders";
@@ -173,9 +173,9 @@ function setupPage() {
   el("start").onclick = () => {
     const {data, prior, order, task} = ready();
     if (![data.builder, data.setup, data.planner].every(nonempty) || !unsigned(data.round) || !data.round)
-      return tell("Enter the setup, planner, builder and positive round number.");
+      return tell("Enter the builder code, a positive round number, the choice in Assist and the computer.");
     if (order > 2 || prior.some(r => r.order !== 1 || r.setup !== data.setup || r.planner !== data.planner))
-      return tell("Check the first run, setup and planner before continuing.");
+      return tell("Use the same choice in Assist and the same computer as in the first run.");
     run = {...data, id: Date.now() + "-" + Math.random().toString(36).slice(2),
       date: new Date().toISOString(), order, mode: method(data.round, order), status: "complete",
       ...Object.fromEntries(timings.map(k => [k, 0]))};

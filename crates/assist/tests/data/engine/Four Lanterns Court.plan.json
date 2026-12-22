@@ -1,0 +1,75 @@
+{
+  "title": "Four Lanterns Court",
+  "steps": [
+    {
+      "op": "draw",
+      "area": [
+        [-8, 63, -8],
+        [8, 63, 8]
+      ],
+      "block": "stone",
+      "label": "Stone paving"
+    },
+    {
+      "op": "pattern",
+      "origin": [-4, 64, -8],
+      "name": "Lantern arch",
+      "palette": [
+        "polished_blackstone_bricks",
+        "stripped_mangrove_log",
+        "dark_oak_log[axis=x]",
+        "polished_blackstone_brick_stairs[half=top,facing=west]",
+        "polished_blackstone_brick_stairs[half=top,facing=east]",
+        "lantern[hanging=true]",
+        "cut_copper",
+        "oxidized_cut_copper_stairs[facing=south]",
+        "oxidized_cut_copper_stairs[facing=north]",
+        "oxidized_cut_copper",
+        "oxidized_cut_copper_slab",
+        "dark_oak_log[axis=z]"
+      ],
+      "layers": [
+        ["AA.....AA", "AA.....AA", ".A.....A."],
+        [".G.....G.", ".B.....B.", ".G.....G."],
+        [".B.....B.", ".B.....B.", ".B.....B."],
+        [".BF...FB.", ".BD...EB.", ".BF...FB."],
+        [".LCD.ECL.", "CCCD.ECCC", ".LCD.ECL."],
+        ["DCCCGCCCE", "AAACGCAAA", "DCCCGCCCE"],
+        ["JHHHHHHHJ", "JJJJJJJJJ", "JIIIIIIIJ"],
+        ["K.......K", "JKKKKKKKJ", "K.......K"]
+      ]
+    },
+    {
+      "op": "radial",
+      "part": "Lantern arch",
+      "pivot": [0, 64, 0],
+      "count": 4,
+      "linked": true
+    },
+    {
+      "op": "pattern",
+      "origin": [-8, 64, -8],
+      "name": "Blossom corner",
+      "palette": [
+        "polished_blackstone_bricks",
+        "stone_bricks",
+        "flowering_azalea_leaves[persistent=true]",
+        "azalea_leaves[persistent=true]",
+        "stone_brick_slab",
+        "lantern"
+      ],
+      "layers": [
+        ["ABBB", "BDCC", "BCDD", "BC.."],
+        ["AEEE", "ECD.", "ED..", "E..."],
+        ["F...", "....", "....", "...."]
+      ]
+    },
+    {
+      "op": "radial",
+      "part": "Blossom corner",
+      "pivot": [0, 64, 0],
+      "count": 4,
+      "linked": false
+    }
+  ]
+}

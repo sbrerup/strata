@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{b
 <main>
 <strong>STRATA &nbsp; / &nbsp; FIELD TEST</strong>
 <h1>Builder trials</h1>
-<p class="hint">Use the same builder, site and revision on both tools. <a href="PROTOCOL.md">Read the protocol</a> before starting. This page runs locally. Export a JSON file before leaving.</p>
+<p class="hint">One builder does the same work in Strata and in Creative. Read <a href="PROTOCOL.md">the rules</a> first. This page works without a network and sends nothing. Click <b>Export JSON</b> before you close it.</p>
 <section><h2>1 &nbsp; Set up the run</h2>
 <div class="fields">
 <label>Brief<select id="brief"></select></label>
@@ -27,7 +27,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{b
 <label>Pair ID<input id="pair" placeholder="Round 1"></label>
 <label>Run within pair<select id="order"><option value="1">First</option><option value="2">Second</option></select></label>
 </div>
-<label>Version, hardware, mods, commands, allowed tools and verifier<input id="setup" placeholder="Record the actual setup for this run"></label>
+<label>Versions, computer, mods, commands, allowed tools and who checks<input id="setup" placeholder="What this run really uses"></label>
 <div id="briefText"></div><small id="assets"></small>
 <p id="reveal" hidden></p>
 </section>
@@ -42,20 +42,20 @@ table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{b
 </section>
 <section><h2>3 &nbsp; Record the result</h2>
 <div class="fields">
-<label>Creative authoring or repair actions<input type="number" min="0" id="creativeEdits"></label>
-<label>Unintended site changes<input type="number" min="0" id="unintended"></label>
-<label>Final mismatches<input type="number" min="0" id="errors"></label>
+<label>Edits in Creative to build or repair<input type="number" min="0" id="creativeEdits"></label>
+<label>Unwanted changes to the site<input type="number" min="0" id="unintended"></label>
+<label>Mistakes at the end<input type="number" min="0" id="errors"></label>
 </div>
-<label><input type="checkbox" id="verified"> Independently checked placement, appearance and relevant game behavior on a disposable copy</label>
-<label>Findings, repairs, visual checks, evidence locations or blocker<textarea id="notes" rows="3"></textarea></label>
+<label><input type="checkbox" id="verified"> Another person checked places, looks and behavior in the game, on a copy that can be thrown away</label>
+<label>What was found, repaired and looked at, where the evidence is, or what stopped the run<textarea id="notes" rows="3"></textarea></label>
 <button class="main" id="save" disabled>Save run in this session</button> <span class="warn" id="status" role="status"></span>
 </section>
 <section><h2>4 &nbsp; Compare runs</h2>
-<p class="hint">Median seconds for Strata / Creative. Client waiting time is separate. The waterfront target also excludes independent verification.</p>
+<p class="hint">Middle time (median) in seconds, Strata / Creative. Waiting for the client is not included. For the waterfront, the check by another person is not included either.</p>
 <table id="results"></table><ol id="records"></ol>
 <button id="json">Export JSON</button> <button id="csv">Export CSV</button>
-<label>Combine previously exported JSON files<input type="file" id="import" accept=".json" multiple></label>
-<small>Only import files for the same study. Each run has a unique ID to prevent accidental duplication.</small>
+<label>Add JSON files that you exported before<input type="file" id="import" accept=".json" multiple></label>
+<small>Only add files of the same study. Each run has its own ID, so it is never counted twice.</small>
 </section>
 </main>
 <script src="scoring.js"></script><script src="timer.js"></script>

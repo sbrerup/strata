@@ -1,0 +1,5 @@
+Revision,Crew,Category,Item or action,Quantity,Stack size,Full stacks,Loose items,Phase,X,Y,Z,Instructions
+"Approval 804a4c8e-3cb1-41e4-bb2d-c7231a1350f4   ·   Survey 5cbbdcc6-9e8a-4e3f-9ffe-53425ba72c22","Crew A",Item,"minecraft:stone",2,64,0,2,,,,,
+"Approval 804a4c8e-3cb1-41e4-bb2d-c7231a1350f4   ·   Survey 5cbbdcc6-9e8a-4e3f-9ffe-53425ba72c22","Crew B",Item,"minecraft:chest",1,64,0,1,,,,,
+"Approval 804a4c8e-3cb1-41e4-bb2d-c7231a1350f4   ·   Survey 5cbbdcc6-9e8a-4e3f-9ffe-53425ba72c22","Crew B",Action,"Remove existing block",1,,,,,,,,
+"Approval 804a4c8e-3cb1-41e4-bb2d-c7231a1350f4   ·   Survey 5cbbdcc6-9e8a-4e3f-9ffe-53425ba72c22","Crew B","Object","minecraft:armor_stand",1,,,,"Rest",8,61,-2,"Pos 8.5, 61, -1.5"

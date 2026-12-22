@@ -1,0 +1,76 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+strata-core = { path = "crates/core" }
+strata-assist = { path = "crates/assist" }
+strata-assets = { path = "crates/assets" }
+strata-build = { path = "crates/build" }
+strata-details = { path = "crates/details" }
+strata-edit = { path = "crates/edit" }
+strata-picture = { path = "crates/picture" }
+strata-plan = { path = "crates/plan" }
+strata-platform = { path = "crates/platform" }
+strata-render = { path = "crates/render" }
+egui = { version = "=0.38.1", default-features = false }
+egui-wgpu = { version = "=0.38.1", default-features = false }
+egui-winit = { version = "=0.38.1", default-features = false, features = ["accesskit", "clipboard", "wayland", "x11"] }
+embed-resource = "3.0.12"
+egui_table = "0.12"
+damascene-fonts-inter = "0.1.0"
+cpal = "0.18.2"
+png = "0.18"
+resvg = { version = "0.51", default-features = false }
+pollster = "1.0"
+raw-window-handle = "0.6"
+wgpu = { version = "=30.0.2", default-features = false, features = ["dx12", "gles", "parking_lot", "std", "vulkan", "wgsl"] }
+windows = "0.62.2"
+winit = { version = "=0.30.13", default-features = false, features = ["rwh_06", "wayland", "wayland-dlopen", "x11"] }
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+i_overlay = "9.4"
+which = "8.0"
+sha2 = "0.10"
+tempfile = "3.27"
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+bytemuck = { version = "1.25", features = ["derive"] }
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+glam = { version = "0.34", features = ["bytemuck"] }
+rayon = "1.11"
+rustc-hash = "2.1"
+serde_json = "1"
+uuid = { version = "1.29", features = ["v4"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+type_complexity = "allow"
+too_many_arguments = "allow"
+# Colors are written like 0x39_3f_49.
+mistyped_literal_suffixes = "allow"
+
+# Debug builds must still draw and mesh at full screen rate.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"
+# Optimized like a release, and built quickly after a small change.
+[profile.quick]
+inherits = "release"
+lto = "off"
+codegen-units = 64
+incremental = true

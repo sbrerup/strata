@@ -1,0 +1,44 @@
+//! The window and everything in it.
+
+pub mod assist;
+pub mod blocks;
+mod chrome;
+mod clock;
+pub mod commands;
+pub mod controls;
+pub mod details;
+pub mod dialog;
+pub mod dialogs;
+pub mod document;
+pub mod editor;
+pub mod edits;
+mod fixtures;
+mod float;
+mod fonts;
+pub mod furniture;
+pub mod ghost;
+pub mod guide;
+mod icons;
+pub mod jobs;
+mod keys;
+mod log;
+mod menu;
+pub mod options;
+mod outline;
+pub mod parts;
+pub mod play;
+mod robot;
+pub mod second;
+pub mod settings;
+mod sidebar;
+pub mod sound;
+mod stage;
+mod theme;
+pub mod tutorial;
+mod viewport;
+mod widgets;
+mod window;
+
+pub use editor::Editor;
+pub use robot::Robot;
+pub use window::{Start, Trial, run, run_trial};

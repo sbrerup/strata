@@ -1,0 +1,20 @@
+4,62,3 | Sign | minecraft:oak_sign | Front black · 1 “West gate”  2 “”  3 “”  4 “” | 1 | 0
+4,62,3 | Sign | minecraft:oak_sign | Back black · 1 “Shop”  2 “”  3 “”  4 “” | 1 | 1
+13,62,3 | Sign | minecraft:oak_sign | Front black · 1 “West gate”  2 “”  3 “”  4 “” | 1 | 0
+13,62,3 | Sign | minecraft:oak_sign | Back black · 1 “Shop”  2 “”  3 “”  4 “” | 1 | 1
+3,62,4 | Object | minecraft:armor_stand | Pos 3.5, 62, 4.5 · Rotation 135, 0 · Show arms | 1 | -1
+3,62,4 | Equipment | minecraft:iron_helmet | minecraft:armor_stand · head | 1 | -1
+4,62,4 | Banner | minecraft:white_banner | blue minecraft:cross | 1 | -1
+12,62,4 | Object | minecraft:armor_stand | Pos 12.5, 62, 4.5 · Rotation 135, 0 · Show arms | 1 | -1
+12,62,4 | Equipment | minecraft:iron_helmet | minecraft:armor_stand · head | 1 | -1
+13,62,4 | Banner | minecraft:white_banner | blue minecraft:cross | 1 | -1
+3,62,5 | Object | minecraft:block_display | Pos 3.5, 62, 5.5 · Rotation 90, 0 · scale 0.5, 0.5, 0.5 · translation -0.25, 0, -0.25 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · minecraft:oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false] | 1 | -1
+4,62,5 | Stock | minecraft:diamond | minecraft:chest · slot 8 | 12 | 8
+12,62,5 | Object | minecraft:block_display | Pos 12.5, 62, 5.5 · Rotation 90, 0 · scale 0.5, 0.5, 0.5 · translation -0.25, 0, -0.25 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · minecraft:oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false] | 1 | -1
+13,62,5 | Stock | minecraft:diamond | minecraft:chest · slot 8 | 12 | 8
+3,62,6 | Object | minecraft:item_display | Pos 3.5, 62, 6.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0.5, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 | 1 | -1
+3,62,6 | Display item | minecraft:apple | minecraft:item_display | 1 | -1
+12,62,6 | Object | minecraft:item_display | Pos 12.5, 62, 6.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0.5, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 | 1 | -1
+12,62,6 | Display item | minecraft:apple | minecraft:item_display | 1 | -1
+3,62,7 | Object | minecraft:text_display | Pos 3.5, 62, 7.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · Market | 1 | -1
+12,62,7 | Object | minecraft:text_display | Pos 12.5, 62, 7.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · Market | 1 | -1

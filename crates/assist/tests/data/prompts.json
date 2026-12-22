@@ -1,0 +1,2140 @@
+{
+ "note": "plan as returned by preview_changes {prompt}. label and title come from the planner.",
+ "examples/Gabled Cottage.strata": [
+  {
+   "prompt": "Make the whole roof lighter. Keep the ridge and pitch.",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs",
+      "label": "spruce stairs → oak stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "oak_stairs"
+     }
+    ],
+    "title": "spruce stairs → oak stairs"
+   },
+   "options": [
+    "spruce stairs → oak stairs",
+    "spruce stairs → birch stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 54,
+   "blocks": 273,
+   "issues": 0,
+   "alternatives": [
+    {
+     "steps": [
+      {
+       "from": "spruce_stairs",
+       "label": "spruce stairs → birch stairs",
+       "linked": true,
+       "op": "replace",
+       "part": "Roof profile",
+       "to": "birch_stairs"
+      }
+     ],
+     "title": "spruce stairs → birch stairs"
+    }
+   ]
+  },
+  {
+   "prompt": "Make the whole roof darker",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs",
+      "label": "spruce stairs → dark oak stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "dark_oak_stairs"
+     }
+    ],
+    "title": "spruce stairs → dark oak stairs"
+   },
+   "options": [
+    "spruce stairs → dark oak stairs",
+    "spruce stairs → mangrove stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 54,
+   "blocks": 273,
+   "issues": 0,
+   "alternatives": [
+    {
+     "steps": [
+      {
+       "from": "spruce_stairs",
+       "label": "spruce stairs → mangrove stairs",
+       "linked": true,
+       "op": "replace",
+       "part": "Roof profile",
+       "to": "mangrove_stairs"
+      }
+     ],
+     "title": "spruce stairs → mangrove stairs"
+    }
+   ]
+  },
+  {
+   "prompt": "Lighten the whole Roof profile",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs",
+      "label": "spruce stairs → oak stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "oak_stairs"
+     }
+    ],
+    "title": "spruce stairs → oak stairs"
+   },
+   "options": [
+    "spruce stairs → oak stairs",
+    "spruce stairs → birch stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 54,
+   "blocks": 273,
+   "issues": 0,
+   "alternatives": [
+    {
+     "steps": [
+      {
+       "from": "spruce_stairs",
+       "label": "spruce stairs → birch stairs",
+       "linked": true,
+       "op": "replace",
+       "part": "Roof profile",
+       "to": "birch_stairs"
+      }
+     ],
+     "title": "spruce stairs → birch stairs"
+    }
+   ]
+  },
+  {
+   "prompt": "Replace spruce stairs with oak stairs across all linked copies. Keep pitch, ridge and facing.",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs",
+      "label": "spruce stairs → oak stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "oak_stairs"
+     }
+    ],
+    "title": "spruce stairs → oak stairs"
+   },
+   "options": [
+    "spruce stairs → oak stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 54,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Swap spruce stairs for birch stairs in the roof source only",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs",
+      "label": "spruce stairs → birch stairs",
+      "linked": false,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "birch_stairs"
+     }
+    ],
+    "title": "spruce stairs → birch stairs"
+   },
+   "options": [
+    "spruce stairs → birch stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 6,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Change the roof to dark oak across all copies",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs",
+      "label": "spruce stairs → dark oak stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "dark_oak_stairs"
+     }
+    ],
+    "title": "spruce stairs → dark oak stairs"
+   },
+   "options": [
+    "spruce stairs → dark oak stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 54,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Check the roof",
+   "inspection": true,
+   "op": "check",
+   "area": [
+    [
+     0,
+     5,
+     0
+    ],
+    [
+     6,
+     8,
+     0
+    ]
+   ],
+   "checked": 7,
+   "issues": 0
+  },
+  {
+   "prompt": "How many blocks are in the whole build?",
+   "inspection": true,
+   "op": "check",
+   "area": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     6,
+     8,
+     8
+    ]
+   ],
+   "checked": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Do not change the roof",
+   "error": "Describe the positive edit and protect exceptions in Strata before previewing."
+  },
+  {
+   "prompt": "Replace spruce stairs with green wool",
+   "error": "Step 1 (replace): Select a region, provide bounds or choose a named part."
+  },
+  {
+   "prompt": "Replace only the west-facing spruce stairs with oak stairs in the whole roof.",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs[facing=west]",
+      "label": "spruce stairs[facing=west] → oak stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "oak_stairs"
+     }
+    ],
+    "title": "spruce stairs[facing=west] → oak stairs"
+   },
+   "options": [
+    "spruce stairs[facing=west] → oak stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 27,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Replace all spruce_stairs[facing=east] with oak_stairs",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        6,
+        8,
+        8
+       ]
+      ],
+      "from": "spruce_stairs[facing=east]",
+      "label": "spruce stairs[facing=east] → oak stairs",
+      "linked": false,
+      "op": "replace",
+      "to": "oak_stairs"
+     }
+    ],
+    "title": "spruce stairs[facing=east] → oak stairs"
+   },
+   "options": [
+    "spruce stairs[facing=east] → oak stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 27,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Replace spruce stairs facing west with birch stairs across all linked copies",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs[facing=west]",
+      "label": "spruce stairs[facing=west] → birch stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "birch_stairs"
+     }
+    ],
+    "title": "spruce stairs[facing=west] → birch stairs"
+   },
+   "options": [
+    "spruce stairs[facing=west] → birch stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 27,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Use oak stairs for just the west-facing spruce stairs on the whole roof",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs[facing=west]",
+      "label": "spruce stairs[facing=west] → oak stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "oak_stairs"
+     }
+    ],
+    "title": "spruce stairs[facing=west] → oak stairs"
+   },
+   "options": [
+    "spruce stairs[facing=west] → oak stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 27,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Change the west-facing spruce stairs to oak stairs in the roof source only",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs[facing=west]",
+      "label": "spruce stairs[facing=west] → oak stairs",
+      "linked": false,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "oak_stairs"
+     }
+    ],
+    "title": "spruce stairs[facing=west] → oak stairs"
+   },
+   "options": [
+    "spruce stairs[facing=west] → oak stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 3,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Swap the east-facing spruce stairs for birch stairs across all eight linked copies",
+   "plan": {
+    "steps": [
+     {
+      "from": "spruce_stairs[facing=east]",
+      "label": "spruce stairs[facing=east] → birch stairs",
+      "linked": true,
+      "op": "replace",
+      "part": "Roof profile",
+      "to": "birch_stairs"
+     }
+    ],
+    "title": "spruce stairs[facing=east] → birch stairs"
+   },
+   "options": [
+    "spruce stairs[facing=east] → birch stairs"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 27,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "prompt": "Replace the east side of the roof with oak stairs across all copies",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Replace the lowest row of spruce stairs with oak stairs on the whole roof",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Change every other spruce stair to oak stairs on the roof",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Change the whole roof to oak, leaving the western slope alone",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Replace all top-half spruce stairs with birch stairs",
+   "error": "Step 1 (replace): No minecraft:spruce_stairs[half=top] in the chosen region."
+  },
+  {
+   "prompt": "Replace spruce stairs with oak stairs facing north in all copies",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Swap the spruce stairs for birch stairs on the whole roof except the top",
+   "error": "Describe the positive edit and protect exceptions in Strata before previewing."
+  },
+  {
+   "prompt": "Replace spruce_stairs with oak_stairs[facing=west] in the whole roof",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Replace only the waterlogged spruce stairs with oak stairs across all linked copies",
+   "error": "Step 1 (replace): No minecraft:spruce_stairs[waterlogged=true] in the chosen region."
+  },
+  {
+   "prompt": "Replace each bottom slab with spruce on the whole roof",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Replace all spruce stairs at y=5 with oak stairs",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Replace all spruce stairs with oak planks",
+   "error": "Step 1 (replace): Use different materials with matching shapes, such as spruce stairs and oak stairs."
+  },
+  {
+   "prompt": "Replace all spruce stairs with oak and birch stairs",
+   "error": "Replace one material at a time. Separate additional changes with “then”."
+  },
+  {
+   "prompt": "Replace the spruce stairs with oak stairs across three linked copies",
+   "error": "The source has 8 linked copies. Specify all copies or source only."
+  },
+  {
+   "prompt": "Replace all west-facing east-facing spruce stairs with oak stairs",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Replace all east-facing spruce_stairs[facing=west] with oak stairs",
+   "error": "Give a single positive source block filter before the replacement."
+  },
+  {
+   "prompt": "Replace all spruce stairs with oak stairs but preserve the west-facing stairs",
+   "error": "Specify an area for a location, or a source state such as spruce_stairs[facing=west]. Use a plain ID for the replacement."
+  },
+  {
+   "prompt": "Stack 2 copies of roof profile along Z with gap 1",
+   "error": "Step 1 (copy): Occupied cell at 4, 7, 2. Choose empty space or adjust the design."
+  },
+  {
+   "prompt": "Reduce cost by 25%",
+   "error": "Step 1 (optimize): Select a region, provide bounds or choose a named part."
+  },
+  {
+   "prompt": "Widen the roof by 2 along X",
+   "plan": {
+    "steps": [
+     {
+      "axis": "x",
+      "label": "Resize X to 9",
+      "length": 9,
+      "mode": "stretch",
+      "op": "resize",
+      "part": "Roof profile"
+     }
+    ],
+    "title": "Resize X to 9"
+   },
+   "options": [
+    "Resize X to 9"
+   ],
+   "added": 54,
+   "removed": 36,
+   "replaced": 0,
+   "blocks": 291,
+   "issues": 0
+  },
+  {
+   "prompt": "Route from 3,1,-1 to 3,1,4",
+   "inspection": true,
+   "op": "route",
+   "area": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     6,
+     8,
+     8
+    ]
+   ],
+   "start": [
+    3,
+    1,
+    -1
+   ],
+   "finish": [
+    3,
+    1,
+    4
+   ],
+   "reachable": false
+  },
+  {
+   "prompt": "Place a sea lantern at 1,20,2",
+   "plan": {
+    "steps": [
+     {
+      "block": "sea_lantern",
+      "label": "Draw sea lantern block",
+      "op": "draw",
+      "points": [
+       [
+        1,
+        20,
+        2
+       ]
+      ]
+     }
+    ],
+    "title": "Draw sea lantern block"
+   },
+   "options": [
+    "Draw sea lantern block"
+   ],
+   "added": 1,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 274,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a tower",
+   "error": "Step 1 (generate): Select a region, provide bounds or choose a named part."
+  },
+  {
+   "prompt": "Switch the material",
+   "error": "Name a replacement material, for example “Replace spruce stairs with oak stairs”."
+  },
+  {
+   "prompt": "Replace all spruce stairs with oak stairs in the whole project then check the build",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        6,
+        8,
+        8
+       ]
+      ],
+      "from": "spruce_stairs",
+      "label": "spruce stairs → oak stairs",
+      "linked": false,
+      "op": "replace",
+      "to": "oak_stairs"
+     },
+     {
+      "label": "Check build",
+      "op": "check"
+     }
+    ],
+    "title": "spruce stairs → oak stairs · 2 steps"
+   },
+   "options": [
+    "spruce stairs → oak stairs · 2 steps"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 54,
+   "blocks": 273,
+   "issues": 0
+  },
+  {
+   "follow_up_to": "Make the whole roof lighter. Keep the ridge and pitch.",
+   "results": [
+    {
+     "prompt": "Use birch instead, source only",
+     "plan": {
+      "steps": [
+       {
+        "from": "spruce_stairs",
+        "label": "spruce stairs → birch stairs",
+        "linked": false,
+        "op": "replace",
+        "part": "Roof profile",
+        "to": "birch_stairs"
+       }
+      ],
+      "title": "spruce stairs → birch stairs"
+     },
+     "options": [
+      "spruce stairs → birch stairs"
+     ],
+     "added": 0,
+     "removed": 0,
+     "replaced": 6,
+     "blocks": 273,
+     "issues": 0
+    },
+    {
+     "prompt": "Try another variation",
+     "plan": {
+      "steps": [
+       {
+        "from": "spruce_stairs",
+        "label": "spruce stairs → birch stairs",
+        "linked": true,
+        "op": "replace",
+        "part": "Roof profile",
+        "to": "birch_stairs"
+       }
+      ],
+      "title": "spruce stairs → birch stairs"
+     },
+     "options": [
+      "spruce stairs → birch stairs"
+     ],
+     "added": 0,
+     "removed": 0,
+     "replaced": 54,
+     "blocks": 273,
+     "issues": 0
+    },
+    {
+     "prompt": "Include all copies",
+     "error": "Specify a new material, style, variant or linked scope, or enter a new request."
+    },
+    {
+     "prompt": "Use spruce for the ridge",
+     "plan": {
+      "steps": [
+       {
+        "from": "spruce_stairs",
+        "label": "spruce stairs → oak stairs",
+        "linked": true,
+        "op": "replace",
+        "part": "Roof profile",
+        "to": "oak_stairs"
+       },
+       {
+        "from": "oak_stairs",
+        "label": "oak stairs → spruce stairs",
+        "linked": false,
+        "op": "replace",
+        "to": "spruce_stairs"
+       }
+      ],
+      "title": "oak stairs → spruce stairs"
+     },
+     "options": [
+      "oak stairs → spruce stairs"
+     ],
+     "added": 0,
+     "removed": 0,
+     "replaced": 48,
+     "blocks": 273,
+     "issues": 0
+    }
+   ]
+  }
+ ],
+ "(blank project)": [
+  {
+   "prompt": "Build a 17 x 12 x 11 Nordic house with seed 42",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        16,
+        11,
+        10
+       ]
+      ],
+      "kind": "house",
+      "label": "Gabled house",
+      "op": "generate",
+      "seed": 42,
+      "style": "nordic",
+      "variant": 0
+     }
+    ],
+    "title": "Gabled house"
+   },
+   "options": [
+    "Gabled house"
+   ],
+   "added": 682,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 682,
+   "issues": 0
+  },
+  {
+   "prompt": "Show three Japanese castle designs",
+   "plan": {
+    "steps": [
+     {
+      "kind": "castle",
+      "label": "Castle with battlements",
+      "op": "generate",
+      "style": "japanese",
+      "variant": 0
+     }
+    ],
+    "title": "Castle with battlements"
+   },
+   "options": [
+    "Castle with battlements",
+    "Castle with peaked towers",
+    "Castle with spires"
+   ],
+   "added": 3903,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 3903,
+   "issues": 0,
+   "alternatives": [
+    {
+     "steps": [
+      {
+       "kind": "castle",
+       "label": "Castle with peaked towers",
+       "op": "generate",
+       "style": "japanese",
+       "variant": 1
+      }
+     ],
+     "title": "Castle with peaked towers"
+    },
+    {
+     "steps": [
+      {
+       "kind": "castle",
+       "label": "Castle with spires",
+       "op": "generate",
+       "style": "japanese",
+       "variant": 2
+      }
+     ],
+     "title": "Castle with spires"
+    }
+   ]
+  },
+  {
+   "prompt": "Draw a hollow box of stone from -4,0,-3 to 4,5,3",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        -4,
+        0,
+        -3
+       ],
+       [
+        4,
+        5,
+        3
+       ]
+      ],
+      "block": "stone",
+      "hollow": true,
+      "label": "Draw stone box",
+      "op": "draw",
+      "shape": "box"
+     }
+    ],
+    "title": "Draw stone box"
+   },
+   "options": [
+    "Draw stone box"
+   ],
+   "added": 238,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 238,
+   "issues": 0
+  },
+  {
+   "prompt": "Place a sea lantern at 1,3,2",
+   "plan": {
+    "steps": [
+     {
+      "block": "sea_lantern",
+      "label": "Draw sea lantern block",
+      "op": "draw",
+      "points": [
+       [
+        1,
+        3,
+        2
+       ]
+      ]
+     }
+    ],
+    "title": "Draw sea lantern block"
+   },
+   "options": [
+    "Draw sea lantern block"
+   ],
+   "added": 1,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 1,
+   "issues": 0
+  },
+  {
+   "prompt": "Draw a glass line from -5,2,0 to 4,7,-4",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        -5,
+        2,
+        0
+       ],
+       [
+        4,
+        7,
+        -4
+       ]
+      ],
+      "block": "glass",
+      "label": "Draw glass line",
+      "op": "draw",
+      "shape": "line"
+     }
+    ],
+    "title": "Draw glass line"
+   },
+   "options": [
+    "Draw glass line"
+   ],
+   "added": 10,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 10,
+   "issues": 0
+  },
+  {
+   "prompt": "Create an ellipsoid of glass from -2,-2,-2 to 2,2,2",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        -2,
+        -2,
+        -2
+       ],
+       [
+        2,
+        2,
+        2
+       ]
+      ],
+      "block": "glass",
+      "label": "Draw glass ellipsoid",
+      "op": "draw",
+      "shape": "ellipsoid"
+     }
+    ],
+    "title": "Draw glass ellipsoid"
+   },
+   "options": [
+    "Draw glass ellipsoid"
+   ],
+   "added": 81,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 81,
+   "issues": 0
+  },
+  {
+   "prompt": "Draw a stone cylinder from -2,0,-2 to 2,4,2 then check the build",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        -2,
+        0,
+        -2
+       ],
+       [
+        2,
+        4,
+        2
+       ]
+      ],
+      "block": "stone",
+      "label": "Draw stone cylinder",
+      "op": "draw",
+      "shape": "cylinder"
+     },
+     {
+      "label": "Check build",
+      "op": "check"
+     }
+    ],
+    "title": "Draw stone cylinder · 2 steps"
+   },
+   "options": [
+    "Draw stone cylinder · 2 steps"
+   ],
+   "added": 105,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 105,
+   "issues": 0
+  },
+  {
+   "prompt": "Make a sphere",
+   "error": "Specify one shape and one block, e.g. “Draw a glass box from 0,0,0 to 4,4,4”."
+  },
+  {
+   "prompt": "Place a command block at 1,2,3",
+   "error": "Unsupported drawing block minecraft:command_block. Use lookup_blocks to find a building block."
+  },
+  {
+   "prompt": "Build a house with a garden",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        14,
+        10,
+        12
+       ]
+      ],
+      "kind": "house",
+      "label": "Gabled house",
+      "op": "generate",
+      "variant": 0
+     },
+     {
+      "area": [
+       [
+        16,
+        0,
+        0
+       ],
+       [
+        30,
+        10,
+        12
+       ]
+      ],
+      "kind": "garden",
+      "label": "Fountain garden",
+      "op": "generate",
+      "variant": 0
+     },
+     {
+      "label": "Check build",
+      "op": "check"
+     }
+    ],
+    "title": "Gabled house · 3 steps"
+   },
+   "options": [
+    "Gabled house · 3 steps"
+   ],
+   "added": 1170,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 1170,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a Nordic house with a garden",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        14,
+        10,
+        12
+       ]
+      ],
+      "kind": "house",
+      "label": "Gabled house",
+      "op": "generate",
+      "style": "nordic",
+      "variant": 0
+     },
+     {
+      "area": [
+       [
+        16,
+        0,
+        0
+       ],
+       [
+        30,
+        10,
+        12
+       ]
+      ],
+      "kind": "garden",
+      "label": "Fountain garden",
+      "op": "generate",
+      "style": "nordic",
+      "variant": 0
+     },
+     {
+      "label": "Check build",
+      "op": "check"
+     }
+    ],
+    "title": "Gabled house · 3 steps"
+   },
+   "options": [
+    "Gabled house · 3 steps"
+   ],
+   "added": 1170,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 1170,
+   "issues": 0
+  },
+  {
+   "prompt": "Show three market variations",
+   "plan": {
+    "steps": [
+     {
+      "kind": "market",
+      "label": "Arched awnings",
+      "op": "generate",
+      "variant": 0
+     }
+    ],
+    "title": "Arched awnings"
+   },
+   "options": [
+    "Arched awnings",
+    "Striped awnings",
+    "Stepped awnings"
+   ],
+   "added": 185,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 185,
+   "issues": 0,
+   "alternatives": [
+    {
+     "steps": [
+      {
+       "kind": "market",
+       "label": "Striped awnings",
+       "op": "generate",
+       "variant": 1
+      }
+     ],
+     "title": "Striped awnings"
+    },
+    {
+     "steps": [
+      {
+       "kind": "market",
+       "label": "Stepped awnings",
+       "op": "generate",
+       "variant": 2
+      }
+     ],
+     "title": "Stepped awnings"
+    }
+   ]
+  },
+  {
+   "prompt": "Build an oak market for twelve merchants",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        22,
+        6,
+        18
+       ]
+      ],
+      "kind": "market",
+      "label": "Arched awnings",
+      "material": "oak_planks",
+      "op": "generate",
+      "variant": 0
+     }
+    ],
+    "title": "Arched awnings"
+   },
+   "options": [
+    "Arched awnings"
+   ],
+   "added": 1001,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 1001,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a market for 13 stalls",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        76,
+        6,
+        4
+       ]
+      ],
+      "kind": "market",
+      "label": "Arched awnings",
+      "op": "generate",
+      "variant": 0
+     }
+    ],
+    "title": "Arched awnings"
+   },
+   "options": [
+    "Arched awnings"
+   ],
+   "added": 996,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 996,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a market with 400 stalls",
+   "error": "Specify a market with 1 to 378 stalls."
+  },
+  {
+   "prompt": "Build a tower",
+   "plan": {
+    "steps": [
+     {
+      "kind": "tower",
+      "label": "Battlement tower",
+      "op": "generate",
+      "variant": 0
+     }
+    ],
+    "title": "Battlement tower"
+   },
+   "options": [
+    "Battlement tower"
+   ],
+   "added": 702,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 702,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a modern cabin with a flat roof",
+   "plan": {
+    "steps": [
+     {
+      "kind": "house",
+      "label": "Flat roof house",
+      "op": "generate",
+      "style": "modern",
+      "variant": 2
+     }
+    ],
+    "title": "Flat roof house"
+   },
+   "options": [
+    "Flat roof house"
+   ],
+   "added": 686,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 686,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a hedged garden",
+   "plan": {
+    "steps": [
+     {
+      "kind": "garden",
+      "label": "Garden plaza",
+      "op": "generate",
+      "variant": 2
+     }
+    ],
+    "title": "Garden plaza"
+   },
+   "options": [
+    "Garden plaza"
+   ],
+   "added": 537,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 537,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a pointed arch gateway",
+   "plan": {
+    "steps": [
+     {
+      "kind": "entrance",
+      "label": "Rounded arch",
+      "op": "generate",
+      "variant": 0
+     }
+    ],
+    "title": "Rounded arch"
+   },
+   "options": [
+    "Rounded arch"
+   ],
+   "added": 195,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 195,
+   "issues": 0
+  },
+  {
+   "prompt": "Design a study",
+   "plan": {
+    "steps": [
+     {
+      "kind": "interior",
+      "label": "Study",
+      "op": "generate",
+      "variant": 1
+     }
+    ],
+    "title": "Study"
+   },
+   "options": [
+    "Study"
+   ],
+   "added": 83,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 83,
+   "issues": 0
+  },
+  {
+   "prompt": "Show two desert towers",
+   "plan": {
+    "steps": [
+     {
+      "kind": "tower",
+      "label": "Battlement tower",
+      "op": "generate",
+      "style": "desert",
+      "variant": 0
+     }
+    ],
+    "title": "Battlement tower"
+   },
+   "options": [
+    "Battlement tower",
+    "Peaked tower"
+   ],
+   "added": 702,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 702,
+   "issues": 0,
+   "alternatives": [
+    {
+     "steps": [
+      {
+       "kind": "tower",
+       "label": "Peaked tower",
+       "op": "generate",
+       "style": "desert",
+       "variant": 1
+      }
+     ],
+     "title": "Peaked tower"
+    }
+   ]
+  },
+  {
+   "prompt": "Build a castle; build a tower then build a house",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        26,
+        16,
+        24
+       ]
+      ],
+      "kind": "castle",
+      "label": "Castle with battlements",
+      "op": "generate",
+      "variant": 0
+     },
+     {
+      "area": [
+       [
+        28,
+        0,
+        0
+       ],
+       [
+        36,
+        16,
+        8
+       ]
+      ],
+      "kind": "tower",
+      "label": "Battlement tower",
+      "op": "generate",
+      "variant": 0
+     },
+     {
+      "area": [
+       [
+        38,
+        0,
+        0
+       ],
+       [
+        52,
+        10,
+        12
+       ]
+      ],
+      "kind": "house",
+      "label": "Gabled house",
+      "op": "generate",
+      "variant": 0
+     },
+     {
+      "label": "Check build",
+      "op": "check"
+     }
+    ],
+    "title": "Castle with battlements · 4 steps"
+   },
+   "options": [
+    "Castle with battlements · 4 steps"
+   ],
+   "added": 4391,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 4391,
+   "issues": 0
+  },
+  {
+   "prompt": "Not sure",
+   "error": "Describe the positive edit and protect exceptions in Strata before previewing."
+  },
+  {
+   "prompt": "Trace a route",
+   "error": "Give foot coordinates, for example “Route from 5,1,2 to 4,5,8”."
+  },
+  {
+   "prompt": "Route from 5,1,2 to 4,5,8",
+   "error": "Select a route area of up to one million blocks."
+  },
+  {
+   "prompt": "Trace a route from -5,1,2 to 4,5,8 without ladders",
+   "error": "Select a route area of up to one million blocks."
+  },
+  {
+   "prompt": "Place oak at 1,1,1",
+   "plan": {
+    "steps": [
+     {
+      "block": "oak_planks",
+      "label": "Draw oak planks block",
+      "op": "draw",
+      "points": [
+       [
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    "title": "Draw oak planks block"
+   },
+   "options": [
+    "Draw oak planks block"
+   ],
+   "added": 1,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 1,
+   "issues": 0
+  },
+  {
+   "prompt": "Place air at 1,1,1",
+   "error": "Use a draw step with explicit coordinates to erase design cells."
+  },
+  {
+   "prompt": "Draw a box from 0,0,0 to 1,1,1",
+   "error": "Specify one shape and one block, e.g. “Draw a glass box from 0,0,0 to 4,4,4”."
+  },
+  {
+   "prompt": "Draw a glass sphere from 0,0,0 to 4,4,4",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        4,
+        4,
+        4
+       ]
+      ],
+      "block": "glass",
+      "label": "Draw glass ellipsoid",
+      "op": "draw",
+      "shape": "ellipsoid"
+     }
+    ],
+    "title": "Draw glass ellipsoid"
+   },
+   "options": [
+    "Draw glass ellipsoid"
+   ],
+   "added": 81,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 81,
+   "issues": 0
+  },
+  {
+   "prompt": "Draw a glass box from 0,0,0 to 4,4",
+   "error": "Use three integer coordinates such as -4,0,3."
+  },
+  {
+   "prompt": "Build a brick house with oak trim",
+   "plan": {
+    "steps": [
+     {
+      "kind": "house",
+      "label": "Gabled house",
+      "material": "bricks",
+      "op": "generate",
+      "trim": "oak_planks",
+      "variant": 0
+     }
+    ],
+    "title": "Gabled house"
+   },
+   "options": [
+    "Gabled house"
+   ],
+   "added": 552,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 552,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a dark fantasy tower with 40 merchants",
+   "plan": {
+    "steps": [
+     {
+      "area": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        46,
+        6,
+        32
+       ]
+      ],
+      "kind": "market",
+      "label": "Arched awnings",
+      "op": "generate",
+      "style": "fantasy",
+      "variant": 0
+     }
+    ],
+    "title": "Arched awnings"
+   },
+   "options": [
+    "Arched awnings"
+   ],
+   "added": 3431,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 3431,
+   "issues": 0
+  },
+  {
+   "prompt": "Build a 200 x 12 x 11 house",
+   "error": "Choose generation dimensions from 1 to 128 blocks along X, Y and Z."
+  },
+  {
+   "prompt": "Fill the selection with stone",
+   "error": "Step 1 (draw): Select a region, provide bounds or choose a named part."
+  },
+  {
+   "prompt": "Stack 4 linked copies along Z with gap 1",
+   "error": "Select the source or name a part to stack."
+  },
+  {
+   "prompt": "Check the build",
+   "inspection": true,
+   "op": "check",
+   "area": [],
+   "checked": 0,
+   "issues": 0
+  },
+  {
+   "prompt": "Inspect the build",
+   "inspection": true,
+   "op": "check",
+   "area": [],
+   "checked": 0,
+   "issues": 0
+  },
+  {
+   "prompt": "Compare floor designs",
+   "plan": {
+    "steps": [
+     {
+      "kind": "floor",
+      "label": "Plain floor",
+      "op": "generate",
+      "variant": 0
+     }
+    ],
+    "title": "Plain floor"
+   },
+   "options": [
+    "Plain floor",
+    "Bordered floor",
+    "Checkerboard floor"
+   ],
+   "added": 99,
+   "removed": 0,
+   "replaced": 0,
+   "blocks": 99,
+   "issues": 0,
+   "alternatives": [
+    {
+     "steps": [
+      {
+       "kind": "floor",
+       "label": "Bordered floor",
+       "op": "generate",
+       "variant": 1
+      }
+     ],
+     "title": "Bordered floor"
+    },
+    {
+     "steps": [
+      {
+       "kind": "floor",
+       "label": "Checkerboard floor",
+       "op": "generate",
+       "variant": 2
+      }
+     ],
+     "title": "Checkerboard floor"
+    }
+   ]
+  },
+  {
+   "prompt": "Suggest a warm Nordic hall",
+   "error": "Choose a house, castle, market, tower, garden, entrance, interior, roof or floor."
+  },
+  {
+   "follow_up_to": "Build a tower",
+   "results": [
+    {
+     "prompt": "Use birch instead",
+     "plan": {
+      "steps": [
+       {
+        "kind": "tower",
+        "label": "Battlement tower",
+        "material": "birch_planks",
+        "op": "generate",
+        "variant": 0
+       }
+      ],
+      "title": "Battlement tower"
+     },
+     "options": [
+      "Battlement tower"
+     ],
+     "added": 702,
+     "removed": 0,
+     "replaced": 0,
+     "blocks": 702,
+     "issues": 0
+    },
+    {
+     "prompt": "Make it gothic",
+     "plan": {
+      "steps": [
+       {
+        "kind": "tower",
+        "label": "Battlement tower",
+        "op": "generate",
+        "style": "gothic",
+        "variant": 0
+       }
+      ],
+      "title": "Battlement tower"
+     },
+     "options": [
+      "Battlement tower"
+     ],
+     "added": 702,
+     "removed": 0,
+     "replaced": 0,
+     "blocks": 702,
+     "issues": 0
+    },
+    {
+     "prompt": "Try another variation",
+     "plan": {
+      "steps": [
+       {
+        "kind": "tower",
+        "label": "Peaked tower",
+        "op": "generate",
+        "variant": 1
+       }
+      ],
+      "title": "Peaked tower"
+     },
+     "options": [
+      "Peaked tower"
+     ],
+     "added": 634,
+     "removed": 0,
+     "replaced": 0,
+     "blocks": 634,
+     "issues": 0
+    },
+    {
+     "prompt": "Make it lighter",
+     "plan": {
+      "steps": [
+       {
+        "kind": "tower",
+        "label": "Battlement tower",
+        "material": "birch_planks",
+        "op": "generate",
+        "variant": 0
+       }
+      ],
+      "title": "Battlement tower"
+     },
+     "options": [
+      "Battlement tower"
+     ],
+     "added": 702,
+     "removed": 0,
+     "replaced": 0,
+     "blocks": 702,
+     "issues": 0
+    },
+    {
+     "prompt": "Check the build",
+     "inspection": true,
+     "op": "check",
+     "area": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       8,
+       15,
+       8
+      ]
+     ],
+     "checked": 702,
+     "issues": 0
+    },
+    {
+     "prompt": "then place a sea lantern at 20,3,2",
+     "plan": {
+      "steps": [
+       {
+        "kind": "tower",
+        "label": "Battlement tower",
+        "op": "generate",
+        "variant": 0
+       },
+       {
+        "block": "sea_lantern",
+        "label": "Draw sea lantern block",
+        "op": "draw",
+        "points": [
+         [
+          20,
+          3,
+          2
+         ]
+        ]
+       }
+      ],
+      "title": "Draw sea lantern block"
+     },
+     "options": [
+      "Draw sea lantern block"
+     ],
+     "added": 703,
+     "removed": 0,
+     "replaced": 0,
+     "blocks": 703,
+     "issues": 0
+    },
+    {
+     "prompt": "Check the selection",
+     "inspection": true,
+     "op": "check",
+     "area": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       8,
+       15,
+       8
+      ]
+     ],
+     "checked": 702,
+     "issues": 0
+    },
+    {
+     "prompt": "Move it",
+     "error": "Try “Build a tower”, “Replace oak planks with spruce planks”, “Widen by 2 along X” or “Check build”."
+    }
+   ]
+  }
+ ],
+ "examples/Suncrest Viaduct.strata": [
+  {
+   "prompt": "Widen Road and parapets by 2 along Z, repeat center.",
+   "plan": {
+    "steps": [
+     {
+      "axis": "z",
+      "bay": 1,
+      "fixedEnd": 5,
+      "fixedStart": 5,
+      "label": "Resize Z to 13",
+      "length": 13,
+      "mode": "repeat",
+      "op": "resize",
+      "part": "Road and parapets"
+     }
+    ],
+    "title": "Resize Z to 13"
+   },
+   "options": [
+    "Resize Z to 13"
+   ],
+   "added": 1166,
+   "removed": 594,
+   "replaced": 1144,
+   "blocks": 13916,
+   "issues": 0
+  },
+  {
+   "prompt": "Widen the road by two along Z, repeat the centre",
+   "plan": {
+    "steps": [
+     {
+      "axis": "z",
+      "bay": 1,
+      "fixedEnd": 5,
+      "fixedStart": 5,
+      "label": "Resize Z to 13",
+      "length": 13,
+      "mode": "repeat",
+      "op": "resize",
+      "part": "Road and parapets"
+     }
+    ],
+    "title": "Resize Z to 13"
+   },
+   "options": [
+    "Resize Z to 13"
+   ],
+   "added": 1166,
+   "removed": 594,
+   "replaced": 1144,
+   "blocks": 13916,
+   "issues": 0
+  },
+  {
+   "prompt": "Inspect the spire",
+   "inspection": true,
+   "op": "check",
+   "area": [
+    [
+     78,
+     30,
+     -6
+    ],
+    [
+     90,
+     40,
+     6
+    ]
+   ],
+   "checked": 468,
+   "issues": 0
+  },
+  {
+   "prompt": "Replace polished andesite with stone bricks in Road and parapets",
+   "plan": {
+    "steps": [
+     {
+      "from": "polished_andesite",
+      "label": "polished andesite → stone bricks",
+      "linked": false,
+      "op": "replace",
+      "part": "Road and parapets",
+      "to": "stone_bricks"
+     }
+    ],
+    "title": "polished andesite → stone bricks"
+   },
+   "options": [
+    "polished andesite → stone bricks"
+   ],
+   "added": 0,
+   "removed": 0,
+   "replaced": 468,
+   "blocks": 13344,
+   "issues": 0
+  },
+  {
+   "prompt": "Make the gate taller by 2",
+   "plan": {
+    "steps": [
+     {
+      "axis": "y",
+      "label": "Resize Y to 43",
+      "length": 43,
+      "mode": "stretch",
+      "op": "resize",
+      "part": "Sun gate"
+     }
+    ],
+    "title": "Resize Y to 43"
+   },
+   "options": [
+    "Resize Y to 43"
+   ],
+   "added": 532,
+   "removed": 323,
+   "replaced": 800,
+   "blocks": 13553,
+   "issues": 0
+  },
+  {
+   "prompt": "Resize Road and parapets to 13 along Z",
+   "plan": {
+    "steps": [
+     {
+      "axis": "z",
+      "label": "Resize Z to 13",
+      "length": 13,
+      "mode": "stretch",
+      "op": "resize",
+      "part": "Road and parapets"
+     }
+    ],
+    "title": "Resize Z to 13"
+   },
+   "options": [
+    "Resize Z to 13"
+   ],
+   "added": 1166,
+   "removed": 594,
+   "replaced": 858,
+   "blocks": 13916,
+   "issues": 0
+  },
+  {
+   "prompt": "Make the road 30% wider along Z",
+   "plan": {
+    "steps": [
+     {
+      "axis": "z",
+      "label": "Resize Z to 14",
+      "length": 14,
+      "mode": "stretch",
+      "op": "resize",
+      "part": "Road and parapets"
+     }
+    ],
+    "title": "Resize Z to 14"
+   },
+   "options": [
+    "Resize Z to 14"
+   ],
+   "added": 1452,
+   "removed": 594,
+   "replaced": 858,
+   "blocks": 14202,
+   "issues": 0
+  }
+ ],
+ "trials/waterfront.strata": [
+  {
+   "prompt": "Can I reach A1 without doors?",
+   "inspection": true,
+   "op": "route",
+   "area": [
+    [
+     2,
+     0,
+     2
+    ],
+    [
+     8,
+     6,
+     11
+    ]
+   ],
+   "start": [
+    5,
+    1,
+    2
+   ],
+   "finish": [
+    4,
+    5,
+    8
+   ],
+   "reachable": false,
+   "name": "A1"
+  },
+  {
+   "prompt": "Why can’t I reach upstairs in A1?",
+   "inspection": true,
+   "op": "route",
+   "area": [
+    [
+     2,
+     0,
+     2
+    ],
+    [
+     8,
+     6,
+     11
+    ]
+   ],
+   "start": [
+    5,
+    1,
+    2
+   ],
+   "finish": [
+    4,
+    5,
+    8
+   ],
+   "reachable": true,
+   "name": "A1"
+  },
+  {
+   "prompt": "Raise the quay by three, widen the street from five to nine, increase two floors to three and change spruce roofing to brick.",
+   "plan": {
+    "steps": [
+     {
+      "floors": 3,
+      "label": "Revise Waterfront",
+      "op": "district",
+      "raise": 3,
+      "roof": "brick",
+      "street": 9
+     }
+    ],
+    "title": "Revise Waterfront"
+   },
+   "options": [
+    "Revise Waterfront"
+   ],
+   "added": 44025,
+   "removed": 37031,
+   "replaced": 35855,
+   "blocks": 120143,
+   "issues": 0
+  },
+  {
+   "prompt": "Raise the quay by three, widen the street to nine, increase to three floors and use brick roofing",
+   "plan": {
+    "steps": [
+     {
+      "floors": 3,
+      "label": "Revise Waterfront",
+      "op": "district",
+      "raise": 3,
+      "roof": "brick",
+      "street": 9
+     }
+    ],
+    "title": "Revise Waterfront"
+   },
+   "options": [
+    "Revise Waterfront"
+   ],
+   "added": 44025,
+   "removed": 37031,
+   "replaced": 35855,
+   "blocks": 120143,
+   "issues": 0
+  },
+  {
+   "prompt": "Lower the quay by one",
+   "plan": {
+    "steps": [
+     {
+      "label": "Revise Waterfront",
+      "op": "district",
+      "raise": -1
+     }
+    ],
+    "title": "Revise Waterfront"
+   },
+   "options": [
+    "Revise Waterfront"
+   ],
+   "added": 14003,
+   "removed": 14003,
+   "replaced": 23163,
+   "blocks": 113149,
+   "issues": 0
+  },
+  {
+   "prompt": "Set street width to 7 and 3 storeys",
+   "plan": {
+    "steps": [
+     {
+      "floors": 3,
+      "label": "Revise Waterfront",
+      "op": "district",
+      "street": 7
+     }
+    ],
+    "title": "Revise Waterfront"
+   },
+   "options": [
+    "Revise Waterfront"
+   ],
+   "added": 8133,
+   "removed": 2156,
+   "replaced": 4333,
+   "blocks": 119126,
+   "issues": 0
+  },
+  {
+   "prompt": "Change the waterfront",
+   "error": "Specify Waterfront settings, for example “Raise the quay by 3, street width 9, 3 floors, brick roof”."
+  }
+ ]
+}

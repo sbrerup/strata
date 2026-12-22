@@ -34,33 +34,33 @@ th{width:25%}#combine{max-width:440px}#times{font-variant-numeric:tabular-nums}
 <main>
 <strong>STRATA &nbsp; / &nbsp; PAIRED REVISION TRIAL</strong>
 <h1>Does Assist save revision time?</h1>
-<p class="hint">Compare two ways to revise the same build in Strata. This optional timer runs offline. It sends nothing and keeps records only in this tab. Export JSON before leaving.</p>
+<p class="hint">Change the same build in Strata twice, once by hand and once with Assist. This page works without a network and sends nothing. It keeps the records only in this tab, so click <b>Export session JSON</b> before you close it.</p>
 <details>
-<summary>Read the trial protocol before starting</summary>
+<summary>Read the rules before you start</summary>
 <ol>
-<li>Take part only by choice. Use a builder code and verifier initials. Keep private prompts, credentials and client data out of notes and shared exports. This trial is separate from the <a href="START.html">Creative comparison</a>.</li>
-<li>Practice on another project first. Give each pair a consecutive round number within its brief. Odd rounds start with manual editing and even rounds start with Assist. Use equal numbers of both orders and rotate brief order across builders. Keep one Assist planner and version per study.</li>
-<li>Match the builder, device, Strata version, Minecraft version, pack, placement tools and settings within a pair. Open a fresh starter for each run. Keep both project copies and evidence separate. Prepare one untouched disposable target per format. Never test on a live build.</li>
-<li><b>Manual</b> uses the normal Strata editor without Assist. <b>Assist</b> uses the built-in panel for the requested change. Record the planner, requests, rejected drafts and any manual fallback. Allow the same normal editor tools in both runs. Exclude macros, scripts, automated solutions and external authoring. Use the local planner to stay offline.</li>
-<li>Reveal the order at the start of revision. Include planning, prompts, model latency, reviews, corrections, approval and undo/redo checks. Transfer covers saving and preparing both reviewed exports. Verification covers reopening the project and independently placing and checking each export. Repair includes all corrections, re-export and rechecks. Pause only for client wait.</li>
-<li>Compare the delivered build with its starter at the same coordinates. Count additions plus replacements once per position. Count removed positions separately. Check block states, intentionally cleared cells and neighboring updates. Check links after reopening the native file. Record unintended edits even if corrected. A zero means the verifier actually checked.</li>
-<li>Keep every attempt, including blocks and incomplete verification. A faster outcome requires matched, independently verified runs, balanced orders and strictly lower Assist medians for revision and total delivery. Both runs must match the measured targets with zero outside edits, unintended changes and final errors. Waterfront also reports attempts under 20 minutes for revision, transfer and repair together. See the <a href="../ROADMAP.md#how-we-will-measure-success">roadmap</a> for the separate release criteria.</li>
+<li><b>Taking part is voluntary.</b> Use a code for the builder and initials for the person who checks. Keep private requests, passwords and client data out of the notes and the exported files. The <a href="START.html">comparison with Creative</a> is another trial.</li>
+<li><b>Practice on another project first.</b> Number the pairs of each brief 1, 2, 3 and so on. Odd rounds start by hand, even rounds start with Assist. Do as many of one kind as of the other, and change the order of the briefs from builder to builder. Use the same choice in Assist and the same version for the whole study.</li>
+<li><b>Make both runs of a pair equal:</b> builder, computer, Strata version, Minecraft version, resource pack, the tool that places the files, and settings. Open a fresh starter for each run. Keep both copies and their evidence apart. Prepare one untouched place for each file format, in a world that can be thrown away. Never test on the real build.</li>
+<li><b>Manual</b> is the normal editor without Assist. <b>Assist</b> uses the <b>Assist</b> tab for the change. Write down which choice was used there (<b>Offline commands</b> or <b>Codex</b>), the requests, the proposals that were turned down and everything that was done by hand instead. All other tools of the editor are allowed in both runs. Macros, scripts, ready-made solutions and work outside Strata are not. To stay offline, use <b>Offline commands</b>.</li>
+<li><b>What each time includes.</b> The request appears when you start the clock. The revision includes planning, typing requests, waiting for the answer, looking, correcting, applying and trying undo and redo. Transfer is saving and preparing both exports. Verification is opening the project again and another person placing and checking each export. Repair is every correction, new export and new check. Click <b>Client wait</b> only while you wait for the client.</li>
+<li><b>Compare the result with its starter</b>, cell by cell. Count each added or replaced block once, and removed blocks separately. Check the states of blocks, cells that were cleared on purpose and neighbors that the game has updated. Open the project file again and check the links. Write down unwanted edits even if they were corrected. A zero means that somebody really checked.</li>
+<li><b>Keep every attempt</b>, also those that were stopped or not checked. Assist is only called faster when the runs match, another person has checked them, both orders are equally common, and the middle times (medians) for the revision and for the whole delivery are both shorter with Assist. Both runs must reach the expected numbers with no edits outside Strata, no unwanted changes and no mistakes at the end. For the waterfront, the page also shows the runs in which revision, transfer and repair together took less than 20 minutes. The <a href="../ROADMAP.md#how-we-will-measure-success">roadmap</a> says what Strata has to reach before a release.</li>
 </ol>
 </details>
 <div class="grid">
 <section>
 <h2>1 &nbsp; Match the runs</h2>
 <fieldset id="setupFields">
-<label>Revision brief<select id="brief"></select></label>
+<label>Brief<select id="brief"></select></label>
 <div class="fields">
 <label>Builder code<input id="builder" placeholder="B01" maxlength="60"></label>
 <label>Round number<input type="number" id="round" value="1" min="1" step="1"></label>
 </div>
-<label>Assist planner and version for this pair<input id="planner" placeholder="Local planner · build number"></label>
-<label>Device, versions, pack, tools and verifier initials<textarea id="setup" rows="2"></textarea></label>
+<label>Choice in Assist and Strata version for this pair<input id="planner" placeholder="Offline commands · 2.0.0"></label>
+<label>Computer, versions, resource pack, tools and initials of who checks<textarea id="setup" rows="2"></textarea></label>
 </fieldset>
 <p id="starter"></p>
-<small>Open a fresh copy. Set the indicated starting selection before revealing the request.</small>
+<small>Open a fresh copy. Make the selection named here before you reveal the request.</small>
 </section>
 <section>
 <h2>2 &nbsp; Time the revision</h2>
@@ -83,29 +83,29 @@ th{width:25%}#combine{max-width:440px}#times{font-variant-numeric:tabular-nums}
 <fieldset id="resultFields" disabled>
 <div class="fields">
 <label>Added + replaced<input type="number" id="changed" min="0"></label>
-<label>Removed cells<input type="number" id="removed" min="0"></label>
+<label>Removed blocks<input type="number" id="removed" min="0"></label>
 <label>Final blocks<input type="number" id="blocks" min="0"></label>
-<label>Unintended edits<input type="number" id="unintended" min="0"></label>
-<label>Final errors<input type="number" id="errors" min="0"></label>
-<label>Outside edits<input type="number" id="external" min="0"></label>
+<label>Unwanted edits<input type="number" id="unintended" min="0"></label>
+<label>Mistakes at the end<input type="number" id="errors" min="0"></label>
+<label>Edits outside Strata<input type="number" id="external" min="0"></label>
 </div>
-<label><input type="checkbox" id="native">Checked undo, redo, reopening and retained native links or protections.</label>
-<label><input type="checkbox" id="placed">A verifier independently placed the Axiom and Litematica exports on separate disposable targets.</label>
-<label><input type="checkbox" id="verified">Checked the brief, appearance, coordinates and relevant in-game behavior on both targets.</label>
-<label><input type="checkbox" id="condition">Followed the assigned editing method. Recorded every fallback and tool switch.</label>
-<label>Evidence references, requests, changes, errors, repairs and rechecks or reason for blocking
-<textarea rows="3" id="notes" placeholder="Include both export names and where the verifier kept the comparison records."></textarea></label>
+<label><input type="checkbox" id="native">Undo, redo and opening the file again work. Links and protected areas are still there.</label>
+<label><input type="checkbox" id="placed">Another person placed the Axiom file and the Litematica file, each in its own place that can be thrown away.</label>
+<label><input type="checkbox" id="verified">In both places, the brief, the looks, the coordinates and the behavior in the game were checked.</label>
+<label><input type="checkbox" id="condition">The builder worked in the way that was asked for. Every exception and change of tool is written down.</label>
+<label>Where the evidence is, requests, changes, mistakes, repairs and new checks, or what stopped the run
+<textarea rows="3" id="notes" placeholder="Name both exported files and the place where the comparison is kept."></textarea></label>
 <button class="main" id="save">Record run</button> <span id="feedback" role="status"></span>
 </fieldset>
-<small>Leave unmeasured counts blank. A missing check or count keeps the comparison open.</small>
+<small>Leave a number empty if nobody checked it. The comparison then stays open.</small>
 </section>
 <section>
 <h2>4 &nbsp; Compare pairs</h2>
-<p class="hint">Medians in seconds, manual / Assist. Delivery includes verification and repairs. Client wait is separate. Only recorded sessions contribute.</p>
+<p class="hint">Middle times (medians) in seconds, by hand / with Assist. Delivery includes the check and the repairs, but not the waiting for the client. Only recorded runs count.</p>
 <table id="results"></table>
 <ol id="records"></ol>
 <button id="download" disabled>Export session JSON</button>
-<label>Combine exports from this study<input type="file" id="combine" accept=".json" multiple></label>
+<label>Add files of this study that you exported before<input type="file" id="combine" accept=".json" multiple></label>
 </section>
 </main>
 <script src="assist.js"></script>

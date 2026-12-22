@@ -1,0 +1,5 @@
+incoming 4 remote 4
+block/0  1  0 | 0, 1, 0 | minecraft:spruce_planks | minecraft:dark_oak_planks
+Part/320238ad-618f-4e1c-84bb-6f808d31d2d2 | Part   ·   320238ad-618f-4e1c-84bb-6f808d31d2d2 | Local version | Peer version
+Object/2e12ca772d82f0816a68edb1dadabf9395022d8fe9b22e8c62dcb3503a2178ce | Object   ·   2e12ca772d82f0816a68edb1dadabf9395022d8fe9b22e8c62dcb3503a2178ce | Local version | Peer version
+Settings/UnitPrices | Settings   ·   UnitPrices | Local version | Peer version

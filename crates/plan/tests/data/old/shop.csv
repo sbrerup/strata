@@ -1,0 +1,26 @@
+Revision,Crew,Category,Item or action,Quantity,Stack size,Full stacks,Loose items,Phase,X,Y,Z,Instructions
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew A",Item,"minecraft:birch_planks",60,64,0,60,,,,,
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew A",Item,"minecraft:chest",2,64,0,2,,,,,
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew A",Item,"minecraft:lantern",2,64,0,2,,,,,
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew A",Item,"minecraft:oak_sign",2,16,0,2,,,,,
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew A",Item,"minecraft:white_banner",2,16,0,2,,,,,
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Sign","minecraft:oak_sign",1,,,,"Furnishings",4,62,3,"Front black · 1 “West gate”  2 “”  3 “”  4 “”"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Sign","minecraft:oak_sign",1,,,,"Furnishings",4,62,3,"Back black · 1 “Shop”  2 “”  3 “”  4 “”"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Sign","minecraft:oak_sign",1,,,,"Furnishings",13,62,3,"Front black · 1 “West gate”  2 “”  3 “”  4 “”"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Sign","minecraft:oak_sign",1,,,,"Furnishings",13,62,3,"Back black · 1 “Shop”  2 “”  3 “”  4 “”"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:armor_stand",1,,,,"Furnishings",3,62,4,"Pos 3.5, 62, 4.5 · Rotation 135, 0 · Show arms"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Equipment","minecraft:iron_helmet",1,,,,"Furnishings",3,62,4,"minecraft:armor_stand · head"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Banner","minecraft:white_banner",1,,,,"Furnishings",4,62,4,"blue minecraft:cross"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:armor_stand",1,,,,"Furnishings",12,62,4,"Pos 12.5, 62, 4.5 · Rotation 135, 0 · Show arms"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Equipment","minecraft:iron_helmet",1,,,,"Furnishings",12,62,4,"minecraft:armor_stand · head"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Banner","minecraft:white_banner",1,,,,"Furnishings",13,62,4,"blue minecraft:cross"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:block_display",1,,,,"Furnishings",3,62,5,"Pos 3.5, 62, 5.5 · Rotation 90, 0 · scale 0.5, 0.5, 0.5 · translation -0.25, 0, -0.25 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · minecraft:oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Stock","minecraft:diamond",12,,,,"Furnishings",4,62,5,"minecraft:chest · slot 8"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:block_display",1,,,,"Furnishings",12,62,5,"Pos 12.5, 62, 5.5 · Rotation 90, 0 · scale 0.5, 0.5, 0.5 · translation -0.25, 0, -0.25 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · minecraft:oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Stock","minecraft:diamond",12,,,,"Furnishings",13,62,5,"minecraft:chest · slot 8"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:item_display",1,,,,"Furnishings",3,62,6,"Pos 3.5, 62, 6.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0.5, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Display item","minecraft:apple",1,,,,"Furnishings",3,62,6,"minecraft:item_display"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:item_display",1,,,,"Furnishings",12,62,6,"Pos 12.5, 62, 6.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0.5, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Display item","minecraft:apple",1,,,,"Furnishings",12,62,6,"minecraft:item_display"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:text_display",1,,,,"Furnishings",3,62,7,"Pos 3.5, 62, 7.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · Market"
+"Approved design fb4b83ad-d282-4ffb-8c03-66723149c2e6","Crew B","Object","minecraft:text_display",1,,,,"Furnishings",12,62,7,"Pos 12.5, 62, 7.5 · Rotation 90, 0 · scale 1, 1, 1 · translation 0, 0, 0 · left_rotation 0, 0, 0, 1 · right_rotation 0, 0, 0, 1 · Market"

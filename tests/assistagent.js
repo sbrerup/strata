@@ -2,13 +2,14 @@
 
 // Real headless processes. Exercise one-shot commands, durable review receipts
 // and multi-turn tool calls without a provider, login, display or network.
+// Usage: node tests/assistagent.js [path/to/strata]
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const {spawn,spawnSync} = require("node:child_process");
 const {once} = require("node:events");
-const {env, modern, session} = require("./mcpclient");
+const {binary, env, modern, session} = require("./mcpclient");
 const example = name => path.join(__dirname, "../examples", name);
 const cottage = example("Gabled Cottage.strata");
 const walk = example("Lantern Walk.plan.json");
@@ -21,7 +22,6 @@ const json = JSON.stringify;
 const size = value => Buffer.byteLength(json(value));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(),"strata-agent-"));
 const output = name => path.join(dir,name);
-const binary = process.argv[2];
 
 function agent(args, {error} = {}) {
   const cmd = ["--agent", ...args.map(a => typeof a === "string" ? a : json(a))];

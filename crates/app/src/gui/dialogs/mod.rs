@@ -1,0 +1,35 @@
+//! Dialogs, one file for each. All of them open with `open(ed)`.
+
+pub mod about;
+pub mod agents;
+pub mod alternatives;
+pub mod bounds;
+pub mod camera;
+pub mod checks;
+pub mod client;
+pub mod clip;
+pub mod district;
+pub mod gaps;
+pub mod layers;
+pub mod materials;
+pub mod mirror;
+pub mod mix;
+pub mod modeling;
+pub mod palettes;
+pub mod part;
+pub mod paste_at;
+pub mod phases;
+pub mod progress;
+pub mod project;
+pub mod radial;
+pub mod replace;
+pub mod resize;
+pub mod revisions;
+pub mod shift;
+pub mod site;
+pub mod stack;
+pub mod state;
+pub mod style;
+pub mod team;
+pub mod terrain;
+pub mod updates;

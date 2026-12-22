@@ -2,13 +2,13 @@
 
 // Drive a real subprocess. Each exchange must produce exactly one JSON line on
 // stdout, including after malformed requests, oversized lines and notifications.
+// Usage: node tests/assistmcp.js [path/to/strata]
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const {spawnSync} = require("node:child_process");
-const {env, modern, session} = require("./mcpclient");
-const binary = process.argv[2];
+const {binary, env, modern, session} = require("./mcpclient");
 
 async function checks(dir) {
   const input = path.join(dir, "source.strata");

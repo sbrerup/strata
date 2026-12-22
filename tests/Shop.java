@@ -10,8 +10,8 @@ import com.moulberry.axiom.blueprint.BlueprintIo;
 import com.moulberry.axiom.world_modification.CompressedBlockEntity;
 import com.mojang.math.Transformation;
 
-// Run with the same classpath as Interop.java. The argument is the directory
-// passed to STRATA_SHOP_FIXTURES when running the editor workflow test.
+// Run by check-interop.sh, with the same classpath as Interop.java. The argument is the folder
+// that the tests of Strata filled through STRATA_FIXTURES.
 class Shop {
     final boolean revised;
     Shop(boolean revised) { this.revised = revised; }

@@ -1,107 +1,152 @@
 # Strata Assist
 
-Press **Ctrl+K** or choose **Plan → Strata Assist**. Codex is selected by default. Opening Assist starts no sign-in and sends no project data. To work with Claude on a Claude subscription, [connect Claude Code](MCP.md#set-up-mcp-once) through **Plan → Local agent…** instead.
+Describe a change in words, look at it in 3D, then click **Apply**. Nothing in your build changes before that. One **Ctrl+Z** takes the whole change back.
 
-## Connect Codex
+Press **Ctrl+K** or choose **Plan → Strata Assist**. There are three ways to get a proposal.
 
-1. Choose **Connect Codex**. Strata checks the account in the local Codex installation. If you're signed out, complete **Sign in with ChatGPT** in the browser. An eligible [ChatGPT plan provides subscription access to Codex](https://learn.chatgpt.com/docs/auth#openai-authentication).
-2. Once your plan appears, open **File → Open example → Gabled Cottage**. Select **Roof profile** in **Parts** and return to Assist. Try *Give the roof a warmer, lighter finish. Keep the ridge, pitch and every linked section consistent.*
-3. Press **Ctrl+Enter** or **Preview proposal**. Check the account, workspace and project summary. **Show full request** reveals the exact project data. Choose **Send to Codex** to use your Codex allowance. Each refinement has its own confirmation.
-4. Inspect the proposal in 3D. Use **Refine** for another version. To include a pair of views, select **Send two preview angles with refinement**. **Apply** commits the reviewed change in one undo step.
+| Way | What it needs | Where you type |
+| --- | --- | --- |
+| [Claude](#work-with-claude) or another agent | Claude Code and your Claude subscription | In Claude. You review in Strata. |
+| [Offline commands](#compare-three-castles) | Nothing. Strata starts with this choice. | In Assist |
+| [Codex](#connect-codex) | The Codex CLI and a ChatGPT plan | In Assist |
 
-![Connect Codex in Strata Assist with the linked cottage roof selected](examples/Connect%20Codex.png)
+## Work with Claude
 
-**Account and privacy.** Strata uses [Codex App Server](https://learn.chatgpt.com/docs/app-server#authentication-modes) over a local process. Codex manages sign-in and credentials. Strata keeps the account identity in memory while connected and checks it again before each request. **Disconnect** clears the Strata connection and leaves the shared Codex sign-in intact. Connect again when you next launch Strata.
+Do this once.
 
-Each request starts a temporary, read-only Codex session with built-in tools and MCP servers disabled. Codex receives the reviewed context, prompt and optional image. For small selections, the context can include a map of exact block states and positions, up to 512 cells and 4 KiB. **Show full request** lets you check the map before sending. **Refine** also sends the selected plan and previous findings, including any validation error.
+1. In Strata, choose **Plan → Local agent…** and click **Copy Claude Code setup**.
+2. Paste the command into PowerShell (on Linux, a terminal) and press **Enter**.
 
-**Let Codex inspect geometry and test drafts for this request** is off by default. When checked, Codex can make up to eight [tool calls](https://learn.chatgpt.com/docs/app-server#dynamic-tool-calls-experimental) against a temporary copy. It can read regions across the project, look up block states, test edits, trace routes and check support. Those results can include coordinates and survey geometry outside the selection. Strata limits the extra replies to 16 KiB each and 64 KiB in total. The tools send no further images or files. Codex can reference a tested plan directly. Strata recalculates each returned plan before review. No tool can apply or save it.
+From then on:
 
-**Setup and troubleshooting**
+1. Open your project in Strata and start a new Claude session.
+2. Tell Claude what you want, for example *Look at the project I have open in Strata and make the roof lighter.*
+3. When Strata says **Agent proposal ready**, press **Ctrl+K**. Look at the change and click **Apply** or **Discard**.
 
-- Strata looks for the `codex` executable on your PATH, then checks `/usr/lib/chatgpt/resources/codex` on Linux. Set `STRATA_CODEX_BIN` to an absolute executable path if needed. The [Codex CLI](https://learn.chatgpt.com/docs/cli) is installed separately.
-- If **Connect Codex** reports a read-only profile, launch Strata from your desktop and check that Codex can write to `CODEX_HOME` (usually `~/.codex`, or `%USERPROFILE%\.codex` on Windows). You can select and copy the error under the Assist button.
-- If Codex uses an API key, Strata stops before sending. Use the ChatGPT sign-in in Codex and reconnect when ready. This can affect other apps sharing that Codex profile. **Custom endpoint** is a separate choice.
-- Strata briefly waits if Codex is still looking up your workspace. If the account or workspace changes, reconnect and review the destination. If you hit a usage limit, check your Codex plan. Strata never retries through a paid API key.
-- The integration requires a Codex app server with isolated dynamic tools. This feature is experimental. If the server cannot confirm isolation, Strata stops before sharing project data. Update the Codex installation and try again.
+Claude can see your unsaved work, but it cannot change the build. You can also say “the block I’m holding” or “what I see in the 3D view”. [Work in the open editor](MCP.md#work-in-the-open-editor) has the details, the Claude desktop app and the switch that keeps agents out.
 
 ## Compare three castles
 
-For a repeatable walkthrough, select **Offline commands** in the provider menu. This mode uses built-in English rules and procedural generators. Codex may suggest different designs.
+This works without an account and without a network. **Offline commands** follow built-in English rules, so the same request always gives the same proposal.
 
-1. Start a blank project with **Ctrl+N**. Press **Ctrl+K** and ask **Show three Japanese castle designs**.
-2. Select **Battlements**, **Peaked towers** or **Spires** under the viewport. A compact window uses a list. Drag to orbit and scroll to zoom. **Frame** restores the framing.
-3. Check the dimensions, materials and findings on the right. **Apply** adds editable blocks and parts. **Discard** leaves the project alone. In the editor, **Ctrl+Z** reverses the entire accepted change.
-4. Open **Parts** to work on the linked towers. Save as a Strata project to keep links, notes and future steps.
+1. Press **Ctrl+N** for a blank project, then **Ctrl+K**.
+2. Click **Compare three Japanese castles** under **Try a request**, or type *Show three Japanese castle designs*.
+3. Click **Preview proposal** or press **Ctrl+Enter**.
+4. Choose **Battlements**, **Peaked towers** or **Spires** under the picture. A small window shows a list at the right instead. Drag to orbit and scroll to zoom. **Frame** brings the whole design back into view.
+5. Check the materials and findings at the right. **Apply 3,903 block changes** builds the first castle. **Discard** leaves the project alone.
 
-![Strata comparing three Japanese castle designs in a 3D review](examples/Assist%20Castle.png)
+![Three Japanese castle designs in the review](examples/Assist%20Castle.png)
 
-The first design has 3,903 blocks. Open **File → Open example → Assist Castle** or use the [project](examples/Assist%20Castle.strata), [Litematica schematic](examples/Assist%20Castle.litematic) or [Axiom blueprint](examples/Assist%20Castle.bp).
+The castle comes with named parts, so you can edit its linked towers in **Parts**. Save it as a Strata project to keep the links. The finished castle is under **File → Open example → Assist Castle**, and also as a [project](examples/Assist%20Castle.strata), a [Litematica schematic](examples/Assist%20Castle.litematic) and an [Axiom blueprint](examples/Assist%20Castle.bp).
 
 ## Revise an existing build
 
-Open **File → Open example → Gabled Cottage**. In **Parts**, select **Roof profile**. Ask **Make the whole roof lighter. Keep the ridge and pitch.** Compare oak and birch. Turn off **Include 8 linked copies** to change six source stairs. Turn it back on for all 54. The nine ridge slabs stay in place. A hand edit or an excluded region in a copy can reduce the total. Review the skipped count.
+1. Choose **File → Open example → Gabled Cottage** and select **Roof profile** in **Parts**.
+2. In Assist, ask *Make the whole roof lighter. Keep the ridge and pitch.*
+3. Compare oak and birch. Each one changes 54 stairs: six in the source and 48 in its linked copies. The nine ridge slabs stay.
+4. Turn off **Include 8 linked copies** to change only the six source stairs.
 
-![Gabled Cottage with an oak roof and controls for linked copies](examples/Assist%20Roof.png)
+![The cottage with an oak roof and the switch for linked copies](examples/Assist%20Roof.png)
 
-**Before** and **Preview** keep the same camera. **Changes** outlines up to 2,048 changed cells. Blue marks additions and replacements. Red marks removals. The totals cover the full edit. Use **Refine** with a follow-up such as *Use birch instead*. Each proposal is recalculated from the original project. **Edit steps** lets you change the [operation fields](src/assist.h) directly and recalculate.
+**Before** and **Preview** keep the same camera. **Changes** marks new and replaced blocks in blue and removed blocks in red.
 
-| Start here | Try this request | What to check |
+To go on from a proposal, type a wish such as *Use birch instead* and click **Refine**. **Edit steps…** opens the plan as text. After an edit there, **Recalculate** works it out again from the original project. If a copy was edited by hand or has an exception, it can be skipped, so read the count of skipped blocks.
+
+### More requests to try
+
+| Start with | Ask for | What to look at |
 | --- | --- | --- |
-| Blank project | Build a Nordic house with a garden | Choose **Through step 1** to approve just the house. |
-| Blank project | Show three market variations | Compare awnings and linked stalls. |
-| Selected footprint | Build a roof then check the build | Inspect the ridge above the footprint and any support findings. |
-| Suncrest Viaduct | Widen Road and parapets by 2 along Z, repeat center | Check the centered deck, original gate and 13,916 final blocks. |
-| Waterfront | Why can’t I reach upstairs in A1? | Inspect the route or obstruction. **Show route in editor** keeps the path visible. |
-| Waterfront | Raise the quay by three, widen the street to nine, increase to three floors and use brick roofing | This revises the whole district. Review the gatehouse, 40 entrances and 12 crossings. |
-| Priced selection | Reduce cost by 25% | Check the proposed material substitution and achieved savings. |
-| Solid, unlinked selection | Reduce survival material requirements by 25% while keeping the silhouette | Check the enclosed blocks that would be removed. A thin shell may offer no savings. |
+| Blank project | Build a Nordic house with a garden | Choose **Through step 1** to build only the house. |
+| Blank project | Show three market variations | Three kinds of awnings |
+| Selected footprint | Build a roof then check the build | The ridge rises above the footprint. |
+| Suncrest Viaduct | Widen Road and parapets by 2 along Z, repeat center | The road becomes 13 blocks wide. The build has 13,916 blocks afterward. |
+| Waterfront | Why can’t I reach upstairs in A1? | The route, or what blocks it. **Show route in editor** keeps it visible. |
+| Waterfront | Raise the quay by three, widen the street to nine, increase to three floors and use brick roofing | This changes the whole district. Check the 40 entrances and 12 crossings. |
+| Briarwind Mill | Route from -5,6,2 to -5,11,1 | A climb with 13 steps and five blocks up |
+| Gabled Cottage | Replace only the west-facing spruce stairs with oak stairs in the whole roof. | 27 stairs change, three in the source and 24 in copies. |
+| Selection with [prices](#save-project-decisions) | Reduce cost by 25% | The cheaper material and the real saving |
+| Solid selection without links | Reduce survival material requirements by 25% while keeping the silhouette | The hidden blocks that would go. A thin shell may offer nothing to save. |
+
+**Try a request** in Assist always lists three requests that fit the open project.
 
 ### Choose the scope
 
-For a new design, start on a blank grid or select an empty volume. A one-layer selection acts as a footprint. The front faces negative Z. On a blank grid you can include dimensions in X × Y × Z order. Each axis is limited to 128 blocks per generated section.
+- **New design:** start on a blank grid or select an empty volume. A selection one layer high counts as a footprint. The front faces north (negative Z). You can also name a size as X × Y × Z, up to 128 blocks per side.
+- **Existing build:** select a region or name a part. Checks and routes can also cover the whole project. A route uses the coordinates of the feet.
+- **What Assist can generate:** houses, castles, markets, towers, interiors, gardens, entrances, roofs and floors.
 
-Generators cover houses, castles, markets, towers, interiors, gardens, entrances, roofs and floors. Interiors can reuse the selected floor. **Generating a roof replaces the selected roof volume** and a pitched ridge can rise above it. A floor replaces the bottom layer only. To change just the material, ask to replace one block type with another of the same shape.
+**A generated roof replaces everything in its selected volume**, and a pitched ridge can rise above it. A floor replaces only the bottom layer. To change just the material, ask to replace one block with another of the same shape.
 
-For an existing build, select a region or name a part. Checks and routes can also use the project as a whole. A route uses feet coordinates, for example *Route from -5,6,2 to -5,11,1* in Briarwind Mill. The route and build checks approximate game behavior. Verify placement and movement in the intended game version.
+Routes and build checks follow the rules of the game closely, but only the game itself can confirm them.
 
 ### Draw or revise offline
 
-With **Offline commands** selected, try *Draw a hollow box of stone from -4,0,-3 to 4,5,3*, *Place a sea lantern at 1,3,2*, or *Fill the selection with glass then stack 4 linked copies along -Z with gap 1*. On an existing project, name a part or select the intended cells. **Refine** can adjust the material with *Use birch instead* or add an edit to the current draft. Check the planned steps to see how Strata interpreted the request.
+These requests also work with **Offline commands**:
 
-On the cottage try *Replace only the west-facing spruce stairs with oak stairs in the whole roof.* The direction describes the block’s facing. Three matching source stairs and 24 in copies change. For positions like the west side of a building, select that region or give an explicit area in a plan.
+- *Draw a hollow box of stone from -4,0,-3 to 4,5,3*
+- *Place a sea lantern at 1,3,2*
+- With a selection: *Fill the selection with glass then stack 4 linked copies along -Z with gap 1*
 
-For exact geometry, paste a [JSON plan](MCP.md#propose-changes) into Offline commands. You can also drop a `.plan.json` onto the editor or choose **Plan → Local agent… → Review plan file…**. These paths work without an account or an agent. Strata recomputes the changes on the open project and ignores any supplied report. Try [Lantern Walk](examples/Lantern%20Walk.plan.json) on an empty grid and inspect its [cutaway](examples/Lantern%20Walk.png).
+“West-facing” means the direction a block faces. For the west side of a building, select that region.
 
-Choose **Copy plan** in the review to take the exact steps to an agent or save them as a `.plan.json` file. It copies the current option, linked-copy setting and steps through the selected milestone. If the plan uses your selection, the copied steps include its coordinates. Keep the original project for replay. Copying leaves the design untouched.
+If Strata does not understand all of a request, it says so and changes nothing.
 
-For an example with furnishings, open **File → Open example → Furnished Shop** and drop [East Counter.plan.json](examples/East%20Counter.plan.json) onto it. Review the sign and diamond stock separately from building materials. [Furnishing reads and edits](MCP.md#revise-a-furnished-counter) are available to local clients. The optional Codex planning tools omit them.
+### Use a plan file
 
-For ongoing work with an external client, [set up MCP once](MCP.md#set-up-mcp-once). The client can inspect unsaved work and send a proposal to Assist. When reviewing a linked drawing, pattern or material mix, turn **Include linked copies** on or off to see the effect. Check the findings for skipped copies before applying.
+A plan is a small JSON file that lists the exact steps. An agent can write one, and you can review it without the agent. Drop a `.plan.json` file onto the editor or choose **Plan → Local agent… → Review plan file…**. You can also paste the JSON into Assist while **Offline commands** is selected. Strata works out the changes on the open project again and ignores any report in the file.
+
+- Try [Lantern Walk](examples/Lantern%20Walk.plan.json) on an empty grid and look at its [cutaway](examples/Lantern%20Walk.png).
+- For signs and chests, choose **File → Open example → Furnished Shop** and drop [East Counter.plan.json](examples/East%20Counter.plan.json) onto it.
+
+**Copy plan** in the review copies the steps you see, with your choice for linked copies. If a step used your selection, the copy holds its coordinates. Keep the original project if you want to repeat the plan. [All operations and their fields](MCP.md#propose-changes) are in the agent guide.
 
 ### Save project decisions
 
-**Project notes** stores a style, comma-separated palette, client brief, decisions and unit prices in the project. Offline commands use supported styles and materials. **Image…** suggests materials by matching colors locally. Explicit materials in the request take priority over the image and saved palette. An image supplies design guidance, with no automatic reconstruction of its geometry.
+Click **Project notes** in Assist to save a style, a material palette, the client brief, decisions and item prices in the project. Offline commands use the style and palette. Codex and agents such as Claude also read the brief and decisions.
 
-Set prices one per line, for example `spruce_stairs=3` and `oak_stairs=1`. Unpriced items cost one unit. Cost optimization looks for a single cheaper compatible substitution. Item optimization removes fully enclosed structural blocks. Both report the measured result against the target. Unmet targets can still yield a proposal.
+- **Prices** go one per line, for example `spruce_stairs=3` and `oak_stairs=1`. Items without a price cost one unit.
+- **Reduce cost** looks for the one cheaper material that saves most. **Reduce materials** removes blocks that are enclosed on all sides. Both show the result next to your target, also when they miss it.
+- **Image…** picks matching materials from a picture, on this computer. Materials that you name in the request come first. The picture is a guide for the style. Strata does not rebuild what it shows.
 
-Use **Plan → Survey and site changes** to protect landmarks. Written notes guide a model. Only explicit protection regions enforce placement restrictions.
+Notes guide a proposal, but they do not protect anything. To protect a landmark, choose **Plan → Survey and site changes…**.
 
 ### Continue a commission
 
-Join instructions with *then* for up to 12 ordered steps. Choose **Through step 2**, for example, to apply just the first two steps. When later edits remain, leave **Save remaining steps in project** checked. Save the project. After reopening it, choose **Continue commission…** in Assist to recheck the next steps against the current build. They require a new review. The project keeps one pending commission.
+1. Join up to 12 steps with *then*.
+2. In the review, choose for example **Through step 2** to apply only the first two steps. Leave **Save remaining steps in project** checked.
+3. Save the project.
+4. Later, open it again and click **Continue commission…** in Assist. Strata checks the remaining steps against the build as it is then, and you review them again.
 
-## Connect a model
+A project keeps one unfinished commission at a time.
 
-1. For a separate model service, select **Custom endpoint** in Assist and click its settings icon. Enter the full URL of a Chat Completions endpoint, its model ID and an optional bearer token. Use HTTPS for a hosted provider. A loopback server can use HTTP, for example `http://127.0.0.1:8080/v1/chat/completions`.
-2. Choose a model that supports JSON object responses. Image requests also require image input. Session settings last until Strata closes. For launch defaults, set `STRATA_AI_URL`, `STRATA_AI_MODEL` and optionally `STRATA_AI_KEY` in the process environment. Keep keys out of project files and notes.
-3. Preview your request. Review the destination, prompt, project summary and any image before pressing **Send request**. The summary can include coordinates, part names, prices, protected areas, notes, materials and an exact map of a small selection. Refinement can also include the previous plan and findings.
-4. To get visual feedback on a proposed change, select **Send two preview angles with refinement**, describe the revision and click **Refine**. Review both views before sending. They can show signs and display text. Inspect fine shapes, objects and lighting in the desktop viewport.
+## Connect Codex
 
-The model can propose up to three plans using the same operations as the editor. Strata validates them locally. Unknown operations, unsupported materials and conflicts can stop a proposal. Review the actual area, block counts and findings even when the proposal passes. A request never applies an edit automatically.
+This needs the [Codex CLI](https://learn.chatgpt.com/docs/cli) on your computer and a [ChatGPT plan that includes Codex](https://learn.chatgpt.com/docs/auth#openai-authentication).
 
-For an external agent, use the [file commands or MCP](MCP.md) for a saved build, or [the open editor](MCP.md#work-in-the-open-editor) for unsaved work. The builder reviews live changes in Assist. A file client can save only to a new native project after approval.
+1. In Assist, change **Offline commands** to **Codex** and click **Connect Codex**. If you are signed out, sign in with ChatGPT in the browser. Your plan then appears in Assist.
+2. Open **File → Open example → Gabled Cottage** and select **Roof profile** in **Parts**. Ask *Give the roof a warmer, lighter finish. Keep the ridge, pitch and every linked section consistent.*
+3. Click **Preview proposal**. Check what would be sent. **Show full request** shows the exact text. **Send to Codex** uses your Codex allowance.
+4. Review the proposal as usual. **Refine** asks Codex again and shows you the new request first. Check **Send two preview angles with refinement** to let Codex see the design from two sides.
+
+![Assist with Codex selected and the cottage roof as its scope](examples/Connect%20Codex.png)
+
+**What Codex receives.** Your request, a summary of the project, the notes, and an image if you chose one. For a selection of up to 512 cells, it can include the exact blocks. A refinement also sends the plan and its findings. Each request runs in a temporary, read-only Codex session without files, commands or other tools. If Codex does not confirm this, Strata stops before it sends anything.
+
+**Let Codex inspect geometry and test drafts for this request** is off at first. When you check it, Codex can ask Strata up to eight questions about the whole project, for example about blocks, routes and support. The answers can include coordinates and the surveyed site. Codex can never apply or save anything.
+
+**Your account.** Codex keeps the sign-in. Strata remembers the account only until it closes and checks it again before each request. **Disconnect** makes Strata forget it and leaves Codex signed in.
+
+### If Codex does not connect
+
+- **Codex was not found:** install the Codex CLI, or set `STRATA_CODEX_BIN` to the full path of its program.
+- **Codex needs a writable profile:** check that you can write to the Codex folder. That is `CODEX_HOME`, normally `~/.codex`, or `%USERPROFILE%\.codex` on Windows.
+- **Strata asks for ChatGPT sign-in:** sign in to Codex with ChatGPT and connect again. Other apps that use the same Codex are affected too.
+- **The account or workspace changed:** connect again and check the name before you send.
+- **Codex could not isolate the session, or does not support the startup options:** update Codex and try again.
+- **A usage limit:** check your ChatGPT plan or wait.
+
+You can select and copy the message under the button.
 
 ## Measure revision time
 
-Open [the paired trial](trials/assist.html) locally. Start each manual and assisted run from the same original project. Record revision, transfer, verification and repair time and export the records before closing the tab. The [automated checks](tests/assisttrials.js) verify the target counts and timer behavior. Builder timings and in-game acceptance are still open.
+The [paired trial](trials/assist.html) is a page with a timer. It compares changing a build by hand with using Assist. Start each run from the same original project and export the records before you close the page. [Automated tests](tests/assisttrials.js) check the target counts and the timer. Nobody has recorded times with real builders yet.

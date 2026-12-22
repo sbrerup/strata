@@ -1,6 +1,4 @@
-build*/
-*.user
-.cache/
+/target/
 
 # Keep the printable tutorial linked from README.md.
 /output/*

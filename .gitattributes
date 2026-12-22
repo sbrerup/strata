@@ -1,2 +1,4 @@
 # Scripts, embedded lessons and test fixtures need the same bytes on every system.
 * text=auto eol=lf
+# Written by the old program, and compared byte for byte.
+crates/plan/tests/data/old/* -text

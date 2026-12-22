@@ -1,0 +1,60 @@
+84,32,3;138,18,-5;0;1|1812 224 0 0 1786 1722 -1 0 0|84,32,3|0|Start needs a supported floor or ladder and two clear cells. Inspect 84, 32, 3 · waxed_oxidized_cut_copper.
+121,7,5;39,18,-5;0;1|1812 224 0 0 1786 1722 -1 0 0|121,6,5|0|Start needs a supported floor or ladder and two clear cells. Inspect 121, 6, 5 · missing support.
+84,33,4;103,20,-4;1;0|1811 223 0 0 1786 1722 -1 0 13|89,32,-4|0|No continuous walking route found inside this area. Inspect 89, 32, -4 · missing support.
+90,31,5;80,33,-4;1;0|1811 223 0 0 1786 1722 -1 0 22|80,31,-5|0|No continuous walking route found inside this area. Inspect 80, 31, -5 · waxed_oxidized_cut_copper.
+16,18,-3;48,20,4;1;1|1812 224 0 0 1786 1722 -1 0 39|48,18,4|0|No continuous walking route found inside this area. Inspect 48, 18, 4 · smooth_sandstone.
+58,18,-3;81,32,5;1;1|1812 224 0 0 1786 1722 -1 7 46|82,25,4|0|No continuous walking route found inside this area. Inspect 82, 25, 4 · shroomlight.
+144,18,-3;0,14,6;1;1|1812 224 0 0 1786 1722 -1 0 151|0,18,4|0|No continuous walking route found inside this area. Inspect 0, 18, 4 · smooth_sandstone.
+86,18,0;152,29,-1;1;0|1811 223 0 0 1786 1722 -1 0 70|152,18,-4|0|No continuous walking route found inside this area. Inspect 152, 18, -4 · smooth_sandstone.
+27,18,0;87,25,-1;1;1|1812 224 0 0 1786 1722 67 7 75|-|0|
+81,34,-3;89,32,2;0;1|1812 224 0 0 1786 1722 -1 0 12|88,33,2|0|No continuous walking route found inside this area. Inspect 88, 33, 2 · missing support.
+59,18,5;70,26,-3;1;0|1811 223 0 0 1786 1722 -1 0 12|70,18,4|0|No continuous walking route found inside this area. Inspect 70, 18, 4 · cut_sandstone.
+49,18,-5;22,18,0;1;1|1812 224 0 0 1786 1722 -1 0 28|22,18,-4|0|No continuous walking route found inside this area. Inspect 22, 18, -4 · smooth_sandstone.
+146,18,-2;154,18,-5;0;1|1812 224 0 0 1786 1722 -1 0 10|154,18,-4|0|No continuous walking route found inside this area. Inspect 154, 18, -4 · cut_sandstone.
+49,18,-5;126,29,-2;0;1|1812 224 0 0 1786 1722 -1 0 78|126,18,-4|0|No continuous walking route found inside this area. Inspect 126, 18, -4 · smooth_sandstone.
+126,18,-1;23,18,3;1;1|1812 224 0 0 1786 1722 107 0 108|-|0|
+0,18,5;72,22,4;1;1|1812 224 0 0 1786 1722 -1 0 73|72,18,4|0|No continuous walking route found inside this area. Inspect 72, 18, 4 · cut_sandstone.
+25,18,0;86,32,5;1;1|1812 224 0 0 1786 1722 -1 7 72|86,25,3|0|No continuous walking route found inside this area. Inspect 86, 25, 3 · ladder.
+87,25,1;111,18,3;1;1|1812 224 0 0 1786 1722 30 7 38|-|0|
+100,18,-2;120,20,4;0;0|1811 223 0 0 1786 1722 -1 0 26|120,18,4|0|No continuous walking route found inside this area. Inspect 120, 18, 4 · smooth_sandstone.
+98,18,0;127,0,-6;0;1|1812 224 0 0 1786 1722 -1 0 33|127,18,-4|0|No continuous walking route found inside this area. Inspect 127, 18, -4 · cut_sandstone.
+2,18,-5;121,32,-1;1;1|1812 224 0 0 1786 1722 -1 0 120|121,18,-4|0|No continuous walking route found inside this area. Inspect 121, 18, -4 · cut_sandstone.
+136,18,0;131,18,3;0;1|1812 224 0 0 1786 1722 8 0 9|-|0|
+1,18,1;35,20,4;0;0|1811 223 0 0 1786 1722 -1 0 37|35,18,4|0|No continuous walking route found inside this area. Inspect 35, 18, 4 · smooth_sandstone.
+100,18,5;60,18,-5;1;0|1811 223 0 0 1786 1722 -1 0 41|60,18,4|0|No continuous walking route found inside this area. Inspect 60, 18, 4 · cut_sandstone.
+90,20,-4;85,24,-5;1;0|1811 223 0 0 1786 1722 -1 0 1|89,19,-4|1|No continuous walking route found inside this area. Inspect 89, 19, -4 · dark_prismarine_slab.
+130,18,0;19,18,-1;1;1|1812 224 0 0 1786 1722 112 0 113|-|0|
+47,18,5;110,18,1;1;0|1811 223 0 0 1786 1722 -1 0 64|110,18,4|0|No continuous walking route found inside this area. Inspect 110, 18, 4 · smooth_sandstone.
+88,33,-4;105,18,0;0;1|1812 224 0 0 1786 1722 -1 0 5|89,32,0|0|No continuous walking route found inside this area. Inspect 89, 32, 0 · missing support.
+15,18,5;81,25,1;0;0|1811 223 0 0 1786 1722 -1 0 67|81,18,4|0|No continuous walking route found inside this area. Inspect 81, 18, 4 · tuff_bricks.
+65,18,1;121,22,1;0;1|1812 224 0 0 1786 1722 -1 0 59|121,18,4|0|No continuous walking route found inside this area. Inspect 121, 18, 4 · cut_sandstone.
+138,18,-3;21,18,-1;1;1|1812 224 0 0 1786 1722 119 0 120|-|0|
+77,18,3;148,18,5;1;1|1812 224 0 0 1786 1722 -1 0 74|148,18,4|0|No continuous walking route found inside this area. Inspect 148, 18, 4 · cut_sandstone.
+145,18,0;105,18,3;1;1|1812 224 0 0 1786 1722 43 0 44|-|0|
+91,18,1;2,18,0;0;1|1812 224 0 0 1786 1722 90 0 91|-|0|
+126,20,-4;127,18,-2;1;0|1811 223 0 0 1786 1722 -1 0 1|126,19,-3|0|No continuous walking route found inside this area. Inspect 126, 19, -3 · missing support.
+20,18,-5;96,4,-4;1;1|1812 224 0 0 1786 1722 -1 0 77|96,18,-4|0|No continuous walking route found inside this area. Inspect 96, 18, -4 · cut_sandstone.
+51,18,2;100,18,-3;1;1|1812 224 0 0 1786 1722 54 0 55|-|0|
+83,33,4;125,18,1;1;1|1812 224 0 0 1786 1722 -1 0 9|89,32,1|0|No continuous walking route found inside this area. Inspect 89, 32, 1 · missing support.
+16,18,-1;4,18,0;1;0|1811 223 0 0 1786 1722 13 0 14|-|0|
+103,18,-5;9,4,-2;1;1|1812 224 0 0 1786 1722 -1 0 95|9,18,-4|0|No continuous walking route found inside this area. Inspect 9, 18, -4 · smooth_sandstone.
+44,18,-2;95,18,2;0;1|1812 224 0 0 1786 1722 55 0 56|-|0|
+117,18,2;104,18,-5;0;1|1812 224 0 0 1786 1722 -1 0 19|104,18,-4|0|No continuous walking route found inside this area. Inspect 104, 18, -4 · smooth_sandstone.
+81,18,2;82,18,1;0;0|1811 223 0 0 1786 1722 2 0 3|-|0|
+13,18,2;79,0,3;1;1|1812 224 0 0 1786 1722 -1 0 68|80,18,3|0|No continuous walking route found inside this area. Inspect 80, 18, 3 · tuff_bricks.
+114,18,-2;61,18,-5;1;1|1812 224 0 0 1786 1722 -1 0 55|61,18,-4|0|No continuous walking route found inside this area. Inspect 61, 18, -4 · smooth_sandstone.
+0,18,-5;80,33,-1;0;1|1812 224 0 0 1786 1722 -1 0 81|80,18,-4|0|No continuous walking route found inside this area. Inspect 80, 18, -4 · tuff_bricks.
+96,18,-5;104,20,4;1;1|1812 224 0 0 1786 1722 -1 0 9|104,18,-4|0|No continuous walking route found inside this area. Inspect 104, 18, -4 · smooth_sandstone.
+146,18,1;16,18,-3;0;1|1812 224 0 0 1786 1722 134 0 135|-|0|
+84,14,-5;3,18,-5;1;0|1811 223 0 0 1786 1722 -1 0 0|84,15,-5|0|Start needs a supported floor or ladder and two clear cells. Inspect 84, 15, -5 · gold_block.
+12,18,5;100,18,-3;1;1|1812 224 0 0 1786 1722 -1 0 89|100,18,4|0|No continuous walking route found inside this area. Inspect 100, 18, 4 · smooth_sandstone.
+89,18,-3;90,31,1;0;1|1812 224 0 0 1786 1722 -1 7 20|88,25,1|0|No continuous walking route found inside this area. Inspect 88, 25, 1 · cut_sandstone.
+85,25,-1;85,25,0;0;0|1811 223 0 0 1786 1722 1 0 2|-|0|
+53,18,-2;81,33,-4;1;0|1811 223 0 0 1786 1722 -1 0 29|81,18,-3|0|No continuous walking route found inside this area. Inspect 81, 18, -3 · tuff_bricks.
+49,18,-1;28,18,3;1;0|1811 223 0 0 1786 1722 25 0 26|-|0|
+82,34,3;89,32,3;1;1|1812 224 0 0 1786 1722 -1 0 6|88,33,3|0|No continuous walking route found inside this area. Inspect 88, 33, 3 · missing support.
+153,18,-5;147,18,-2;0;0|1811 223 0 0 1786 1722 -1 0 7|147,18,-4|0|No continuous walking route found inside this area. Inspect 147, 18, -4 · cut_sandstone.
+57,18,3;147,18,0;1;1|1812 224 0 0 1786 1722 93 0 94|-|0|
+155,18,5;137,18,-2;0;0|1811 223 0 0 1786 1722 -1 0 19|137,18,4|0|No continuous walking route found inside this area. Inspect 137, 18, 4 · cut_sandstone.
+129,3,6;67,18,2;1;1|1812 224 0 0 1786 1722 -1 0 1|128,2,6|0|No continuous walking route found inside this area. Inspect 128, 2, 6 · missing support.
+78,31,-6;77,18,-1;0;1|1812 224 0 0 1786 1722 -1 0 6|77,30,-1|0|No continuous walking route found inside this area. Inspect 77, 30, -1 · missing support.

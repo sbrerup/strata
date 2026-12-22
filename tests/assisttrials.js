@@ -122,8 +122,9 @@ function exerciseTimer() {
 exerciseTimer();
 console.log("Assist trial scoring, timer and JSON checks passed with synthetic fixtures.");
 
-// An optional path to the executable checks the published tasks against the
-// current engine. These read-only previews never enter the timing dataset.
+// With the path of a program, this also checks the published tasks against its
+// engine. These read-only previews never enter the timing dataset.
+// Usage: node tests/assisttrials.js [path/to/strata]
 async function checkEngine(binary) {
   const {spawn} = require("node:child_process");
   const {once} = require("node:events");

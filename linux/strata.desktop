@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Strata
+GenericName=Minecraft Build Editor
+Comment=Edit 3D builds, Litematica schematics and Axiom blueprints
+Exec="@BIN@/strata" %f
+Terminal=false
+Icon=strata
+Categories=Graphics;3DGraphics;
+Keywords=Minecraft;Axiom;Litematica;Blueprint;Voxel;
+StartupWMClass=strata

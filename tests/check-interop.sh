@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Run in a separate JVM. No saves, Minecraft instances or mod settings are changed.
+# Gives exported builds to the real Litematica and Axiom. Runs in a separate JVM: no saves,
+# Minecraft instances or mod settings are changed.
 # Uses the first Prism instance with Litematica. Set MINECRAFT_MODS for another.
-set -eu
+set -euo pipefail
 cd "$(dirname "$0")/.."
 project=$PWD
 source tests/prism.sh
@@ -11,14 +12,22 @@ if [[ -z "$mods" ]]; then
     exit 1
 fi
 cp=$({ find "$prism/libraries" -name '*.jar'; echo "$mods/*"; } | joined)
-cd build
-"$java" -Djava.awt.headless=true -cp "$cp" "$project/tests/Interop.java" mill cottage viaduct assist-castle assist-court assist-walk
-for example in mill cottage viaduct assist-castle assist-court assist-walk; do
-    QT_QPA_PLATFORMTHEME=none QT_QPA_PLATFORM=offscreen ./strata --test "$example.axiom.bp"
-done
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+files=$(native "$work")
 
-mkdir -p placement-fixtures
-STRATA_INTENT_FIXTURES="$PWD/placement-fixtures" QT_QPA_PLATFORMTHEME=none QT_QPA_PLATFORM=offscreen ./strata --test
-STRATA_INTENT_FIXTURES="$PWD/placement-fixtures" STRATA_SHOP_FIXTURES="$PWD" QT_QPA_PLATFORMTHEME=none QT_QPA_PLATFORM=offscreen ./strata --test-editor
-"$java" -Djava.awt.headless=true -cp "$cp" "$project/tests/IntentPlacement.java" placement-fixtures "$project/trials"
-"$java" -Djava.awt.headless=true -cp "$cp" "$project/tests/Shop.java" "$PWD"
+builds=("Briarwind Mill" "Gabled Cottage" "Suncrest Viaduct" "Assist Castle" "Four Lanterns Court" "Lantern Walk")
+sources=("${builds[@]/#/examples/}")
+returned=("${builds[@]/#/$files/}")
+cargo build --quiet --package strata-core --example dev
+dev() { cargo run --quiet --package strata-core --example dev -- "$@"; }
+dev export "$files" "${sources[@]/%/.strata}"
+STRATA_FIXTURES="$files" cargo test --quiet --package strata-core --test format \
+    --package strata-plan --test delivery --test reconcile --package strata-details --test rooms
+
+java() { "$java" -Djava.awt.headless=true -cp "$cp" "$@"; }
+(cd "$work" && java "$project/tests/Interop.java" "${builds[@]}")
+# What Axiom wrote itself.
+dev check "${returned[@]/%/.axiom.bp}"
+java "$project/tests/IntentPlacement.java" "$files" "$project/trials"
+java "$project/tests/Shop.java" "$files"

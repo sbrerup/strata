@@ -1,44 +1,65 @@
 # Strata field trial
 
-Open **START.html** in a browser after extracting the whole folder. The timer, brief and scoring sheet work offline. No study results are included. Keep this folder as a master and use temporary project copies for each run. Export the session JSON before closing the page. CSV is convenient for analysis. Load multiple JSON exports in the page to compare builders.
+This trial compares building in Strata with building in Creative. Nobody has run it yet, so there are no results here.
 
-## Match the conditions
+1. Extract the whole folder and keep it unchanged as a master.
+2. Open **START.html** in a browser. The timer, the briefs and the scores work without a network.
+3. Use a fresh copy of the site for every run.
+4. Click **Export JSON** before you close the page. To compare builders, load several JSON files in the page. **Export CSV** makes a table for a spreadsheet.
 
-Use the same builder, hardware, Java version, resource pack and client brief on both tools. Allow the builder's normal Creative setup, including mods and commands. Record versions, allowed tools and verifier initials. Use a fresh site for every run. Do a practice session on a different build first. Assign the same builder code and pair ID to both halves. Start half the pairs in Creative and half in Strata. Change the pair ID for a repeat. Keep task order balanced across builders. Record unfinished runs with **Record blocker**.
+A second trial, [assist.html](assist.html), compares two ways of working inside Strata: by hand and with Assist. Its rules are on that page.
 
-The four paired briefs start with the site alone. In Strata open the matching **.strata** file. In Creative place **one** of the matching site files in a disposable empty target. The two formats describe the same terrain. Use the listed minimum coordinates after placement, with no rotation or reflection. Some placement tools use the schematic origin, which can differ from its minimum corner. Check the actual corners before starting.
+## Make both runs equal
 
-| Brief | Minimum corner | Maximum corner | Starting condition |
+- Use the same builder, computer, Minecraft version, resource pack and brief for both tools. The builder may use the usual Creative setup, with mods and commands. Write down the versions, the allowed tools and the initials of the person who checks.
+- Practice on another build first.
+- Give both runs of a pair the same builder code and the same pair ID. Take a new pair ID when you repeat a pair.
+- Start half of the pairs in Creative and half in Strata. Change the order of the briefs from builder to builder.
+- If a run cannot be finished, click **Record blocker**.
+
+The first four briefs start with the site alone. In Strata, open the **.strata** file. In Creative, place **one** of the two site files, **-site.bp** or **-site.litematic**, in an empty world that you can throw away. Both hold the same ground. Do not turn or mirror it. Some tools place a file by its origin, which can differ from its lowest corner, so check the corners before you start:
+
+| Brief | Lowest corner | Highest corner | What is there at the start |
 | --- | --- | --- | --- |
-| Cottage | 0, 59, 0 | 24, 60, 20 | Grass and supported gravel approach |
+| Cottage | 0, 59, 0 | 24, 60, 20 | Grass and a gravel path on firm ground |
 | Courtyard | 0, 60, 0 | 47, 67, 47 | Four terraces with a protected monument |
-| Bridge | 0, 60, 0 | 155, 61, 12 | Dirt bank and eleven raised dirt cells |
-| Shop | 0, 60, 0 | 16, 66, 10 | Empty two-bay timber shell with protected floor |
-| Waterfront | −15, −10, −7 | 111, 15, 90 | Approved district and matching original site |
+| Bridge | 0, 60, 0 | 155, 61, 12 | A dirt bank and eleven raised dirt blocks |
+| Shop | 0, 60, 0 | 16, 66, 10 | An empty timber shell for two bays, with a protected floor |
+| Waterfront | −15, −10, −7 | 111, 15, 90 | An approved district and the original site under it |
 
-The starting files for the comparison setup end in **-site.bp** and **-site.litematic**. Choose the same receiving tool and placement settings for each final verification. Preserve the pristine site copy and never test on the live build. A coordinator can keep the client revision hidden until the builder finishes the draft. The timer reveals it when the builder advances.
+Place the finished work with the same tool and the same settings every time. Keep one untouched copy of the site, and never test on the real build. Somebody else can keep the client's change secret until the draft is done. The timer shows it when the builder goes on to the revision.
 
-## Time the full workflow
+## Time the work
 
-1. **Planning** starts with the brief. Include site analysis, estimating and palette decisions.
-2. **Draft** covers authoring through review of the first deliverable. Use the editor's visible tools. Generated solutions, recorded macros of the solution and the project's automated test drivers are excluded from this trial.
-3. **Revision** starts when the new client requirement appears. Include design review, conflict decisions, material changes and preparing the final plan.
-4. **Transfer** includes preparing the files and delivering them to the receiving tool. In the waterfront trial stop this stage when all reviewed change files are ready.
-5. **Verification** is an independent check on a disposable target. Record appearances and dynamic behavior as well as coordinates. Include placement here for the waterfront trial.
-6. **Repair** covers all corrective work and follow-up checks. Advance immediately when there are no repairs. Use **Client wait** only for time spent waiting on the client. Log every external tool switch with the tool and reason. Keep the computer awake during each run.
+1. **Planning** starts when the builder sees the brief. It includes looking at the site, estimating and choosing materials.
+2. **Draft** lasts until the first version has been looked over. Use the editor by hand. Ready-made solutions, recorded macros and the test programs of this project do not count.
+3. **Revision** starts when the client's change appears. It includes looking over the design, solving conflicts, changing materials and preparing the final plan.
+4. **Transfer** is preparing the files and handing them to the tool that places them. For the waterfront, stop when all files with the changes are ready and looked over.
+5. **Verification** is a check by another person on a copy that can be thrown away. Check how things look and work, not only where they are. For the waterfront, placing the files belongs here too.
+6. **Repair** is every correction and the check after it. If there is nothing to repair, go on at once.
 
-For each run, record the number of Creative edits used to author or repair, all unintended site changes even if subsequently repaired, and any final mismatches. Leave unmeasured counts blank in blocked or unverified runs. Missing evidence stays unverified. Keep screenshots, logs and change files with the run ID. A recorded zero means the verifier checked and found none.
+Click **Client wait** only while you wait for the client. Click **Log tool switch** each time you change to another tool, and say why. Keep the computer awake during a run.
 
-## Verification checklist
+For each run, write down:
 
-- Compare final coordinates, orientation, occupied and intentionally empty cells against the approved design. Inspect the protected regions and the cells immediately outside the delivery area.
-- Confirm doors, stairs, ladders, lantern supports, connected shapes, leaves and paired containers after neighboring updates. Inspect water and redstone behavior where present. Check relevant paths with a player at normal scale.
-- Check the intended resource pack in daylight and at night. Inspect signs on both sides, banner colors and patterns, inventory counts, facing, supports and furniture positions. Verify there are no duplicate objects. Record any appearance or lighting discrepancy and what caused it.
-- Reconcile the phases, inventories and change list. Apply the issued package once, capture a new independent survey and confirm there is no outstanding or duplicate work. Store any differences and the reason for each.
-- For the waterfront, preserve the historic gatehouse from (−15, −4, −4) to (−9, 10, 4), including the passage at (−12, 2, 0). The quay starts at (0, 0, 0), runs east and rises inland toward +Z. This is a separate revision-only target. Record all 40 entrances and 12 crossings, access, clearances and earthwork totals. The original has 113,149 occupied blocks.
+- how many edits in Creative were needed to build or repair,
+- every change to the site that nobody wanted, also if it was repaired later,
+- everything that is still wrong at the end.
 
-## Decisions
+A zero means that somebody checked and found nothing. Leave a number empty if nobody checked it. What has no evidence stays unverified. Keep pictures, logs and change files under the ID of the run.
 
-Each paired brief needs faster median delivery and faster median revision in Strata. Every paired Strata run must be verified, have zero Creative authoring or repair actions, zero unintended changes and no increase in final errors compared with the matched Creative run. Unverified runs, unpaired records and one-sided tool order leave the verdict open. A blocker is a finding to investigate.
+## What to check
 
-The waterfront target is strictly under 1,200 seconds for revision, reviewed files and any repairs combined. Client wait and independent verification are reported separately. Any unintended edit, unfinished repair, unverified result or forced Creative edit prevents a pass. Scripted checks and screenshots from the test suite do not count as builder trials.
+- **Blocks:** Compare places, directions, filled cells and cells that must stay empty with the approved design. Look at the protected areas and at the cells just outside the work.
+- **After the game has updated neighbors:** Check doors, stairs, ladders, what lanterns hang on, joined shapes, leaves and double chests. Check water and redstone if there is any. Walk the important ways as a player.
+- **Looks:** Check with the agreed resource pack, by day and at night. Look at both sides of signs, banner colors and patterns, numbers of items, directions, supports and places of furniture. Nothing may stand there twice. Write down what looks different and why.
+- **Work lists:** Compare the phases, the lists of items and the list of changes. Place the package once, survey the site again and make sure that nothing is missing or doubled. Write down each difference and its reason.
+- **Waterfront:** Keep the historic gatehouse from (−15, −4, −4) to (−9, 10, 4), with the passage at (−12, 2, 0). The quay starts at (0, 0, 0), runs east and rises toward +Z. This brief is a revision only. Record all 40 entrances and 12 crossings, the ways in, the free height and the amount of earth moved. The original has 113,149 blocks.
+
+## When Strata passes
+
+**The four paired briefs.** In each one, the middle time (median) for the whole delivery and for the revision must be shorter in Strata. Every Strata run must be verified. It needs zero edits in Creative, zero unwanted changes and no more mistakes at the end than its Creative run. Runs without a check, runs without a partner or pairs that all start with the same tool leave the question open. A blocker is something to look into.
+
+**The waterfront.** Revision, reviewed files and repairs together must take less than 1,200 seconds, which is 20 minutes. Waiting for the client and the check by another person are counted apart. An unwanted change, an unfinished repair, a run without a check or a forced edit in Creative means that it does not pass.
+
+Automatic tests and their pictures are not trials with builders.

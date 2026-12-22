@@ -1,7 +1,7 @@
 "use strict";
 
 // Offline protocol replay. This never approves, saves or contacts a planner.
-// Usage: node trials/agent-bench.js path/to/strata [path/to/original-strata]
+// Usage: node trials/agent-bench.js [path/to/strata [path/to/earlier/strata]]
 const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
 const {readFileSync} = require("node:fs");
@@ -9,7 +9,7 @@ const os = require("node:os");
 const path = require("node:path");
 const {spawnSync} = require("node:child_process");
 const {performance} = require("node:perf_hooks");
-const {env, session} = require("../tests/mcpclient");
+const {env, program, session} = require("../tests/mcpclient");
 const {tasks} = require("./assist");
 
 const file = task => path.resolve(__dirname, tasks[task].file);
@@ -35,7 +35,7 @@ async function fresh(binary, old, key) {
   const modes = old ? ["baseline","full","compact"] : ["full","compact"];
   const row = {};
   async function attempt(mode) {
-    const program = mode === "baseline" ? old : binary;
+    const strata = mode === "baseline" ? old : binary;
     const args = mode === "compact" ? ["--compact",file(key)] : [file(key)];
     const bytes = {request:0,reply:0};
     const wire = (side,amount) => { bytes[side]+=amount; };
@@ -59,11 +59,11 @@ async function fresh(binary, old, key) {
       const {added,removed,replaced,issues} = result.report;
       assert.deepEqual([draft.blocks,added+replaced,removed,issues],[task.blocks,task.changed,task.removed,0]);
       bytes.elapsed = elapsed;
-    },undefined,{binary:program,wire,preflight:false});
+    },undefined,{strata,wire,preflight:false});
     return bytes;
   }
   // Alternate who runs first. Across twelve measured rounds each mode
-  // occupies each position equally, even with no baseline executable.
+  // occupies each position equally, also without an earlier program.
   for (let round=0; round<=12; ++round) {
     for (let i=0; i<modes.length; ++i) {
       const mode = modes[(round+i)%modes.length];
@@ -162,7 +162,7 @@ async function measure(binary, mode) {
           }
         }
       }
-    }, undefined, {binary,observe});
+    }, undefined, {strata:binary,observe});
   }
   return stats;
 }
@@ -204,7 +204,7 @@ async function visual(binary, project) {
       assert.deepEqual(again,sample);
     }
     output.pick = {request:last.request,reply:last.reply,text:last.text,...timings(times)};
-  }, undefined, {binary,observe:record=>{last=record;}});
+  }, undefined, {strata:binary,observe:record=>{last=record;}});
   return output;
 }
 
@@ -266,8 +266,8 @@ function courtyard(binary) {
   };
 }
 
-async function run([binary,old]) {
-  if (!binary) throw new Error("Supply a Strata executable, optionally followed by the baseline executable.");
+async function run([current,earlier]) {
+  const binary = program(current), old = earlier && program(earlier);
   const hash = file => createHash("sha256").update(readFileSync(file)).digest("hex");
   const output = {
     environment:{platform:process.platform,arch:process.arch,cpu:os.cpus()[0]?.model.trim(),

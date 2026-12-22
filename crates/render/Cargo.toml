@@ -1,0 +1,22 @@
+[package]
+name = "strata-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bytemuck.workspace = true
+glam.workspace = true
+pollster.workspace = true
+rayon.workspace = true
+rustc-hash.workspace = true
+strata-assets.workspace = true
+strata-core.workspace = true
+wgpu.workspace = true
+
+[dev-dependencies]
+png.workspace = true

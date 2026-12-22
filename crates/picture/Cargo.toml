@@ -1,0 +1,25 @@
+[package]
+name = "strata-picture"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ab_glyph_rasterizer = "0.1.10"
+damascene-fonts-inter = "0.1.0"
+glam.workspace = true
+png.workspace = true
+rayon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+skrifa = "0.49.0"
+strata-assets.workspace = true
+strata-core.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+zip.workspace = true

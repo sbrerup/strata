@@ -1,0 +1,3 @@
+# Each window test holds a graphics device. All at once they fill the memory.
+[env]
+RUST_TEST_THREADS = "6"

@@ -1,56 +1,96 @@
-# Strata editor UX review
+# How Strata should feel
 
-The most costly problem was choosing the wrong cell during an ordinary edit. A user could point through a gap, drag across a shallow surface or release the mouse quickly and get a different result from the one they intended. The first priority was making the target predictable, the change visible and the gesture reversible.
+This page says how the editor is meant to feel in the hand, how that is checked and what was measured. For the keys, see the [controls](README.md#editor-controls).
 
-## Placement
+## The rules
 
-| What failed | Change | How to verify |
-| --- | --- | --- |
-| The whole cell intercepted clicks on partial blocks. | Build and Play intersect the transformed pieces of a model. The outline follows the silhouette and highlights the contact face. | Aim above a bottom slab or under a fence rail. The surface behind it should be reachable. |
-| Drawing from the center of the first cell shifted strokes at shallow angles. Fast releases could lose the last block. | A stroke stays on the contact plane, fills gaps between events and includes the release point. Leaving the viewport interrupts interpolation. | Drag across a wall and back. Undo once. Start another stroke and press Esc while holding the mouse. Prior undo and redo history should survive. |
-| A plain preview hid orientation and the other half of a pair. | A fresh one-block brush follows the face. The preview shows the selected half, axis, heading or hinge where applicable. Both halves of a bed or door appear together. Sampled and explicit states keep their orientation. | Point high and low on a wall with stairs. Press R with no selection to pin the rotated state. Choose the material again from All blocks to resume alignment. |
-| Dragging from a corner could repeat its bend down the whole row. | The stroke keeps its heading and contact height. Automatic stairs, doors and lanterns check each new position for corners, hinges and hanging supports. | Draw a row between two perpendicular stairs. The middle stays straight, and the original stairs keep their states. |
-| Hidden, occupied or mirrored cells could produce a surprising result. | A one-block stamp checks its full footprint before writing. A blocked target shows the reason. Ctrl explicitly targets the grid and identifies an occupied cell. Larger brushes and shapes retain their overwrite behavior. | Lower Clip Y through the upper half of a proposed door. Try an occupied mirror destination. Neither click should leave a partial edit. |
-| The next preview could cover the finished block. A long drag had no sound until release. | A short outline marks the edit. The next preview stays faint at rest and brightens on movement. Material sounds follow each new contact in a slow drag. Rapid steps share a sound within 72 ms. | Draw a row of stairs, pause over the last stair, then move. Another click works immediately, including while feedback is visible. |
-| First-person clicks gave little warning of conflicts. | Play distinguishes placement, merging, opening and blocking. The reticle, held item and textured fragments respond to completed actions. | Place and open a door. Hold Shift to preview building against it. Try placing a solid block where you stand. |
+**Building**
 
-Face alignment, connections and pairs default on in **Build → Placement settings**. The editor allows floating constructions. Play checks common support and body collisions. **View → Reduce motion** turns off placement pulses, hand swings, walking sway and break fragments. **M** toggles the optional SDL3 material sounds. These preferences stay on the computer.
+- **What you see is what a click does.** The preview shows the exact blocks: direction, half, both parts of a door, every mirrored copy.
+- **The block under the pointer is the one that counts.** A click goes through a gap in a fence or past a slab to what is behind it, as your eye does.
+- **A blocked place says why**, beside the pointer, before you click. Nothing is placed in part.
+- **One drag is one undo step.** **Esc** or **Ctrl+Z** during a drag cancels it, and older steps stay.
+- **An unsteady hand does no harm.** A drag stays on its surface. From the edge of a floor it stays at the height of that floor.
+- **After a click you see your block.** The next preview waits until the pointer moves. A click right away still counts.
+- **Large changes show themselves first.** The preview follows every setting, and only the button at the bottom changes the build.
 
-## Interface
+**Moving**
 
-| Area reviewed | Findings and changes |
+- **The view moves on every refresh of the screen**, also at 144 Hz and more.
+- **The mouse turns the view directly.** There is no smoothing and no acceleration. While you turn, the pointer is hidden, and it comes back where it was.
+- **The wheel glides.** In Free cam it flies forward and back. With the other cameras it zooms, and what is under the pointer stays there.
+- **Flying and Play take the same time at any frame rate.**
+
+**The window**
+
+- **Work never waits for a file, a picture or an agent.** They run beside the window.
+- **Keys go where you type.** While a search field has the keys, letters do not build. **Esc** gives the keys back to the view.
+- **Nothing jumps.** Lists, buttons and numbers keep their place while values change.
+- **Nothing gets lost.** Closing, opening and dropping a file ask first. A crash leaves a recovery copy.
+- **When nothing moves, nothing is drawn**, so an idle Strata costs almost no power.
+- **View → Reduce motion** turns off the small animations. **M** turns off the sounds.
+
+## How it is checked
+
+All tests run without a window with `cargo test --workspace`. A robot uses the whole editor with made-up mouse and key events.
+
+| Test | What it proves |
 | --- | --- |
-| Header, menus, tool rail, viewport, status and hotbar | At 980 × 670 the camera controls competed with the axis widget and the build could sit under the hotbar. The header now collapses the wordmark, framing leaves room for controls, and long feedback wraps. Undo names the edit. Selection-only and clipboard commands reflect availability. |
-| Camera and aiming | Small mouse movements turned the camera too far. By default, 100 logical pixels now turn the camera about 23° in orbit, 10° in free cam and 8° in Play. F7 adjusts all three together. Choose 100% to restore the previous rates. |
-| Block library, inventory, favorites and palettes | Searching in reverse word order could miss a material. Use `/`, type `stairs oak`, then Down, arrows and Enter. F toggles a favorite on a tile. Small icons are centered and scaled. New stems and tripwire use recognizable item sprites. Glass now reads structured sprite references from the client. |
-| Selection, paste, symmetry, shapes, generation and terrain | Tool hints describe the next step. Dimensions and warnings stay inside the viewport. The largest dialogs fit the compact editor. The district table scrolls the active plot into view. |
-| Parts, details, lighting and block states | Empty lists explain what to select. Inapplicable actions are disabled. Typed block IDs update the property controls and validation immediately. Changing the ID clears permission to use an unverified state. |
-| Project, survey, revisions, team and construction | Blank project names are rejected. Descriptions can span lines. Selection, empty history, protection and progress states expose usable actions. Keyboard activation works in review tables. |
-| Assist, help and onboarding | The Assist panel scrolls on short displays. F1 searches grouped controls for the current mode. The in-app tutorial and example images reflect the revised editor. |
+| [feel.rs](crates/app/tests/gui/feel.rs) | Keys of other keyboards, quick clicks, held buttons, focus, idling, small windows |
+| [building.rs](crates/app/tests/gui/building.rs), [guides.rs](crates/app/tests/gui/guides.rs) | The steps of the tutorial and the README, done as written |
+| [tools.rs](crates/edit/tests/tools.rs) | Every tool: faces, slabs, corners, hinges, mirrors, planes, drags with a shaking hand |
+| [chaos.rs](crates/edit/tests/chaos.rs) | Random hands break nothing. A click changes what the preview showed. 7 to 240 frames per second give the same result |
+| [play.rs](crates/app/tests/gui/play.rs) | Walking, flying, doors, the inventory and the way back to the editor |
+| [anything.rs](crates/app/tests/gui/anything.rs), [trouble.rs](crates/app/tests/gui/trouble.rs) | A person who presses everything. Errors of the program, the graphics card and files |
 
-## Measurements
+Longer checks on 22 December 2026:
 
-Three consecutive Release runs on Linux with Qt 6.12.1 and a GeForce GTX 1080 Ti. Each entry gives the range across runs in milliseconds. The window was 1366 × 768 with a 975 × 675 editor viewport. Play used the whole window.
+- **Preview against click.** 59,421 clicks in 2,100 random worlds did what the preview showed.
+- **Drags.** 24,954 random drags changed nothing away from the path of the brush, apart from fences that joined. A hand that shook by 4 to 6 pixels at the edge of a floor put no block in a wrong row.
+- **Looks.** 58 pictures of menus, tools and dialogs were drawn in 5 window sizes from 980 × 670 to 2560 × 1440, at 100, 125 and 150% scale. An agent looked at them, in the last round partly at reduced size.
 
-| Operation | Samples per run | Median | 95th percentile |
-| --- | ---: | ---: | ---: |
-| Editor stair placement and removal, input only | 64 | 0.170–0.173 | 0.186–0.188 |
-| Editor stair input through framebuffer readback | 64 | 0.953–0.960 | 1.016–1.042 |
-| Play stair input through framebuffer readback | 64 | 1.178–1.181 | 1.239–1.247 |
-| Fence stroke step, input only | 64 | 0.035–0.036 | 0.064–0.065 |
-| 49 × 49 × 49 solid brush hover through readback | 16 | 0.742–0.757 | 0.954–0.979 |
-| Moving that brush by one cell, input only | 32 | 0.150–0.151 | 0.161–0.164 |
+## Measured
 
-The stair test places and removes a top stair at each of 32 wall positions above the 9,869-block mill. Each step checks the resulting block state. The largest solid brush preview took 6.65 ms median in a development run before restricting the mesh to exposed faces. A first stamp writes 117,649 cells in about 6.0 ms. The next axial step visits only the new 2,401-cell slice.
+Measured on 22 December 2026 on Windows 11 with a Ryzen 9 5900X and a GeForce GTX 1080 Ti. The program was built with `cargo build --profile quick`, which is a little less optimized than a release. Times are in milliseconds. A 144 Hz screen shows a new picture every 6.9 ms.
 
-On an 8,388,608-block survey at 1520 × 970, the median hover took 0.060 ms and rendering with readback took 2.53 ms over 35 frames.
+**Full size.** [The waterfront site](trials/waterfront.strata) with 113,149 blocks, drawn at 2560 × 1440 and 125% scale with shadows, without a window on the screen. Other programs used 5 to 20% of the computer. Two runs. *Processor* is the time of the thread that runs the window.
 
-In Play, a simulated 10-pixel swipe delivered as 1, 2, 10 or 20 events turned the camera 0.802° at the new default, in either direction. Previously, a burst arriving before the system recentered the pointer could count part of the movement more than once. Play now tracks each change in position and recenters only near an edge.
+| | Processor: median | 99% below | Longest | Graphics card: median | 99% below | Longest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standing still | 0.9–1.0 | 1.5–1.8 | 2.1 | 0.08 | | |
+| Turning | 0.9–1.1 | 1.4–1.9 | 2.4 | 0.64 | 0.8–1.4 | 1.5 |
+| Moving the preview | 1.0 | 1.4–1.7 | 1.7 | | | |
+| Flying | 0.9–1.1 | 1.4–1.6 | 1.9 | 0.5 | 0.7–1.2 | 1.4 |
+| Placing and breaking | 0.9 | 1.5–1.9 | 2.2 | | | |
+| Play | 0.5 | 0.9 | 1.1 | 0.9 | 1.6–1.8 | 2.0 |
 
-## Coverage and limits
+When other programs used 95 to 100% of the computer, the processor needed 4 to 9 ms (99%) and the graphics card at times 30 ms or more. Then you see pictures being skipped.
 
-The [native interaction checks](tests/ux.cpp) captured 93 views including 34 dialog openings, menus, tabs, all tool panels, small-window layouts and placement sequences. Layout checks passed at 100%, 150% and 200% scale. [Play checks](tests/play.cpp) cover mouse sensitivity, movement, inventory, interaction, blocked placements and return to the editor. The [full graphics checks](tests/gui.cpp) also verify visible pixels in all 1,282 catalog thumbnails, a dense 2,048,000-block build and export round trips.
+**Single things.**
 
-The original placement checks passed on SDL3 and silent builds. The [agent evaluation](AGENT_EVAL.md) adds coverage for live editor sharing, offline plan review, camera changes and pixel picking. The installed Java tools checked Axiom and Litematica exports and reported zero rotation or mirror errors across 35,708 states using the project's documented mirror exceptions. See [build and test commands](README.md#build-and-verification).
+| | Result | Where |
+| --- | ---: | --- |
+| Time between two pictures | median 6.93, 99% 7.61, longest 21.07. 5 of 1,370 refreshes missed | Small real window, 144 Hz, 10 seconds |
+| Pictures in 3 seconds with 0, 1,000 and 8,000 mouse moves per second | 444, 441, 440 | Small real window |
+| Finding the block under the pointer | median 0.003, 99% 0.006 | 9,248 and 2,048,000 blocks, the same |
+| First click with the largest brush, 49 × 49 × 49 | 7.95 for the whole picture | Briarwind Mill |
+| Moving Clip Y | 99% 2.3, longest 3.1 | 2,048,000 blocks |
+| Fill, undo, paste or delete 100,000 blocks | at most 4.1 | Briarwind Mill |
+| The same with 1,000,000 blocks | at most 7.9 | Briarwind Mill |
+| Wheel | 95% of the way after 114 | By calculation |
+| Changing the window size | 99% 6.4 | Small real window |
+| Start until the first picture | 550 | Files already in memory |
+| Doing nothing | 0 pictures, at most 0.3% of the processor | |
+| Longest wait of the window while an agent worked | 23 | Waterfront |
 
-These are scripted Qt events and native OpenGL captures. Timings exclude physical input, display presentation and sound output. Audio tests use a dummy device. Human playtesting, other GPUs, platform file pickers and live online services remain outside this check. Special client renderers, rotated model boxes and missing-resource placeholders can differ from the target game.
+**Where it still stops for a moment.** On a large surveyed site, Strata checks the whole edit before it is done. Filling or pasting 1,000,000 blocks there took 53 ms, letting go after a drag over 250,000 blocks 19 ms and pasting 100,000 blocks 11 ms. A single edit of many millions of blocks can stop the window for 0.3 to 1 second.
+
+## Not checked yet
+
+- A real window at the full 2560 × 1440, and a calm run at 155 Hz. The run there had 55 to 100% load from other programs and gave 10 to 13 ms (99%).
+- A single run of 60 seconds with flying, building and Play.
+- A real pen, touch screen, touchpad or remote desktop.
+- Real German or French keyboards. They were tried with made-up key events only.
+- Text and lines at 175 and 200% scale.
+- The start of the installed release build, and the first start after switching on the computer.
+- Linux.

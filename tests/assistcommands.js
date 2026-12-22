@@ -2,6 +2,7 @@
 
 // Deterministic command-language regression set. The cases are public and
 // used during development. They do not measure performance on unseen language.
+// Usage: node tests/assistcommands.js [path/to/strata]
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const {session} = require("./mcpclient");

@@ -1,0 +1,150 @@
+5,62,7;14,62,6;0;1|76 0 0 0 60 55 -1 0 2|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+13,62,6;7,61,3;1;1|76 0 0 0 60 55 -1 0 7|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+7,61,7;14,62,5;1;1|76 0 0 0 60 55 -1 0 5|10,61,5|0|No continuous walking route found inside this area. Inspect 10, 61, 5 · birch_planks.
+7,61,4;12,62,3;1;1|76 0 0 0 60 55 -1 0 4|10,61,3|0|No continuous walking route found inside this area. Inspect 10, 61, 3 · birch_planks.
+10,62,4;7,61,7;0;1|76 0 0 0 60 55 -1 0 4|9,61,7|0|No continuous walking route found inside this area. Inspect 9, 61, 7 · missing support.
+14,62,6;2,62,2;1;1|76 0 0 0 60 55 -1 0 8|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+3,62,6;13,61,3;1;1|76 0 0 0 60 55 -1 0 6|6,61,3|0|No continuous walking route found inside this area. Inspect 6, 61, 3 · missing support.
+2,61,3;6,61,7;1;0|76 0 0 0 60 55 -1 0 0|2,61,3|0|Start needs a supported floor or ladder and two clear cells. Inspect 2, 61, 3 · birch_planks.
+9,61,6;4,62,6;1;0|76 0 0 0 60 55 -1 0 4|5,61,6|0|No continuous walking route found inside this area. Inspect 5, 61, 6 · birch_planks.
+2,62,6;3,62,6;1;1|76 0 0 0 60 55 1 0 2|-|0|
+2,62,6;5,62,3;1;0|76 0 0 0 60 55 6 0 7|-|0|
+12,62,5;3,62,6;0;1|76 0 0 0 60 55 -1 0 4|9,61,6|0|No continuous walking route found inside this area. Inspect 9, 61, 6 · missing support.
+9,61,2;6,61,3;1;0|76 0 0 0 60 55 4 0 5|-|0|
+7,61,2;14,62,3;1;1|76 0 0 0 60 55 -1 0 4|10,61,3|0|No continuous walking route found inside this area. Inspect 10, 61, 3 · birch_planks.
+7,61,7;2,62,2;1;0|76 0 0 0 60 55 -1 0 7|5,61,2|0|No continuous walking route found inside this area. Inspect 5, 61, 2 · birch_planks.
+13,62,6;12,62,6;0;1|76 0 0 0 60 55 1 0 2|-|0|
+1,62,7;11,62,6;0;1|76 0 0 0 60 55 -1 0 6|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+11,62,2;10,62,3;0;0|76 0 0 0 60 55 2 0 3|-|0|
+13,62,6;4,62,2;1;1|76 0 0 0 60 55 -1 0 7|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+6,61,2;8,61,3;1;1|76 0 0 0 60 55 3 0 4|-|0|
+9,61,7;8,61,4;1;0|76 0 0 0 60 55 4 0 5|-|0|
+12,62,5;10,62,5;0;1|76 0 0 0 60 55 2 0 3|-|0|
+14,62,5;10,62,4;1;1|76 0 0 0 60 55 7 0 8|-|0|
+9,61,6;6,61,4;1;0|76 0 0 0 60 55 5 0 6|-|0|
+12,62,2;5,62,3;0;1|76 0 0 0 60 55 -1 0 4|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+10,62,3;6,61,4;1;1|76 0 0 0 60 55 -1 0 2|9,61,4|0|No continuous walking route found inside this area. Inspect 9, 61, 4 · missing support.
+13,62,2;8,61,7;0;1|76 0 0 0 60 55 -1 0 9|9,61,7|0|No continuous walking route found inside this area. Inspect 9, 61, 7 · missing support.
+13,62,7;8,61,3;0;1|76 0 0 0 60 55 -1 0 8|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+14,62,4;6,61,5;1;1|76 0 0 0 60 55 -1 0 8|9,61,5|0|No continuous walking route found inside this area. Inspect 9, 61, 5 · missing support.
+5,62,7;7,61,7;0;1|76 0 0 0 60 55 -1 0 1|6,61,7|0|No continuous walking route found inside this area. Inspect 6, 61, 7 · missing support.
+10,62,6;13,62,7;1;1|76 0 0 0 60 55 4 0 5|-|0|
+5,62,3;11,62,7;0;1|76 0 0 0 60 55 -1 0 5|6,61,7|0|No continuous walking route found inside this area. Inspect 6, 61, 7 · missing support.
+11,62,2;3,62,7;0;1|76 0 0 0 60 55 -1 0 7|9,61,7|0|No continuous walking route found inside this area. Inspect 9, 61, 7 · missing support.
+7,61,2;12,62,4;1;1|76 0 0 0 60 55 -1 0 5|10,61,4|0|No continuous walking route found inside this area. Inspect 10, 61, 4 · birch_planks.
+12,62,7;11,62,4;0;0|76 0 0 0 60 55 4 0 5|-|0|
+11,61,7;6,61,6;0;1|76 0 0 0 60 55 -1 0 0|11,61,7|0|Start needs a supported floor or ladder and two clear cells. Inspect 11, 61, 7 · birch_planks.
+3,62,7;13,62,6;1;1|76 0 0 0 60 55 -1 0 4|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+2,62,7;5,62,2;1;0|76 0 0 0 60 55 8 0 9|-|0|
+2,62,7;7,61,4;1;0|76 0 0 0 60 55 -1 0 7|6,61,4|0|No continuous walking route found inside this area. Inspect 6, 61, 4 · missing support.
+1,61,7;6,61,3;0;1|76 0 0 0 60 55 -1 0 0|1,61,7|0|Start needs a supported floor or ladder and two clear cells. Inspect 1, 61, 7 · birch_planks.
+2,62,5;1,62,4;1;1|76 0 0 0 60 55 2 0 3|-|0|
+8,61,2;14,62,7;1;1|76 0 0 0 60 55 -1 0 7|10,61,7|0|No continuous walking route found inside this area. Inspect 10, 61, 7 · birch_planks.
+12,62,7;5,62,6;1;0|76 0 0 0 60 55 -1 0 4|9,61,6|0|No continuous walking route found inside this area. Inspect 9, 61, 6 · missing support.
+8,61,7;5,62,3;0;1|76 0 0 0 60 55 -1 0 7|5,61,3|0|No continuous walking route found inside this area. Inspect 5, 61, 3 · birch_planks.
+8,61,2;4,62,2;1;0|76 0 0 0 60 55 -1 0 3|5,61,2|0|No continuous walking route found inside this area. Inspect 5, 61, 2 · birch_planks.
+13,62,7;10,61,6;1;0|76 0 0 0 60 55 -1 0 5|9,61,6|0|No continuous walking route found inside this area. Inspect 9, 61, 6 · missing support.
+13,62,6;13,62,2;1;0|76 0 0 0 60 55 6 0 7|-|0|
+5,62,5;10,62,4;1;1|76 0 0 0 60 55 -1 0 2|6,61,4|0|No continuous walking route found inside this area. Inspect 6, 61, 4 · missing support.
+14,62,3;10,62,5;0;1|76 0 0 0 60 55 8 0 9|-|0|
+2,62,3;7,61,7;1;1|76 0 0 0 60 55 -1 0 8|6,61,7|0|No continuous walking route found inside this area. Inspect 6, 61, 7 · missing support.
+14,62,3;5,62,5;1;1|76 0 0 0 60 55 -1 0 9|9,61,5|0|No continuous walking route found inside this area. Inspect 9, 61, 5 · missing support.
+3,62,5;2,62,5;1;1|76 0 0 0 60 55 1 0 2|-|0|
+1,62,4;14,62,6;0;0|76 0 0 0 60 55 -1 0 7|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+11,62,5;12,62,6;0;1|76 0 0 0 60 55 2 0 3|-|0|
+9,61,2;7,61,6;1;0|76 0 0 0 60 55 6 0 7|-|0|
+4,62,6;8,62,2;0;1|76 0 0 0 60 55 -1 0 6|6,61,2|0|No continuous walking route found inside this area. Inspect 6, 61, 2 · missing support.
+14,62,5;4,61,3;1;1|76 0 0 0 60 55 -1 0 9|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+2,62,4;13,62,2;1;1|76 0 0 0 60 55 -1 0 6|6,61,2|0|No continuous walking route found inside this area. Inspect 6, 61, 2 · missing support.
+6,61,7;14,62,5;1;1|76 0 0 0 60 55 -1 0 6|10,61,5|0|No continuous walking route found inside this area. Inspect 10, 61, 5 · birch_planks.
+10,62,4;12,61,7;1;1|76 0 0 0 60 55 -1 0 4|13,62,5|0|No continuous walking route found inside this area. Inspect 13, 62, 5 · chest.
+9,61,6;7,61,3;1;0|76 0 0 0 60 55 5 0 6|-|0|
+3,62,6;5,62,7;0;0|76 0 0 0 60 55 3 0 4|-|0|
+1,62,6;7,61,2;1;0|76 0 0 0 60 55 -1 0 9|6,61,2|0|No continuous walking route found inside this area. Inspect 6, 61, 2 · missing support.
+8,61,7;6,61,3;1;1|76 0 0 0 60 55 6 0 7|-|0|
+9,61,7;1,62,6;1;1|76 0 0 0 60 55 -1 0 5|5,61,6|0|No continuous walking route found inside this area. Inspect 5, 61, 6 · birch_planks.
+5,62,2;9,62,3;1;1|76 0 0 0 60 55 -1 0 2|6,61,3|0|No continuous walking route found inside this area. Inspect 6, 61, 3 · missing support.
+6,61,4;7,61,6;1;1|76 0 0 0 60 55 3 0 4|-|0|
+1,62,3;2,62,7;0;0|76 0 0 0 60 55 5 0 6|-|0|
+11,62,2;7,61,7;1;1|76 0 0 0 60 55 -1 0 7|9,61,7|0|No continuous walking route found inside this area. Inspect 9, 61, 7 · missing support.
+1,62,6;10,62,6;1;1|76 0 0 0 60 55 -1 0 5|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+6,61,4;5,62,7;0;1|76 0 0 0 60 55 -1 0 4|5,61,7|0|No continuous walking route found inside this area. Inspect 5, 61, 7 · birch_planks.
+8,61,2;12,62,7;0;1|76 0 0 0 60 55 -1 0 7|10,61,7|0|No continuous walking route found inside this area. Inspect 10, 61, 7 · birch_planks.
+8,61,2;2,62,3;0;0|76 0 0 0 60 55 -1 0 4|5,61,3|0|No continuous walking route found inside this area. Inspect 5, 61, 3 · birch_planks.
+12,62,3;9,61,4;0;0|76 0 0 0 60 55 -1 0 4|9,61,4|0|No continuous walking route found inside this area. Inspect 9, 61, 4 · missing support.
+9,61,6;7,61,3;0;1|76 0 0 0 60 55 5 0 6|-|0|
+5,62,3;13,62,2;0;0|76 0 0 0 60 55 -1 0 2|6,61,2|0|No continuous walking route found inside this area. Inspect 6, 61, 2 · missing support.
+3,62,7;11,62,5;1;0|76 0 0 0 60 55 -1 0 5|6,61,5|0|No continuous walking route found inside this area. Inspect 6, 61, 5 · missing support.
+2,62,2;5,62,7;1;0|76 0 0 0 60 55 8 0 9|-|0|
+5,62,7;10,62,5;1;0|76 0 0 0 60 55 -1 0 3|6,61,5|0|No continuous walking route found inside this area. Inspect 6, 61, 5 · missing support.
+6,61,5;9,61,6;0;0|76 0 0 0 60 55 4 0 5|-|0|
+8,61,6;5,62,6;1;1|76 0 0 0 60 55 -1 0 3|5,61,6|0|No continuous walking route found inside this area. Inspect 5, 61, 6 · birch_planks.
+3,62,2;9,61,3;1;1|76 0 0 0 60 55 -1 0 4|6,61,3|0|No continuous walking route found inside this area. Inspect 6, 61, 3 · missing support.
+6,61,4;11,62,6;0;0|76 0 0 0 60 55 -1 0 6|10,61,6|0|No continuous walking route found inside this area. Inspect 10, 61, 6 · birch_planks.
+14,62,7;13,62,6;1;0|76 0 0 0 60 55 2 0 3|-|0|
+3,62,6;8,62,2;1;1|76 0 0 0 60 55 -1 0 7|6,61,2|0|No continuous walking route found inside this area. Inspect 6, 61, 2 · missing support.
+9,61,3;8,61,6;0;0|76 0 0 0 60 55 4 0 5|-|0|
+5,62,5;11,62,3;0;0|76 0 0 0 60 55 -1 0 3|6,61,3|0|No continuous walking route found inside this area. Inspect 6, 61, 3 · missing support.
+10,62,5;10,62,5;1;1|76 0 0 0 60 55 0 0 1|-|0|
+1,62,6;10,62,6;0;1|76 0 0 0 60 55 -1 0 5|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+8,61,4;3,62,2;1;0|76 0 0 0 60 55 -1 0 5|5,61,2|0|No continuous walking route found inside this area. Inspect 5, 61, 2 · birch_planks.
+7,61,6;8,62,4;0;1|76 0 0 0 60 55 -1 0 5|10,61,4|0|No continuous walking route found inside this area. Inspect 10, 61, 4 · birch_planks.
+4,62,7;11,62,4;1;1|76 0 0 0 60 55 -1 0 5|6,61,4|0|No continuous walking route found inside this area. Inspect 6, 61, 4 · missing support.
+1,62,3;3,62,7;1;0|76 0 0 0 60 55 6 0 7|-|0|
+6,61,6;8,62,4;1;1|76 0 0 0 60 55 -1 0 6|10,61,4|0|No continuous walking route found inside this area. Inspect 10, 61, 4 · birch_planks.
+7,61,4;8,61,4;1;1|76 0 0 0 60 55 1 0 2|-|0|
+12,61,4;4,62,6;0;1|76 0 0 0 60 55 -1 0 0|12,61,4|0|Start needs a supported floor or ladder and two clear cells. Inspect 12, 61, 4 · birch_planks.
+12,62,2;1,62,7;1;0|76 0 0 0 60 55 -1 0 8|9,61,7|0|No continuous walking route found inside this area. Inspect 9, 61, 7 · missing support.
+2,62,3;12,62,5;0;1|76 0 0 0 60 55 -1 0 8|6,61,5|0|No continuous walking route found inside this area. Inspect 6, 61, 5 · missing support.
+9,61,4;2,62,3;1;1|76 0 0 0 60 55 -1 0 5|5,61,3|0|No continuous walking route found inside this area. Inspect 5, 61, 3 · birch_planks.
+8,61,5;12,62,5;1;1|76 0 0 0 60 55 -1 0 2|10,61,5|0|No continuous walking route found inside this area. Inspect 10, 61, 5 · birch_planks.
+14,62,3;6,61,3;1;1|76 0 0 0 60 55 -1 0 7|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+10,62,3;11,62,5;0;1|76 0 0 0 60 55 3 0 4|-|0|
+9,61,7;8,61,3;1;1|76 0 0 0 60 55 5 0 6|-|0|
+1,61,7;11,62,4;1;0|76 0 0 0 60 55 -1 0 0|1,61,7|0|Start needs a supported floor or ladder and two clear cells. Inspect 1, 61, 7 · birch_planks.
+1,62,5;5,62,2;0;0|76 0 0 0 60 55 7 0 8|-|0|
+8,61,5;8,61,4;1;0|76 0 0 0 60 55 1 0 2|-|0|
+4,62,6;9,61,6;1;0|76 0 0 0 60 55 -1 0 2|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+5,62,2;14,62,6;0;0|76 0 0 0 60 55 -1 0 5|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+14,62,7;5,62,3;1;1|76 0 0 0 60 55 -1 0 9|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+4,62,6;13,62,6;0;1|76 0 0 0 60 55 -1 0 2|6,61,6|0|No continuous walking route found inside this area. Inspect 6, 61, 6 · missing support.
+8,61,2;12,62,7;0;1|76 0 0 0 60 55 -1 0 7|10,61,7|0|No continuous walking route found inside this area. Inspect 10, 61, 7 · birch_planks.
+9,61,7;1,62,4;1;1|76 0 0 0 60 55 -1 0 7|5,61,4|0|No continuous walking route found inside this area. Inspect 5, 61, 4 · birch_planks.
+9,61,6;6,61,6;0;1|76 0 0 0 60 55 3 0 4|-|0|
+2,62,7;9,61,2;0;0|76 0 0 0 60 55 -1 0 9|6,61,2|0|No continuous walking route found inside this area. Inspect 6, 61, 2 · missing support.
+9,61,6;11,62,3;1;1|76 0 0 0 60 55 -1 0 4|10,61,3|0|No continuous walking route found inside this area. Inspect 10, 61, 3 · birch_planks.
+6,61,7;1,62,3;1;1|76 0 0 0 60 55 -1 0 5|5,61,3|0|No continuous walking route found inside this area. Inspect 5, 61, 3 · birch_planks.
+3,62,3;14,62,2;1;1|76 0 0 0 60 55 -1 0 4|6,61,2|0|No continuous walking route found inside this area. Inspect 6, 61, 2 · missing support.
+9,61,7;2,62,7;1;1|76 0 0 0 60 55 -1 0 4|5,61,7|0|No continuous walking route found inside this area. Inspect 5, 61, 7 · birch_planks.
+14,62,6;13,62,7;1;1|76 0 0 0 60 55 2 0 3|-|0|
+10,62,4;10,62,6;0;1|76 0 0 0 60 55 2 0 3|-|0|
+3,62,3;2,62,5;1;0|76 0 0 0 60 55 3 0 4|-|0|
+5,62,6;4,62,7;0;1|76 0 0 0 60 55 2 0 3|-|0|
+12,62,2;1,62,7;1;1|76 0 0 0 60 55 -1 0 8|9,61,7|0|No continuous walking route found inside this area. Inspect 9, 61, 7 · missing support.
+7,61,7;3,62,5;1;1|76 0 0 0 60 55 -1 0 4|5,61,5|0|No continuous walking route found inside this area. Inspect 5, 61, 5 · birch_planks.
+12,62,5;7,61,3;1;0|76 0 0 0 60 55 -1 0 5|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+8,61,3;8,61,2;0;0|76 0 0 0 60 55 1 0 2|-|0|
+14,62,5;14,62,2;1;1|76 0 0 0 60 55 3 0 4|-|0|
+2,62,6;4,62,6;1;1|76 0 0 0 60 55 2 0 3|-|0|
+12,62,2;9,61,3;1;0|76 0 0 0 60 55 -1 0 4|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+10,62,3;10,62,5;0;1|76 0 0 0 60 55 2 0 3|-|0|
+1,62,3;11,62,4;1;1|76 0 0 0 60 55 -1 0 8|6,61,4|0|No continuous walking route found inside this area. Inspect 6, 61, 4 · missing support.
+9,61,7;10,62,5;0;1|76 0 0 0 60 55 -1 0 3|10,61,5|0|No continuous walking route found inside this area. Inspect 10, 61, 5 · birch_planks.
+13,62,6;6,61,4;1;1|76 0 0 0 60 55 -1 0 6|9,61,4|0|No continuous walking route found inside this area. Inspect 9, 61, 4 · missing support.
+1,62,7;2,62,4;1;0|76 0 0 0 60 55 4 0 5|-|0|
+8,61,7;5,62,5;1;1|76 0 0 0 60 55 -1 0 5|5,61,5|0|No continuous walking route found inside this area. Inspect 5, 61, 5 · birch_planks.
+11,62,7;8,61,7;1;1|76 0 0 0 60 55 -1 0 2|9,61,7|0|No continuous walking route found inside this area. Inspect 9, 61, 7 · missing support.
+12,61,5;9,61,2;1;1|76 0 0 0 60 55 -1 0 0|12,61,5|0|Start needs a supported floor or ladder and two clear cells. Inspect 12, 61, 5 · birch_planks.
+1,62,5;7,61,4;0;0|76 0 0 0 60 55 -1 0 8|6,61,4|0|No continuous walking route found inside this area. Inspect 6, 61, 4 · missing support.
+1,62,7;10,61,7;0;0|76 0 0 0 60 55 -1 0 5|6,61,7|0|No continuous walking route found inside this area. Inspect 6, 61, 7 · missing support.
+5,62,6;12,62,4;0;1|76 0 0 0 60 55 -1 0 3|6,61,4|0|No continuous walking route found inside this area. Inspect 6, 61, 4 · missing support.
+7,61,5;12,62,3;1;1|76 0 0 0 60 55 -1 0 5|10,61,3|0|No continuous walking route found inside this area. Inspect 10, 61, 3 · birch_planks.
+10,62,3;14,62,5;1;1|76 0 0 0 60 55 8 0 9|-|0|
+5,62,3;2,62,5;1;0|76 0 0 0 60 55 7 0 8|-|0|
+8,62,4;13,62,7;1;0|76 0 0 0 60 55 -1 0 0|8,61,4|0|Start needs a supported floor or ladder and two clear cells. Inspect 8, 61, 4 · missing support.
+6,61,4;7,61,3;0;1|76 0 0 0 60 55 2 0 3|-|0|
+11,62,4;9,61,3;1;1|76 0 0 0 60 55 -1 0 3|9,61,3|0|No continuous walking route found inside this area. Inspect 9, 61, 3 · missing support.
+7,61,7;12,62,5;1;1|76 0 0 0 60 55 -1 0 5|10,61,5|0|No continuous walking route found inside this area. Inspect 10, 61, 5 · birch_planks.
+8,61,6;10,62,6;1;0|76 0 0 0 60 55 -1 0 2|10,61,6|0|No continuous walking route found inside this area. Inspect 10, 61, 6 · birch_planks.
+1,62,6;12,62,7;0;1|76 0 0 0 60 55 -1 0 6|6,61,7|0|No continuous walking route found inside this area. Inspect 6, 61, 7 · missing support.
+10,61,3;6,61,7;1;1|76 0 0 0 60 55 -1 0 0|10,61,3|0|Start needs a supported floor or ladder and two clear cells. Inspect 10, 61, 3 · birch_planks.

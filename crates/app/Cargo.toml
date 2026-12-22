@@ -1,0 +1,50 @@
+[package]
+name = "strata"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cpal.workspace = true
+damascene-fonts-inter.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+egui_table.workspace = true
+glam.workspace = true
+i_overlay.workspace = true
+png.workspace = true
+resvg.workspace = true
+rfd.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+strata-assets.workspace = true
+strata-assist.workspace = true
+strata-build.workspace = true
+strata-core.workspace = true
+strata-details.workspace = true
+strata-edit.workspace = true
+strata-picture.workspace = true
+strata-plan.workspace = true
+strata-platform.workspace = true
+strata-render.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dev-dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource.workspace = true

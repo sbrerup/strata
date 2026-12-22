@@ -2,7 +2,11 @@
 
 // Optional client compatibility test. There is deliberately no account/read,
 // login or turn/start. Both threads and all settings live in a scratch profile.
-// Run with: node tests/check-agent-codex.js ./build/strata [path/to/codex] [--live]
+// Usage: node tests/check-agent-codex.js [path/to/strata] [path/to/codex] [--live]
+// --live is for Linux and needs an open editor. Use the test program that has one
+// without a window:
+//   cargo build --release -p strata-assist --example window
+//   node tests/check-agent-codex.js ./target/release/examples/window --live
 const assert = require("node:assert/strict");
 const {execFileSync,spawn} = require("node:child_process");
 const {once} = require("node:events");
@@ -10,11 +14,12 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const {createInterface} = require("node:readline");
+const {program} = require("./mcpclient");
 
 async function check(root) {
-  const binary = path.resolve(process.argv[2] || "./build/strata");
   const live = process.argv.includes("--live");
-  const exe = process.argv.slice(3).find(s=>s!=="--live");
+  const [strata,exe] = process.argv.slice(2).filter(s=>s!=="--live");
+  const binary = program(strata);
   const codex = exe ? path.resolve(exe) : process.env.STRATA_CODEX_BIN || "codex";
   const cottage = path.join(__dirname, "../examples/Gabled Cottage.strata");
   const plan = JSON.parse(fs.readFileSync(path.join(__dirname, "../examples/Oak Roof.plan.json")));
@@ -126,7 +131,7 @@ async function check(root) {
       assert((await editorCall("inspect_project")).isError,"no project is open yet");
       // The registered server looks for open projects here, below the scratch HOME.
       const sharing = path.join(root,".local/share/Strata/Strata/sharing");
-      const fixture = spawn(binary,["-platform","offscreen","--test-live","--fixture"],{
+      const fixture = spawn(binary,["--fixture"],{
         cwd:work,env:{HOME:root,PATH:process.env.PATH,STRATA_SHARING_DIR:sharing},timeout:20000
       });
       const finished = once(fixture,"close");
