@@ -71,13 +71,13 @@ With **Offline commands** selected, try *Draw a hollow box of stone from -4,0,-3
 
 On the cottage try *Replace only the west-facing spruce stairs with oak stairs in the whole roof.* The direction describes the block’s facing. Three matching source stairs and 24 in copies change. For positions like the west side of a building, select that region or give an explicit area in a plan.
 
-For exact geometry, paste a [JSON plan](MCP.md#propose-changes) into Offline commands. You can also drop a `.plan.json` onto the editor or choose **Plan → Local agent… → Review plan file…**. These paths work without connecting an account or sharing the editor. Strata recomputes the changes on the open project and ignores any supplied report. Try [Lantern Walk](examples/Lantern%20Walk.plan.json) on an empty grid and inspect its [cutaway](examples/Lantern%20Walk.png).
+For exact geometry, paste a [JSON plan](MCP.md#propose-changes) into Offline commands. You can also drop a `.plan.json` onto the editor or choose **Plan → Local agent… → Review plan file…**. These paths work without an account or an agent. Strata recomputes the changes on the open project and ignores any supplied report. Try [Lantern Walk](examples/Lantern%20Walk.plan.json) on an empty grid and inspect its [cutaway](examples/Lantern%20Walk.png).
 
 Choose **Copy plan** in the review to take the exact steps to an agent or save them as a `.plan.json` file. It copies the current option, linked-copy setting and steps through the selected milestone. If the plan uses your selection, the copied steps include its coordinates. Keep the original project for replay. Copying leaves the design untouched.
 
 For an example with furnishings, open **File → Open example → Furnished Shop** and drop [East Counter.plan.json](examples/East%20Counter.plan.json) onto it. Review the sign and diamond stock separately from building materials. [Furnishing reads and edits](MCP.md#revise-a-furnished-counter) are available to local clients. The optional Codex planning tools omit them.
 
-For ongoing work with an external client, [set up MCP once](MCP.md#set-up-mcp-once). Connect with a fresh pairing code for each sharing session. The client can inspect unsaved work and send a proposal to Assist. When reviewing a linked drawing, pattern or material mix, turn **Include linked copies** on or off to see the effect. Check the findings for skipped copies before applying.
+For ongoing work with an external client, [set up MCP once](MCP.md#set-up-mcp-once). The client can inspect unsaved work and send a proposal to Assist. When reviewing a linked drawing, pattern or material mix, turn **Include linked copies** on or off to see the effect. Check the findings for skipped copies before applying.
 
 ### Save project decisions
 
@@ -100,7 +100,7 @@ Join instructions with *then* for up to 12 ordered steps. Choose **Through step 
 
 The model can propose up to three plans using the same operations as the editor. Strata validates them locally. Unknown operations, unsupported materials and conflicts can stop a proposal. Review the actual area, block counts and findings even when the proposal passes. A request never applies an edit automatically.
 
-For an external agent, use the [file commands or MCP](MCP.md) for a saved build, or [share a live session](MCP.md#work-in-the-open-editor) for unsaved work. The builder reviews live changes in Assist. A file client can save only to a new native project after approval.
+For an external agent, use the [file commands or MCP](MCP.md) for a saved build, or [the open editor](MCP.md#work-in-the-open-editor) for unsaved work. The builder reviews live changes in Assist. A file client can save only to a new native project after approval.
 
 ## Measure revision time
 

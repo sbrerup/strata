@@ -1096,6 +1096,14 @@ void AssistPanel::updateProvider() {
 
 void AssistPanel::reset() {
     local->stop();
+    try {
+        local->start();
+    } catch (const std::exception &ex) {
+        // Loading a project hides earlier notices.
+        QTimer::singleShot(0, this, [this, error = QString::fromUtf8(ex.what())] {
+            e.notify("Agents cannot connect    ·    " + error);
+        });
+    }
     updateLocal();
     prompt->clear();
     status->clear();
@@ -1114,7 +1122,7 @@ void AssistPanel::open() {
     prompt->setFocus();
 }
 void AssistPanel::refresh() {
-    if (local->active())
+    if (local->connected())
         updateLocal();
     if (e.sidebarPages->currentWidget() != this)
         return;
@@ -1383,11 +1391,11 @@ void AssistPanel::run(Source source, QString filePlan) {
 void AssistPanel::updateLocal() {
     local->invalidateIfChanged();
     localReview->setVisible(local->ready());
-    localSettings->setText(local->active() ? "Local agent · Sharing…" : "Local agent…");
+    localSettings->setText(local->connected() ? "Local agent · Connected…" : "Local agent…");
     if (e.assistTab && parentWidget()) {
-        e.assistTab->setText(local->active() ? " Assist •" : " Assist");
-        e.assistTab->setToolTip(local->active() ? "Sharing this project · Plan → Local agent to stop"
-                                                : "Strata Assist  ·  Ctrl+K");
+        e.assistTab->setText(local->connected() ? " Assist •" : " Assist");
+        e.assistTab->setToolTip(local->connected() ? "An agent has read this project  ·  Ctrl+K"
+                                                   : "Strata Assist  ·  Ctrl+K");
     }
 }
 
@@ -1418,35 +1426,24 @@ void AssistPanel::localAgent() {
     auto layout = new QVBoxLayout(&d);
     layout->setContentsMargins(22, 18, 22, 18);
     layout->setSpacing(12);
-    auto title = new QHBoxLayout;
-    auto heading = label({}, "heading");
-    auto toggle = button({}, "assistLocalToggle");
-    title->addWidget(heading, 1);
-    title->addWidget(toggle);
-    layout->addLayout(title);
+    layout->addWidget(label("Build with Claude Code, Codex or another agent", "heading"));
     layout->addWidget(label(
-        "An agent with the session code can read this project, including unsaved edits, "
-        "notes, furnishings, survey blocks and images. Its client may share these with a model provider. "
-        "Only connect a client you trust."));
-    auto config = named(new QWidget, "assistLocalConfig");
-    auto body = new QVBoxLayout(config);
-    body->setContentsMargins(0, 0, 0, 0);
-    body->addWidget(label("Run this command to inspect the open project. Keep the code private.", "tiny"));
-    auto command = named(new QLineEdit, "assistLocalCommand");
-    command->setReadOnly(true);
-    command->setAccessibleName("Local agent command with private session code");
-    auto row = new QHBoxLayout;
-    auto copy = button("Copy command", "assistLocalCopy");
-    row->addWidget(command, 1);
-    row->addWidget(copy);
-    body->addLayout(row);
-    layout->addWidget(config);
+        "An agent on this computer can read the project you have open, including unsaved edits, notes, "
+        "furnishings, survey blocks and images. It may send these to its model provider. It cannot change "
+        "your build. You review and apply each proposal in Assist."));
+    auto choice = new QVBoxLayout;
+    choice->setSpacing(4);
+    auto allow = named(new QCheckBox("Let agents connect"), "assistLocalAllow");
+    choice->addWidget(allow);
+    choice->addWidget(label("Covers every project you open, until you turn it off here.", "tiny"));
+    layout->addLayout(choice);
 #ifdef Q_OS_WIN
     const QString terminal = "PowerShell";
 #else
     const QString terminal = "a terminal";
 #endif
-    layout->addWidget(label("Set up your client once with its command or the MCP JSON.", "tiny"));
+    layout->addWidget(
+        label("Set up your agent once with its command or the MCP JSON. Then ask it for a change.", "tiny"));
     auto connectRow = new QHBoxLayout;
     auto claude = button("Copy Claude Code setup", "assistLocalClaude");
     claude->setToolTip("Copy a command to register this editor with Claude Code. Run it once in " +
@@ -1456,20 +1453,10 @@ void AssistPanel::localAgent() {
                       ".");
     auto mcp = button("Copy MCP config", "assistLocalMcp");
     mcp->setToolTip("Copy JSON for clients that use mcpServers.");
-    auto pair = button("Copy pairing code", "assistLocalPair");
     connectRow->addWidget(claude);
     connectRow->addWidget(codex);
     connectRow->addWidget(mcp);
     layout->addLayout(connectRow);
-    auto pairRow = new QHBoxLayout;
-    pairRow->addWidget(label("Then give it a one-use pairing code for this project. The code expires after "
-                             "two minutes.",
-                             "tiny"),
-                       1);
-    pairRow->addWidget(pair);
-    layout->addLayout(pairRow);
-    auto lifetime = label({}, "tiny");
-    layout->addWidget(lifetime);
     auto status = label({}, "assistLocalStatus");
     status->setStyleSheet("color:#75d9bb");
     status->setVisible(false);
@@ -1480,7 +1467,7 @@ void AssistPanel::localAgent() {
     layout->addWidget(line);
     auto offline = new QHBoxLayout;
     auto note = label(
-        "Open a JSON plan for review without sharing. You can also drop a .plan.json file onto the editor.",
+        "Open a JSON plan for review without an agent. You can also drop a .plan.json file onto the editor.",
         "tiny");
     offline->addWidget(note, 1);
     auto fromFile = button("Review plan file…", "assistLocalFile");
@@ -1491,35 +1478,14 @@ void AssistPanel::localAgent() {
     QString planPath;
     auto close = button("Done", "assistLocalDone");
     close->setDefault(true);
-    bottom->addWidget(label("You review and apply each proposal in Assist.", "tiny"), 1);
+    bottom->addStretch();
     bottom->addWidget(close);
     layout->addLayout(bottom);
-    auto refresh = [&] {
-        bool on = local->active();
-        auto title = heading->fontMetrics().elidedText(e.w.title.simplified(), Qt::ElideRight, 260);
-        heading->setText((on ? "Sharing · " : "Sharing off · ") + title);
-        heading->setStyleSheet(on ? "color:#75d9bb" : "");
-        config->setVisible(on);
-        pair->setEnabled(on);
-        toggle->setText(on ? "Stop sharing" : "Start sharing");
-        lifetime->setText(on ? "Sharing stays on after closing this dialog. Stop sharing here, switch "
-                               "projects or close Strata to end the session."
-                             : "Starting a session creates a new code for this project only.");
-        status->setVisible(false);
-        command->setText(local->inspectCommand());
-        command->setCursorPosition(0);
-        updateLocal();
-        d.adjustSize();
-    };
     auto feedback = [&](const QString &message) {
         status->setText(message);
-        status->setVisible(true);
+        status->setVisible(!message.isEmpty());
         d.adjustSize();
     };
-    connect(copy, &QPushButton::clicked, &d, [&] {
-        QApplication::clipboard()->setText(command->text());
-        feedback("Command copied. Open Assist with Ctrl+K to review proposals.");
-    });
     connect(claude, &QPushButton::clicked, &d, [&] {
         QApplication::clipboard()->setText(assist::editorClaudeSetup());
         feedback("Command copied. Run it once in " + terminal +
@@ -1532,11 +1498,7 @@ void AssistPanel::localAgent() {
     });
     connect(mcp, &QPushButton::clicked, &d, [&] {
         QApplication::clipboard()->setText(json(assist::editorMcpConfig()));
-        feedback("Reusable MCP configuration copied. It contains no session code.");
-    });
-    connect(pair, &QPushButton::clicked, &d, [&] {
-        QApplication::clipboard()->setText(local->invite());
-        feedback("Pairing code copied. Ask your client to use connect_editor with this code.");
+        feedback("MCP configuration copied. Add it to your agent's settings.");
     });
     connect(close, &QPushButton::clicked, &d, &QDialog::accept);
     connect(fromFile, &QPushButton::clicked, &d, [&] {
@@ -1544,18 +1506,21 @@ void AssistPanel::localAgent() {
         if (!planPath.isEmpty())
             d.accept();
     });
-    connect(toggle, &QPushButton::clicked, &d, [&] {
+    auto choose = [&](bool on) {
+        QString problem;
         try {
-            if (local->active())
-                local->stop();
-            else
-                local->start();
-            refresh();
+            local->allow(on);
         } catch (const std::exception &ex) {
-            feedback(QString::fromUtf8(ex.what()));
+            problem = QString::fromUtf8(ex.what());
         }
-    });
-    refresh();
+        allow->setChecked(local->allowed());
+        updateLocal();
+        feedback(problem);
+    };
+    connect(allow, &QCheckBox::clicked, &d, choose);
+    allow->setChecked(local->allowed());
+    if (allow->isChecked() && !local->active())
+        choose(true); // Try again, and show what is wrong.
     close->setFocus();
     if (d.exec() && !planPath.isEmpty())
         reviewFile(planPath);

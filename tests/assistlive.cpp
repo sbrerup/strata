@@ -17,8 +17,13 @@ void expect(bool pass, const QString &what) {
 QByteArray compact(const Object &object) {
     return QJsonDocument(object).toJson(QJsonDocument::Compact);
 }
+Object parsed(const QByteArray &data) {
+    return QJsonDocument::fromJson(data).object();
+}
+constexpr auto folderVariable = "STRATA_SHARING_DIR";
+
 // Let the desktop event loop serve a real second process over its local socket.
-QByteArray client(QStringList args, QByteArray input = {}, bool refused = false) {
+QByteArray client(const QStringList &args, bool refused = false) {
     QEventLoop loop;
     QProcess process;
     QTimer watchdog;
@@ -27,8 +32,6 @@ QByteArray client(QStringList args, QByteArray input = {}, bool refused = false)
     QObject::connect(&watchdog, &QTimer::timeout, &process, &QProcess::kill);
     process.start(QCoreApplication::applicationFilePath(), args);
     expect(process.waitForStarted(2000), "client startup");
-    if (!input.isEmpty())
-        process.write(input);
     process.closeWriteChannel();
     watchdog.start(8000);
     if (process.state() != QProcess::NotRunning)
@@ -43,20 +46,86 @@ QByteArray client(QStringList args, QByteArray input = {}, bool refused = false)
     }
     return data;
 }
+QByteArray ask(const QString &tool, const Object &args = {}, bool refused = false) {
+    return client({"--agent", "--editor", tool, QString::fromUtf8(compact(args))}, refused);
+}
+// An agent keeps its MCP server running while the builder works.
+struct Connection {
+    QProcess process;
+    explicit Connection(const QStringList &args) {
+        process.start(QCoreApplication::applicationFilePath(), args);
+        expect(process.waitForStarted(2000), "MCP startup");
+    }
+    ~Connection() {
+        process.closeWriteChannel();
+        process.waitForFinished(3000);
+    }
+    Object send(const QString &method, Object params = {}) {
+        params["_meta"] = Object{{"io.modelcontextprotocol/protocolVersion", "2026-07-28"},
+                                 {"io.modelcontextprotocol/clientCapabilities", Object{}}};
+        const Object request{{"jsonrpc", "2.0"}, {"id", 1}, {"method", method}, {"params", params}};
+        process.write(compact(request) + '\n');
+        QEventLoop loop;
+        QTimer::singleShot(8000, &loop, &QEventLoop::quit);
+        QObject::connect(&process, &QProcess::readyRead, &loop, [&] {
+            if (process.canReadLine())
+                loop.quit();
+        });
+        loop.exec();
+        expect(process.canReadLine(), "MCP reply to " + method);
+        return parsed(process.readLine());
+    }
+    // The answer, or the reason for refusing one.
+    QString call(const QString &tool, const Object &args = {}) {
+        const auto reply = send("tools/call", {{"name", tool}, {"arguments", args}});
+        if (reply.contains("error"))
+            return reply["error"].toObject()["message"].toString();
+        return reply["result"].toObject()["content"].toArray().first().toObject()["text"].toString();
+    }
+};
+
+// Use the Local agent dialog, then close it.
+void dialog(Editor &e, const QString &what, const std::function<bool(QDialog &, QCheckBox &)> &use) {
+    bool pass = false;
+    QTimer::singleShot(0, &e, [&] {
+        auto d = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        if (!d)
+            return;
+        auto choice = d->findChild<QCheckBox *>("assistLocalAllow");
+        pass = choice && use(*d, *choice);
+        d->accept();
+    });
+    e.assistPanel->localAgent();
+    expect(pass, what);
+}
+void allow(Editor &e, bool on) {
+    dialog(e, on ? "let agents connect" : "keep agents out", [&](QDialog &, QCheckBox &choice) {
+        const bool before = choice.isChecked();
+        choice.click();
+        return before != on && choice.isChecked() == on;
+    });
+}
+void activate(Editor &e) {
+    QThread::msleep(30); // File times show which window was used last.
+    QEvent event(QEvent::WindowActivate);
+    QCoreApplication::sendEvent(&e, &event);
+}
 } // namespace
 
 void liveViewportChecks(Editor &e) {
     // Called with the OpenGL cottage visible in the graphics walkthrough.
-    assist::LocalAgent bridge(e, nullptr);
-    bridge.start();
+    QTemporaryDir tmp;
+    expect(tmp.isValid() && qputenv(folderVariable, tmp.path().toLocal8Bit()), "temporary folder");
+    activate(e);
+    auto close = qScopeGuard([&] {
+        qunsetenv(folderVariable);
+        activate(e);
+    });
     const auto camera = e.v->target;
     const auto selection = e.w.selection;
-    QTemporaryDir tmp;
-    expect(tmp.isValid(), "temporary image folder");
     const auto output = tmp.filePath("model.png");
-    const auto data =
-        client({"--agent", "--live", bridge.code(), "render_view", R"({"viewport":true})", "--png", output});
-    const auto report = QJsonDocument::fromJson(data).object();
+    const auto report =
+        parsed(client({"--agent", "--editor", "render_view", R"({"viewport":true})", "--png", output}));
     auto id = report["view_id"].toString();
     QImage png(output);
     expect(!id.isEmpty() && !png.isNull() && png.width() == report["width"].toInt() &&
@@ -73,11 +142,9 @@ void liveViewportChecks(Editor &e) {
         for (int x : {1, 2, 3, 4, 5})
             pixels.append(Array{png.width() * x / 6, png.height() * y / 6});
     auto pick = [&](const Array &points, bool invalid = false) {
-        Object args{{"pixels", points}, {"view_id", id}};
-        return client({"--agent", "--live", bridge.code(), "read_region", QString::fromUtf8(compact(args))},
-                      {}, invalid);
+        return ask("read_region", {{"pixels", points}, {"view_id", id}}, invalid);
     };
-    auto hits = QJsonDocument::fromJson(pick(pixels)).object()["cells"].toArray();
+    auto hits = parsed(pick(pixels))["cells"].toArray();
     expect(hits.size() == pixels.size(), "one answer per pixel");
     int solids = 0, links = 0, misses = 0;
     for (int i = 0; i < hits.size(); ++i) {
@@ -106,7 +173,7 @@ void liveViewportChecks(Editor &e) {
     expect(pick(pixels, true).contains("changed or expired"), "stale camera");
 }
 
-static void resourcePackChecks(Editor &e, const QString &key) {
+static void resourcePackChecks(Editor &e) {
     // Override the unsaved stone block with a cyan texture with a hole.
     // Both the model PNG and the probe must use the current pack even when
     // the editor changes packs between calls on the same connection.
@@ -133,8 +200,7 @@ static void resourcePackChecks(Editor &e, const QString &key) {
     auto holes = [&] {
         auto query = args;
         query["pixels"] = Array{Array{250, 320}, Array{420, 320}};
-        auto data = client({"--agent", "--live", key, "render_view", QString::fromUtf8(compact(query))});
-        auto cells = QJsonDocument::fromJson(data).object()["cells"].toArray();
+        auto cells = parsed(ask("render_view", query))["cells"].toArray();
         expect(cells.size() == 2 && cells.first().toObject()["state"] == "stone", "pack surface");
         return !cells.last().toObject().contains("at");
     };
@@ -142,7 +208,7 @@ static void resourcePackChecks(Editor &e, const QString &key) {
     e.assets.setPack(pack);
     auto output = tmp.filePath("stone.png");
     auto report =
-        client({"--agent", "--live", key, "render_view", QString::fromUtf8(compact(args)), "--png", output});
+        client({"--agent", "--editor", "render_view", QString::fromUtf8(compact(args)), "--png", output});
     QImage image(output);
     auto cyan = image.pixelColor(250, 320);
     expect(cyan.red() < 5 && cyan.green() > 150 && cyan.blue() > 150 &&
@@ -152,6 +218,30 @@ static void resourcePackChecks(Editor &e, const QString &key) {
     expect(!holes(), "solid stone after reverting the pack");
 }
 
+// Review the pending proposal as the builder does.
+static void respond(Editor &e, bool apply, bool sourceOnly = false) {
+    auto review = e.assistPanel->findChild<QPushButton *>("assistLocalReview");
+    bool seen = false;
+    QTimer::singleShot(0, &e, [&] {
+        auto d = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        if (!d)
+            return;
+        if (sourceOnly) {
+            auto linked = d->findChild<QCheckBox *>("assistLinked");
+            if (linked && linked->isChecked())
+                linked->click();
+        }
+        auto button = d->findChild<QPushButton *>("assistApply");
+        seen = button && button->isEnabled() && button->text().contains(sourceOnly ? "6" : "54");
+        if (seen && apply)
+            button->click();
+        else
+            d->reject();
+    });
+    review->click();
+    expect(seen && review->isHidden(), "native review lifecycle");
+}
+
 static void liveAgentChecks(Editor &e) {
     e.load(loadFile(":/examples/Gabled Cottage.strata"));
     e.setSelection(e.w.parts.constFirst().source);
@@ -159,105 +249,69 @@ static void liveAgentChecks(Editor &e) {
     auto panel = e.assistPanel;
     panel->open();
     auto review = panel->findChild<QPushButton *>("assistLocalReview");
-    expect(review && review->isHidden(), "off by default");
-    QString key, invitation, superseded;
-    QStringList savedConfig;
-    auto toggle = [&](bool start) {
-        bool seen = false;
-        QString reason;
-        QTimer::singleShot(0, panel, [&] {
-            auto d = qobject_cast<QDialog *>(QApplication::activeModalWidget());
-            if (!d)
-                return;
-            auto command = d->findChild<QLineEdit *>("assistLocalCommand");
-            auto change = d->findChild<QPushButton *>("assistLocalToggle");
-            auto pair = d->findChild<QPushButton *>("assistLocalPair");
-            auto claude = d->findChild<QPushButton *>("assistLocalClaude");
-            auto codex = d->findChild<QPushButton *>("assistLocalCodex");
-            auto config = d->findChild<QPushButton *>("assistLocalMcp");
-            if (command && change && pair && config && claude && codex && pair->isEnabled() != start &&
-                command->text().isEmpty() == start) {
+    expect(review && review->isHidden(), "no proposal yet");
+    QStringList server;
+    dialog(e, "agents can connect from the start", [&](QDialog &d, QCheckBox &choice) {
 #ifdef Q_OS_WIN
-                const QString separator = " '--' '";
+        const QString separator = " '--' '";
 #else
-                const QString separator = " -- '";
+        const QString separator = " -- '";
 #endif
-                auto registers = [&](QPushButton *button, const QString &expected, const QString &client) {
-                    button->click();
-                    const auto setup = QApplication::clipboard()->text();
-                    return setup == expected && setup.startsWith(client + " strata_editor" + separator) &&
-                           setup.endsWith(" --mcp --compact --editor") && !setup.contains("--live");
-                };
-                const bool setups =
-                    registers(claude, assist::editorClaudeSetup(), "claude mcp add --scope user") &&
-                    registers(codex, assist::editorCodexSetup(), "codex mcp add");
-                config->click();
-                auto body = QJsonDocument::fromJson(QApplication::clipboard()->text().toUtf8()).object();
-                auto server = body["mcpServers"].toObject()["strata"].toObject();
-                const auto args = server["args"].toArray().toVariantList();
-                savedConfig.clear();
-                for (auto arg : args)
-                    savedConfig << arg.toString();
-                change->click();
-                reason = d->findChild<QLabel *>("assistLocalStatus")->text();
-                seen = pair->isEnabled() == start && setups &&
-                       savedConfig == QStringList{"--mcp", "--compact", "--editor"} && server.size() == 2 &&
-                       server["command"] == QCoreApplication::applicationFilePath();
-                if (start) {
-                    key = command->text().section("--live ", 1).section(' ', 0, 0);
-                    pair->click();
-                    superseded = QApplication::clipboard()->text();
-                    pair->click();
-                    invitation = QApplication::clipboard()->text();
-                    seen = seen && invitation.size() == 65 && !invitation.contains(key) &&
-                           superseded != invitation;
-                } else
-                    seen = seen && command->text().isEmpty();
-            }
-            d->accept();
-        });
-        panel->localAgent();
-        expect(seen && key.size() == 32, "sharing toggle and private code. " + reason);
-    };
-    toggle(true);
-    resourcePackChecks(e, key);
-    auto call = [&](QString name, Object args = {}, bool refused = false) {
-        return client({"--agent", "--live", key, name, QString::fromUtf8(compact(args))}, {}, refused);
-    };
-    auto project = QJsonDocument::fromJson(call("inspect_project")).object();
+        auto copied = [&](const QString &button) {
+            d.findChild<QPushButton *>(button)->click();
+            return QApplication::clipboard()->text();
+        };
+        auto registers = [&](const QString &button, const QString &expected, const QString &command) {
+            const auto setup = copied(button);
+            return setup == expected && setup.startsWith(command + " strata_editor" + separator) &&
+                   setup.endsWith(" --mcp --compact --editor");
+        };
+        const auto config = parsed(copied("assistLocalMcp").toUtf8())["mcpServers"].toObject();
+        const auto entry = config["strata"].toObject();
+        for (auto arg : entry["args"].toArray())
+            server << arg.toString();
+        return choice.isChecked() && entry.size() == 2 &&
+               entry["command"] == QCoreApplication::applicationFilePath() &&
+               server == QStringList{"--mcp", "--compact", "--editor"} &&
+               registers("assistLocalClaude", assist::editorClaudeSetup(), "claude mcp add --scope user") &&
+               registers("assistLocalCodex", assist::editorCodexSetup(), "codex mcp add");
+    });
+    expect(!e.assistTab->text().contains("•"), "no agent yet");
+    auto project = parsed(ask("inspect_project"));
+    expect(e.assistTab->text().contains("•") && e.toast->text().contains("Agent connected"),
+           "the builder sees an agent join");
+    resourcePackChecks(e);
     auto scene = project["editor"].toObject();
-    auto current = [&] {
-        return QJsonDocument::fromJson(call("inspect_project", {{"summary", true}})).object();
-    };
+    auto current = [&] { return parsed(ask("inspect_project", {{"summary", true}})); };
     auto outcome = [&] { return current()["editor"].toObject()["last_review"].toObject(); };
     auto initial = project["snapshot_id"].toString();
-    expect(!initial.isEmpty() && initial != key && current()["snapshot_id"] == initial && outcome().empty(),
+    expect(!initial.isEmpty() && current()["snapshot_id"] == initial && outcome().empty(),
            "stable live snapshot without a review history");
     expect(scene["tool"] == e.currentToolName() && scene["block"] == nameOf(e.v->selected) &&
                scene["hotbar"].toArray().size() == 9 &&
                scene["plane"].toObject()["level"].toInt(-1) == e.v->depth(),
            "active block, hotbar, tool and work plane");
-    expect(call("read_region", {{"pixels", Array{Array{10, 10}}}}, true).contains("view_id"),
+    expect(ask("read_region", {{"pixels", Array{Array{10, 10}}}}, true).contains("view_id"),
            "pixels require a viewport");
     expect(project["live"].toBool() && project["blocks"].toInt() == 274 &&
                !project["output_enabled"].toBool() &&
                project["selection"].toArray() == assist::bounds(*e.w.selection),
            "unsaved geometry and selection");
     auto selection = e.w.selection;
-    call("query_selection", {{"area", project["bounds"]}});
+    ask("query_selection", {{"area", project["bounds"]}});
     expect(e.w.selection == selection, "query cannot select");
-    call("apply_proposal", {{"proposal_id", "fake"}, {"approve", true}}, true);
-    call("query_selection", {{"select", true}}, true);
-    client({"--agent", "--live", key, "--output", "disabled.strata"}, {}, true);
-    client({"--mcp", "--live", key, "--output", "disabled.strata"}, {}, true);
+    ask("apply_proposal", {{"proposal_id", "fake"}, {"approve", true}}, true);
+    ask("query_selection", {{"select", true}}, true);
+    client({"--agent", "--editor", "--output", "disabled.strata"}, true);
+    client({"--mcp", "--editor", "--output", "disabled.strata"}, true);
     e.w.begin("in flight");
-    expect(call("inspect_project", {}, true).contains("busy"), "no partial strokes");
+    expect(ask("inspect_project", {}, true).contains("busy"), "no partial strokes");
     e.w.cancel();
 
     const Object step{{"op", "replace"}, {"from", "spruce_stairs"}, {"to", "oak_stairs"}, {"linked", true}};
     auto preview = [&] {
         Object args{{"steps", Array{step}}, {"snapshot_id", current()["snapshot_id"]}};
-        auto result = QJsonDocument::fromJson(call("preview_changes", args)).object();
+        auto result = parsed(ask("preview_changes", args));
         expect(result["report"].toObject()["replaced"].toInt() == 54 && !review->isHidden() &&
                    e.w.history.size() == 1,
                "pending desktop review");
@@ -271,80 +325,36 @@ static void liveAgentChecks(Editor &e) {
     };
     auto id = preview();
     auto stale = [&](QString snapshot) {
-        auto error = call("preview_changes", {{"snapshot_id", snapshot}, {"steps", Array{step}}}, true);
+        auto error = ask("preview_changes", {{"snapshot_id", snapshot}, {"steps", Array{step}}}, true);
         expect(error.contains("snapshot expired"), "reject stale proposals before computing an edit");
     };
     stale("wrong");
     expect(current()["pending_proposal_id"] == id, "bad snapshot leaves a valid draft alone");
     auto before = e.w.revision;
-    Object meta{{"io.modelcontextprotocol/protocolVersion", "2026-07-28"},
-                {"io.modelcontextprotocol/clientCapabilities", Object{}}};
-    auto rpc = [&](QString method, Object params) {
-        params["_meta"] = meta;
-        return compact({{"jsonrpc", "2.0"}, {"method", method}, {"id", 1}, {"params", params}}) + '\n';
-    };
-    auto responses =
-        client(
-            {"--mcp", "--live", key},
-            rpc("tools/list", {}) +
-                rpc("tools/call", {{"name", "query_selection"}, {"arguments", Object{{"proposal_id", id}}}}) +
-                rpc("tools/call", {{"name", "apply_proposal"},
-                                   {"arguments", Object{{"proposal_id", id}, {"approve", true}}}}))
-            .split('\n');
-    expect(responses.size() == 4 && !responses.at(0).contains("apply_proposal") &&
-               responses.at(1).contains("oak_stairs") && responses.at(2).contains("Unknown tool") &&
-               e.w.revision == before,
-           "same draft across CLI and MCP without write access");
-    auto pair = [&](const QString &code) {
-        return rpc("tools/call", {{"name", "connect_editor"}, {"arguments", Object{{"pairing_code", code}}}});
-    };
-    auto inspect =
-        rpc("tools/call", {{"name", "inspect_project"}, {"arguments", Object{{"proposal_id", id}}}});
-    const auto paired = client(savedConfig, rpc("tools/list", {}) + inspect + pair(superseded) +
-                                                pair(invitation) + inspect + pair(invitation) + inspect);
-    auto replies = paired.split('\n');
-    expect(!paired.contains(key.toUtf8()) && !paired.contains(invitation.toUtf8()) &&
-               !paired.contains(superseded.toUtf8()) && !paired.contains("apply_proposal"),
-           "reusable MCP replies contain no credentials or write tools");
-    expect(replies.size() == 8 && replies[0].contains("connect_editor") &&
-               replies[1].contains("connect_editor first") && replies[2].contains("expired") &&
-               replies[3].contains("pending_proposal_id") && replies[3].contains(id.toUtf8()) &&
-               replies[4].contains("oak_stairs") && replies[5].contains("already used") &&
-               replies[6].contains("connect_editor first") && e.w.revision == before,
-           "persistent configuration, one-use pairing and failed reconnect clears old access");
-    expect(client(savedConfig, pair(invitation)).contains("already used"),
-           "cannot replay from another client");
-    auto respond = [&](bool apply, bool sourceOnly = false) {
-        bool seen = false;
-        QTimer::singleShot(0, panel, [&] {
-            auto d = qobject_cast<QDialog *>(QApplication::activeModalWidget());
-            if (!d)
-                return;
-            if (sourceOnly) {
-                auto linked = d->findChild<QCheckBox *>("assistLinked");
-                if (linked && linked->isChecked())
-                    linked->click();
-            }
-            auto button = d->findChild<QPushButton *>("assistApply");
-            seen = button && button->isEnabled() && button->text().contains(sourceOnly ? "6" : "54");
-            if (seen && apply)
-                button->click();
-            else
-                d->reject();
-        });
-        review->click();
-        expect(seen && review->isHidden(), "native review lifecycle");
-    };
-    respond(false);
+    Connection agent(server), full({"--mcp", "--editor"});
+    for (auto connection : {&agent, &full}) {
+        const auto tools = compact(connection->send("tools/list"));
+        expect(tools.contains("inspect_project") && !tools.contains("apply_proposal"), "no write tools");
+        expect(connection->call("read_region", {{"proposal_id", id}}).contains("Start with inspect_project"),
+               "an agent looks at the project first");
+        expect(connection->call("inspect_project", {{"summary", true}}).contains(id) &&
+                   connection->call("inspect_project", {{"proposal_id", id}}).contains("oak_stairs") &&
+                   connection->call("apply_proposal", {{"proposal_id", id}, {"approve", true}}) ==
+                       "Unknown tool" &&
+                   e.w.revision == before,
+               "same draft across CLI and MCP without write access");
+    }
+    expect(full.call("query_selection", {{"proposal_id", id}}).contains("oak_stairs"), "complete tool set");
+    respond(e, false);
     expect(e.w.revision == before && outcome() == Object{{"proposal_id", id}, {"outcome", "not_applied"}} &&
                current()["snapshot_id"] == initial,
            "discard leaves unsaved work alone");
-    call("inspect_project", {{"proposal_id", id}}, true);
+    ask("inspect_project", {{"proposal_id", id}}, true);
     id = preview();
     e.setSelection(e.w.bounds());
     expect(review->isHidden(), "selection expires review");
     e.setSelection(selection);
-    expect(review->isHidden() && call("inspect_project", {{"proposal_id", id}}, true).contains("expired"),
+    expect(review->isHidden() && ask("inspect_project", {{"proposal_id", id}}, true).contains("expired"),
            "restoring a selection does not revive an expired review");
     expect(current()["snapshot_id"] != initial &&
                outcome() == Object{{"proposal_id", id}, {"outcome", "expired"}},
@@ -352,7 +362,7 @@ static void liveAgentChecks(Editor &e) {
     stale(initial);
     auto snapshot = current()["snapshot_id"].toString();
     id = preview();
-    respond(true);
+    respond(e, true);
     auto applied = outcome();
     expect(applied["proposal_id"] == id && applied["outcome"] == "applied" &&
                applied["current_revision"].toBool() && applied["revised"] == false &&
@@ -369,7 +379,7 @@ static void liveAgentChecks(Editor &e) {
                planMaterials(e.w, e.w.bounds()).blocks["minecraft:spruce_stairs"] == 54,
            "undo just the proposal");
     id = preview();
-    respond(true, true);
+    respond(e, true, true);
     auto partial = outcome();
     expect(partial["proposal_id"] == id && partial["outcome"] == "applied" &&
                partial["current_revision"].toBool() && partial["revised"].toBool() &&
@@ -377,42 +387,95 @@ static void liveAgentChecks(Editor &e) {
                planMaterials(e.w, e.w.bounds()).blocks["minecraft:oak_stairs"] == 6,
            "report a builder's actual source-only edit without disclosing the revised plan");
     e.undo();
-    toggle(false);
-    call("inspect_project", {}, true);
-    auto old = key;
-    toggle(true);
-    expect(old != key && outcome().isEmpty(), "fresh session with no previous review data");
-    client({"--agent", "--live", old, "inspect_project"}, {}, true);
+    allow(e, false);
+    expect(ask("inspect_project", {}, true).contains("Let agents connect"), "no agent gets in");
+    allow(e, true);
+    expect(outcome().isEmpty(), "a new session has no previous review data");
+    agent.call("inspect_project", {{"summary", true}});
+    preview();
     e.load(World{});
-    call("inspect_project", {}, true);
-    expect(client(savedConfig, pair(invitation)).contains("No active"),
-           "new document revokes unused invitations");
-    expect(review->isHidden(), "switching documents stops sharing");
+    expect(review->isHidden() && !e.assistTab->text().contains("•"), "another project starts afresh");
+    expect(agent.call("read_region", {{"block", "stone"}}).contains("Start again with inspect_project") &&
+               agent.call("inspect_project", {{"summary", true}}).contains("Untitled") &&
+               !agent.call("read_region", {{"block", "stone"}}).contains("inspect_project"),
+           "an agent follows to another project by looking at it");
 }
 
-// Optional real-client exercise. Share only this synthetic unsaved document
-// over a local socket. The harness reads the invitation from its child pipe.
+// Agents get the window that the builder used last, unless the builder keeps them out.
+static void windowChecks(Editor &e) {
+    const QDir folder(qEnvironmentVariable(folderVariable));
+    const auto cottage = loadFile(":/examples/Gabled Cottage.strata");
+    auto sessions = [&] { return folder.entryList(QDir::Files, QDir::Time); };
+    auto title = [&] { return parsed(ask("inspect_project", {{"summary", true}}))["title"].toString(); };
+    e.load(cottage);
+    expect(sessions().size() == 1 && title() == "Gabled Cottage", "one session per window");
+
+    // A crash leaves a session that nothing answers, here as the newest.
+    QThread::msleep(30);
+    const QString leftover = "strata-" + QString(32, 'a');
+    expect(QFile(folder.filePath(leftover)).open(QIODevice::WriteOnly), "leftover session");
+    expect(sessions().first() == leftover && title() == "Gabled Cottage", "agents pass over a crash");
+    e.load(cottage);
+    expect(sessions().size() == 1 && !sessions().contains(leftover), "the next session clears it away");
+
+    Connection agent({"--mcp", "--compact", "--editor"});
+    const Object summary{{"summary", true}}, roof{{"part", "Roof profile"}};
+    expect(agent.call("inspect_project", summary).contains("Gabled Cottage"), "first window");
+    QThread::msleep(30);
+    Editor other(true);
+    other.load(World{});
+    expect(sessions().size() == 2 && title() == "Untitled", "newest window");
+    expect(agent.call("read_region", roof).contains("spruce_stairs") &&
+               agent.call("inspect_project", summary).contains("Untitled") &&
+               !agent.call("read_region", roof).contains("spruce_stairs"),
+           "an agent stays with one project until it looks again");
+    activate(e);
+    expect(title() == "Gabled Cottage", "window used last");
+
+    // The choice covers every window, also one in the background and later ones.
+    allow(e, false);
+    expect(sessions().size() == 1 && ask("inspect_project", {}, true).contains("turned off") &&
+               agent.call("read_region", {{"block", "stone"}}).contains("turned off"),
+           "a window in the background lets no agent in");
+    auto closed = [&](const QString &when) {
+        expect(sessions().isEmpty() && ask("inspect_project", {}, true).contains("Let agents connect"),
+               "no session " + when);
+    };
+    activate(other);
+    closed("after returning to the other window");
+    e.load(cottage);
+    other.load(World{});
+    closed("for later projects");
+    allow(other, true);
+    expect(sessions().size() == 1 && title() == "Untitled", "agents can connect again");
+    activate(e);
+    expect(sessions().size() == 2 && title() == "Gabled Cottage", "in every window");
+}
+
+// Optional exercise with a real client. The harness names the folder where that
+// client looks for open projects, then waits for the first line.
 static void editorFixture(Editor &e) {
     e.load(loadFile(":/examples/Gabled Cottage.strata"));
     e.apply("Unsaved work", [&] { e.w.put({-2, 0, 0}, block("stone")); });
     const auto revision = e.w.revision;
-    assist::LocalAgent agent(e, nullptr);
-    agent.start();
+    auto review = e.assistPanel->findChild<QPushButton *>("assistLocalReview");
     QEventLoop loop;
-    agent.changed = [&] {
-        if (agent.ready())
-            QTimer::singleShot(50, &loop, &QEventLoop::quit);
-    };
+    QTimer poll;
+    QObject::connect(&poll, &QTimer::timeout, &loop, [&] {
+        if (!review->isHidden())
+            loop.quit();
+    });
+    poll.start(50);
     QTimer::singleShot(15000, &loop, &QEventLoop::quit);
-    std::cout << agent.invite().toStdString() << std::endl;
+    std::cout << "ready" << std::endl;
     loop.exec();
-    expect(agent.ready() && e.w.revision == revision && e.w.history.size() == 1,
+    expect(!review->isHidden() && e.w.revision == revision && e.w.history.size() == 1,
            "client submitted a review only");
-    const auto draft = assist::preview(e.w, agent.takeProposal());
-    expect(draft.report["replaced"].toInt() == 54 && draft.model.count == 274 &&
-               draft.model.get({-2, 0, 0}) == block("stone") &&
-               !compareCopies(draft.model, draft.model.parts.first()).total(),
-           "client preview preserves unsaved work and links");
+    respond(e, true);
+    expect(e.w.count == 274 && e.w.get({-2, 0, 0}) == block("stone") &&
+               planMaterials(e.w, e.w.bounds()).blocks["minecraft:oak_stairs"] == 54 &&
+               !compareCopies(e.w, e.w.parts.first()).total(),
+           "client proposal preserves unsaved work and links");
 }
 
 int liveAgentChecks(bool fixture) {
@@ -425,11 +488,18 @@ int liveAgentChecks(bool fixture) {
     }
     probe.close();
     try {
+        // Keep these windows, and any the builder has open, apart.
+        QTemporaryDir sessions;
+        if (!fixture)
+            expect(sessions.isValid() && qputenv(folderVariable, sessions.path().toLocal8Bit()),
+                   "temporary session folder");
         Editor editor(true);
         if (fixture)
             editorFixture(editor);
-        else
+        else {
             liveAgentChecks(editor);
+            windowChecks(editor);
+        }
         return 0;
     } catch (const std::exception &error) {
         qCritical("%s", error.what());

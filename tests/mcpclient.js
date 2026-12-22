@@ -2,12 +2,16 @@
 
 const assert = require("node:assert/strict");
 const {spawn} = require("node:child_process");
+const os = require("node:os");
+const path = require("node:path");
 const {performance} = require("node:perf_hooks");
 const {once} = require("node:events");
 const {createInterface} = require("node:readline");
 // A host may inherit a desktop theme but have no display. The CLI must take
 // care of Qt initialization without support from the client.
-const env = {...process.env, DISPLAY: "", WAYLAND_DISPLAY: "", QT_QPA_PLATFORMTHEME: "gtk3"};
+const env = {...process.env, DISPLAY: "", WAYLAND_DISPLAY: "", QT_QPA_PLATFORMTHEME: "gtk3",
+  // Never join a project the builder has open.
+  STRATA_SHARING_DIR: path.join(os.tmpdir(), "strata-no-sessions")};
 const modern = {
   "io.modelcontextprotocol/protocolVersion": "2026-07-28",
   "io.modelcontextprotocol/clientCapabilities": {},

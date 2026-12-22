@@ -3,12 +3,14 @@
 #include "editor.h"
 #include "metadata.h"
 #include <QLocalSocket>
+#include <QStandardPaths>
 
 namespace assist {
 namespace {
 using Object = QJsonObject;
 constexpr int maxReply = 16 * 1024 * 1024;
 constexpr int timeout = 60000;
+constexpr auto setting = "agents";
 const QStringList editorFlags{"--mcp", "--compact", "--editor"};
 
 // Builders paste these commands into PowerShell on Windows and a POSIX shell
@@ -30,16 +32,23 @@ QString quotedBinary() {
 QByteArray message(const Object &object) {
     return QJsonDocument(object).toJson(QJsonDocument::Compact) + '\n';
 }
-QString serverId(const QString &code) {
-    static const QRegularExpression format(R"(\A[0-9a-f]{32}\z)");
-    if (!format.match(code).hasMatch())
-        fail("Use the session code from Strata's Local agent dialog.");
-    // Do not put the session credential in a discoverable socket filename.
-    return QString::fromLatin1(
-        QCryptographicHash::hash(code.toLatin1(), QCryptographicHash::Sha256).toHex().left(32));
+bool listening(const QString &session) {
+    QLocalSocket socket;
+    socket.connectToServer(session);
+    return socket.waitForConnected(3000);
 }
-QString serverName(const QString &code) {
-    return "strata-" + serverId(code);
+
+// Tests use a folder of their own.
+constexpr auto folderVariable = "STRATA_SHARING_DIR";
+QDir sessionFolder() {
+    const auto path = qEnvironmentVariable(folderVariable);
+    return QDir(path.isEmpty()
+                    ? QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/sharing"
+                    : path);
+}
+// The window used last comes first.
+QStringList sessions() {
+    return sessionFolder().entryList({"strata-*"}, QDir::Files, QDir::Time);
 }
 bool sameRevision(const World &a, const World &b) {
     return a.serial == b.serial && a.revision == b.revision && a.selection == b.selection &&
@@ -69,16 +78,6 @@ QString editorClaudeSetup() {
     return "claude mcp add --scope user strata_editor" + (endOfOptions + quotedBinary()) + " " +
            editorFlags.join(' ');
 }
-QString LocalAgent::inspectCommand() const {
-    if (!active())
-        return {};
-#ifdef Q_OS_WIN
-    // Windows PowerShell strips the quotes from inline JSON. Send it through stdin.
-    return "'{\"summary\":true}' | & " + quotedBinary() + " --agent --live " + key + " inspect_project -";
-#else
-    return quotedBinary() + " --agent --live " + key + " inspect_project '{\"summary\":true}'";
-#endif
-}
 
 LocalAgent::LocalAgent(Editor &e, QObject *parent) : QObject(parent), editor(e) {
     session.live = true;
@@ -86,6 +85,7 @@ LocalAgent::LocalAgent(Editor &e, QObject *parent) : QObject(parent), editor(e) 
     session.editorView = [this](const Object &args) { return view(args); };
     listener.setSocketOptions(QLocalServer::UserAccessOption);
     listener.setMaxPendingConnections(8);
+    editor.installEventFilter(this);
     connect(&listener, &QLocalServer::newConnection, this, [this] {
         while (auto client = listener.nextPendingConnection())
             connectClient(client);
@@ -94,19 +94,73 @@ LocalAgent::LocalAgent(Editor &e, QObject *parent) : QObject(parent), editor(e) 
 LocalAgent::~LocalAgent() {
     stop();
 }
-void LocalAgent::start() {
-    if (active())
-        return;
-    key = QUuid::createUuid().toString(QUuid::Id128);
-    if (!listener.listen(serverName(key))) {
-        key.clear();
-        fail("Could not start the local session. " + listener.errorString());
+bool LocalAgent::allowed() const {
+    // The builder's agents never join a test by mistake.
+    if (editor.testing && !qEnvironmentVariableIsSet(folderVariable))
+        return false;
+    const auto settings = userSettings(editor.testing);
+    return settings && settings->value(setting, true).toBool();
+}
+void LocalAgent::allow(bool on) {
+    const auto settings = userSettings(editor.testing);
+    if (settings) {
+        settings->setValue(setting, on);
+        settings->sync();
     }
+    if (!settings || settings->status() != QSettings::NoError)
+        fail("Could not save this setting.");
+    on ? start() : stop();
+}
+void LocalAgent::start() {
+    if (active() || !allowed())
+        return;
+    // Only this account can use the socket. A random name keeps another account
+    // from taking its place.
+    if (!listener.listen("strata-" + QUuid::createUuid().toString(QUuid::Id128)))
+        fail("Could not open a local connection. " + listener.errorString());
+    auto failed = qScopeGuard([this] { stop(); });
     window.invalidate();
+    announce();
+    failed.dismiss();
+}
+void LocalAgent::announce() {
+    const auto folder = sessionFolder();
+    folder.mkpath(".");
+    // Nothing answers the sessions that a crash leaves behind.
+    for (const auto &session : sessions())
+        if (!listening(session))
+            QFile::remove(folder.filePath(session));
+    QFile file(folder.filePath(listener.serverName()));
+    if (!file.open(QIODevice::WriteOnly))
+        fail("Cannot write to " + QDir::toNativeSeparators(folder.path()) + ". " + file.errorString());
+    announcement = file.fileName();
+}
+void LocalAgent::follow() {
+    // Another window may have changed the setting.
+    if (active() == allowed())
+        return;
+    try {
+        active() ? stop() : start();
+    } catch (const std::exception &) {
+        return; // The Local agent dialog shows the reason.
+    }
+    if (changed)
+        changed();
+}
+bool LocalAgent::eventFilter(QObject *object, QEvent *event) {
+    if (event->type() == QEvent::WindowActivate) {
+        follow();
+        // With several windows open, agents get the one used last.
+        QFile file(announcement);
+        if (active() && file.open(QIODevice::ReadWrite | QIODevice::ExistingOnly))
+            file.setFileTime(QDateTime::currentDateTimeUtc(), QFileDevice::FileModificationTime);
+    }
+    return QObject::eventFilter(object, event);
 }
 void LocalAgent::stop() {
-    key.clear();
-    invitation.clear();
+    if (!announcement.isEmpty())
+        QFile::remove(std::exchange(announcement, {}));
+    joined = false;
     viewId.clear();
     session.snapshotId.clear();
     lastReview = {};
@@ -120,15 +174,6 @@ void LocalAgent::stop() {
     clients.clear();
     session.clearDraft();
     session.world = World{};
-}
-QString LocalAgent::invite() {
-    if (!active())
-        fail("Start sharing first.");
-    // The address is public. The random second half grants one exchange for
-    // this document. The actual session key stays out of saved MCP settings.
-    invitation = serverId(key) + "-" + QUuid::createUuid().toString(QUuid::Id128);
-    invited.start();
-    return invitation;
 }
 void LocalAgent::expireSnapshot() {
     if (session.draft && session.reviewed)
@@ -282,18 +327,14 @@ void LocalAgent::receive(QLocalSocket *client) {
     client->setProperty("replied", true);
     QByteArray reply;
     auto previous = session.proposalId;
-    bool before = session.reviewed;
+    bool before = session.reviewed, first = false;
     try {
         auto body = client->readLine(maxRequest + 1);
         auto request = QJsonDocument::fromJson(body).object();
-        if (!body.endsWith('\n'))
+        if (!body.endsWith('\n') || !request.value("arguments").isObject())
             fail("Invalid local session request.");
-        const bool pairing = request.size() == 1 && request.contains("pair");
-        if (pairing) {
-            if (invitation.isEmpty() || request["pair"] != invitation || invited.elapsed() >= 120000)
-                fail("Pairing code expired or already used. Copy a fresh code in the Local agent dialog.");
-        } else if (request.value("code") != key || !request.value("arguments").isObject())
-            fail("Invalid local session request.");
+        if (!allowed())
+            fail("The builder turned off Let agents connect under Plan → Local agent in Strata.");
         if (!window.isValid() || window.elapsed() >= 1000) {
             window.start();
             calls = 0;
@@ -301,34 +342,42 @@ void LocalAgent::receive(QLocalSocket *client) {
         if (++calls > 120)
             fail("Too many tool calls. Retry in a second.");
         sync();
-        Object result;
-        if (pairing) {
-            result["project"] = session.call("inspect_project", {{"summary", true}});
-            result["session"] = key;
-            invitation.clear();
-        } else
-            result = session.call(request.value("name").toString(), request.value("arguments").toObject());
+        const auto result =
+            session.call(request.value("name").toString(), request.value("arguments").toObject());
         reply = message({{"result", result}});
         if (reply.size() > maxReply)
             fail("Result exceeds 16 MiB. Choose a smaller region.");
+        first = !std::exchange(joined, true);
+        if (first)
+            editor.notify("Agent connected   ·   You review every change");
     } catch (const std::exception &ex) {
         reply = message({{"error", QString::fromUtf8(ex.what())}});
     }
     client->write(reply);
     client->disconnectFromServer();
-    if (changed && (previous != session.proposalId || before != session.reviewed))
+    if (changed && (first || previous != session.proposalId || before != session.reviewed))
         changed();
 }
 
-static Object sendLocal(const QString &address, const Object &request) {
-    auto bytes = message(request);
+QString openSession() {
+    for (const auto &session : sessions())
+        if (listening(session))
+            return session;
+    fail("Strata has no project open to agents. Ask the builder to open Strata and to check that Let agents "
+         "connect is on under Plan → Local agent.");
+}
+Object callLive(const QString &session, const QString &name, const Object &args) {
+    if (toolInfo(name, true).isEmpty())
+        fail("Unknown or unavailable tool. Only the builder can apply a live proposal.");
+    const auto bytes = message({{"name", name}, {"arguments", args}});
     if (bytes.size() > maxRequest)
         fail("Request exceeds one MiB.");
     QLocalSocket socket;
     socket.setReadBufferSize(maxReply + 1);
-    socket.connectToServer(address);
+    socket.connectToServer(session);
     if (!socket.waitForConnected(3000))
-        fail("No active local agent session. Check the Local agent dialog in Strata.");
+        fail("This project is no longer open. The builder may have switched projects or closed Strata. "
+             "Start again with inspect_project.");
     if (socket.write(bytes) != bytes.size())
         fail("Could not send this request to Strata.");
     QElapsedTimer timer;
@@ -344,21 +393,5 @@ static Object sendLocal(const QString &address, const Object &request) {
     if (!response.value("result").isObject())
         fail(response.value("error").toString("Invalid local response."));
     return response.value("result").toObject();
-}
-Object pairEditor(const QString &invitation, QString &sessionKey) {
-    static const QRegularExpression format(R"(\A[0-9a-f]{32}-[0-9a-f]{32}\z)");
-    if (!format.match(invitation).hasMatch())
-        fail("Use Copy pairing code in Strata’s Local agent dialog.");
-    auto result = sendLocal("strata-" + invitation.left(32), {{"pair", invitation}});
-    auto key = result["session"].toString();
-    if (serverId(key) != invitation.left(32) || !result["project"].isObject())
-        fail("Invalid reply from the local editor.");
-    sessionKey = key;
-    return result["project"].toObject();
-}
-Object callLive(const QString &code, const QString &name, const Object &args) {
-    if (toolInfo(name, true).isEmpty())
-        fail("Unknown or unavailable tool. Only the builder can apply a live proposal.");
-    return sendLocal(serverName(code), {{"code", code}, {"name", name}, {"arguments", args}});
 }
 } // namespace assist

@@ -198,6 +198,14 @@ bool confirmHidden(Editor &editor) {
     return true;
 }
 } // namespace
+std::unique_ptr<QSettings> userSettings(bool testing) {
+    if (!testing)
+        return std::make_unique<QSettings>();
+    static QTemporaryDir temp;
+    if (!temp.isValid())
+        return {};
+    return std::make_unique<QSettings>(temp.filePath("settings.ini"), QSettings::IniFormat);
+}
 QString Editor::currentToolName() const {
     return toolNames.at(int(v->tool));
 }

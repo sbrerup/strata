@@ -25,19 +25,9 @@ Object rpcError(QJsonValue id, int code, QString message, Object details = {}) {
 
 struct Server {
     assist::AgentSession project;
+    // The project open in Strata, once the agent has looked at it.
     QString live;
-    bool initialized = false, compact = false, pairing = false;
-    static const Object &connectTool() {
-        using namespace assist::schema;
-        static const Object tool{
-            {"name", "connect_editor"},
-            {"description", "Connect this client to an open Strata project with a one-use pairing code "
-                            "from the builder. Returns a project summary. A new attempt disconnects this "
-                            "client from any previous project."},
-            {"inputSchema", object({{"pairing_code", string(65)}}, {"pairing_code"})},
-            {"annotations", Object{{"openWorldHint", false}, {"destructiveHint", false}}}};
-        return tool;
-    }
+    bool initialized = false, compact = false, editor = false;
     QElapsedTimer window;
     int calls = 0;
 
@@ -59,11 +49,7 @@ struct Server {
         const QString current = "2026-07-28";
         const Object info{{"name", "strata"}, {"version", "2.0"}};
         const Object capabilities{{"tools", Object{}}};
-        const bool editor = pairing || !live.isEmpty();
-        const QString instructions = (pairing ? QString("Use connect_editor with a fresh pairing code from "
-                                                        "Plan → Local agent… before project calls. ")
-                                              : QString{}) +
-                                     assist::agentInstructions(editor);
+        const auto instructions = assist::agentInstructions(editor);
         auto success = [&](Object data) -> Object {
             if (modern) {
                 data["resultType"] = "complete";
@@ -107,8 +93,6 @@ struct Server {
         const bool noSave = compact && project.output.isEmpty();
         if (method == "tools/list") {
             auto tools = assist::agentTools(editor, compact);
-            if (pairing)
-                tools.prepend(connectTool());
             if (noSave)
                 for (int i = tools.size() - 1; i >= 0; --i)
                     if (tools.at(i).toObject()["name"] == "apply_proposal")
@@ -121,9 +105,7 @@ struct Server {
         if (params.contains("arguments") && !params.value("arguments").isObject())
             return rpcError(id, -32602, "Expected a tool arguments object");
         auto args = params.value("arguments").toObject();
-        const bool connecting = pairing && name == "connect_editor";
-        if ((noSave && name == "apply_proposal") ||
-            (!connecting && assist::toolInfo(name, editor, compact).isEmpty()))
+        if ((noSave && name == "apply_proposal") || assist::toolInfo(name, editor, compact).isEmpty())
             return rpcError(id, -32602, "Unknown tool");
         try {
             if (!window.isValid() || window.elapsed() >= 1000) {
@@ -132,16 +114,15 @@ struct Server {
             }
             if (++calls > 120)
                 fail("Too many tool calls. Retry in a second.");
-            if (connecting) {
-                live.clear();
-                assist::schema::validate(args, connectTool()["inputSchema"].toObject());
-                return success(toolResult(assist::pairEditor(args["pairing_code"].toString(), live)));
-            }
-            if (pairing && live.isEmpty())
-                fail("Use connect_editor first. In Plan → Local agent… choose Start sharing, then Copy "
-                     "pairing code.");
-            return success(
-                toolResult(live.isEmpty() ? project.call(name, args) : assist::callLive(live, name, args)));
+            if (!editor)
+                return success(toolResult(project.call(name, args)));
+            // Looking at the project follows the builder to the window used last.
+            // Other calls stay with the project that the agent has seen.
+            if (name == "inspect_project" && !args.contains("proposal_id"))
+                live = assist::openSession();
+            if (live.isEmpty())
+                fail("Start with inspect_project.");
+            return success(toolResult(assist::callLive(live, name, args)));
         } catch (const std::exception &ex) {
             Object content{{"type", "text"}, {"text", QString::fromUtf8(ex.what())}};
             return success({{"content", Array{content}}, {"isError", true}});
@@ -169,11 +150,7 @@ int runAssistMcp(const QStringList &args) {
         if (args.value(index) == "--editor") {
             if (index + 1 != args.size())
                 fail("Usage: strata --mcp [--compact] --editor");
-            server.pairing = true;
-        } else if (args.value(index) == "--live") {
-            if (args.size() != index + 2 || args.last().isEmpty())
-                fail("Usage: strata --mcp [--compact] --live CODE");
-            server.live = args.last();
+            server.editor = true;
         } else
             configure(server.project, args, index);
         // Keep framing bounded even when a client forgets its terminating newline.

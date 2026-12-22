@@ -817,18 +817,23 @@ void assistUiChecks(Editor &e) {
            "fail closed on missing plan");
     e.load(World{});
     if (graphics) {
+        // Show the dialog as the builder first sees it.
+        QTemporaryDir sessions;
+        expect(sessions.isValid() && qputenv("STRATA_SHARING_DIR", sessions.path().toLocal8Bit()),
+               "temporary session folder");
         bool seen = false;
         QTimer::singleShot(140, &e, [&] {
             if (auto dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget())) {
-                auto input = dialog->findChild<QLineEdit *>("assistLocalCommand");
-                seen = input && input->text().isEmpty() && !input->isVisible() &&
+                seen = dialog->findChild<QCheckBox *>("assistLocalAllow")->isChecked() &&
                        dialog->findChild<QPushButton *>("assistLocalFile")->isVisible() &&
                        dialog->grab().save("build/assist-local.png");
                 dialog->reject();
             }
         });
         e.assistPanel->localAgent();
-        expect(seen, "share dialog starts with no session");
+        qunsetenv("STRATA_SHARING_DIR");
+        e.load(World{});
+        expect(seen, "agents can connect from the start");
     }
     open("1", {}, [&](QDialog &d) {
         auto stage = d.findChild<QComboBox *>("assistStage");

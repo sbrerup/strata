@@ -5,15 +5,12 @@
 struct Editor;
 
 namespace assist {
-// Optional, document-scoped bridge. The client can read a snapshot and leave a
-// proposal for the desktop's normal review. It has no apply or filesystem tools.
+// Lets agents on this account read the open project and leave a proposal for the
+// desktop's normal review. They have no apply or filesystem tools.
 class LocalAgent final : public QObject {
     Editor &editor;
     QLocalServer listener;
     QSet<QLocalSocket *> clients;
-    QString key;
-    QString invitation;
-    QElapsedTimer invited;
     AgentSession session;
     QString reviewId;
     QJsonObject lastReview;
@@ -23,6 +20,12 @@ class LocalAgent final : public QObject {
     QSize imageSize;
     QElapsedTimer window;
     int calls = 0;
+    bool joined = false;
+    // Agents find this window through a file named after its session.
+    QString announcement;
+    void announce();
+    void follow();
+    bool eventFilter(QObject *object, QEvent *event) override;
     void receive(QLocalSocket *client);
     void connectClient(QLocalSocket *client);
     void expireSnapshot();
@@ -32,13 +35,15 @@ class LocalAgent final : public QObject {
   public:
     explicit LocalAgent(Editor &editor, QObject *parent);
     ~LocalAgent() override;
+    // The builder's choice for every window and project. On until turned off.
+    bool allowed() const;
+    void allow(bool on);
     void start();
     void stop();
-    QString invite();
     bool active() const { return listener.isListening(); }
+    // An agent has read this project.
+    bool connected() const { return joined; }
     void invalidateIfChanged();
-    const QString &code() const { return key; }
-    QString inspectCommand() const;
     bool ready() const;
     QJsonObject takeProposal();
     void finishReview(const Preview *applied = nullptr, bool revised = false);
@@ -48,6 +53,7 @@ class LocalAgent final : public QObject {
 QJsonObject editorMcpConfig();
 QString editorCodexSetup();
 QString editorClaudeSetup();
-QJsonObject callLive(const QString &code, const QString &name, const QJsonObject &args);
-QJsonObject pairEditor(const QString &invitation, QString &sessionKey);
+// Finds the project in the window the builder used last.
+QString openSession();
+QJsonObject callLive(const QString &session, const QString &name, const QJsonObject &args);
 } // namespace assist

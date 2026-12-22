@@ -1,19 +1,8 @@
 #include "palettes.h"
 #include "editor.h"
 
-namespace {
-std::unique_ptr<QSettings> paletteSettings(bool testing) {
-    if (!testing)
-        return std::make_unique<QSettings>();
-    static QTemporaryDir temp;
-    if (!temp.isValid())
-        return {};
-    return std::make_unique<QSettings>(temp.filePath("palettes.ini"), QSettings::IniFormat);
-}
-} // namespace
-
 void showPalettes(Editor &e) {
-    auto settings = paletteSettings(e.testing);
+    auto settings = userSettings(e.testing);
     if (!settings) {
         e.notify("Palette storage unavailable");
         return;

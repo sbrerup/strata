@@ -33,6 +33,9 @@ struct Tiles : QAbstractScrollArea {
     void mousePressEvent(QMouseEvent *) override;
     bool viewportEvent(QEvent *) override;
 };
+// Tests keep settings in a temporary file.
+std::unique_ptr<QSettings> userSettings(bool testing);
+
 struct Editor : QMainWindow {
     Assets assets;
     World w;

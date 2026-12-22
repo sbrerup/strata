@@ -62,7 +62,7 @@ async function cli() {
   assert(size(help) < 1400);
   const top = spawnSync(binary, ["--help","render_view","draw"], {env,encoding:"utf8",timeout:10000});
   assert.deepEqual(verify(top,["--help"]),agent(["help","render_view","draw"]));
-  assert.match(agent(["help","live"]).pick,/view_id/);
+  assert.match(agent(["help","editor"]).pick,/view_id/);
   assert(help.tools.includes("read_region") && !help.tools.includes("apply_proposal"));
   assert(help.operations.includes("pattern"));
   assert(agent(["help","draw"]).required.includes("block"));
@@ -89,8 +89,6 @@ async function cli() {
   agent(["inspect_project","--png",output("unused.png")], {error:/preview/});
   agent(["inspect_project",{proposal_id:"a"}], {error:/--draft/});
   agent(["draw",point("stone",[0,0,0])], {error:/already specifies/});
-  agent(["--live","invalid","inspect_project"], {error:/session code/});
-  agent(["--live","invalid",cottage], {error:/Live sessions/});
   assert.equal(agent(["draw",{block:"stone",points:[[0,0,0]]}]).report.added, 1);
   const local = agent([cottage,"ask","Lighten the whole Roof profile"]);
   assert.equal(local.report.replaced,54);
@@ -178,7 +176,7 @@ async function cli() {
   assert.equal(agent([target,"inspect_project",{summary:true}]).title,"Lantern Walk");
   assert.deepEqual(saved.transitions,[]);
   assert(!agent([target,"diff",target]).partIdsChanged);
-  agent(["--live","invalid","diff",target],{error:/file comparison/});
+  agent(["--editor","diff",target],{error:/file comparison/});
   agent(["diff",target,"--output",output("unexpected.strata")],{error:/file comparison/});
   agent(["diff"],{error:/file comparison/});
   // Same editable plan and same touched blocks, different project bytes.
@@ -395,20 +393,22 @@ function court() {
 }
 
 async function discovery() {
+  // Strata is closed, as far as these commands can see.
+  agent(["--editor","inspect_project"],{error:/Let agents connect/});
+  agent(["--editor",cottage,"inspect_project"],{error:/cannot use a project path/});
+  agent(["--editor","inspect_project","--output",output("live.strata")],{error:/cannot use/});
   await session(["--compact","--editor"],async ({rpc,tool}) => {
     const {tools} = await rpc("tools/list");
-    assert(tools.some(t=>t.name==="connect_editor") && !tools.some(t=>t.name==="apply_proposal"));
-    assert.match(await tool("inspect_project",{},true),/connect_editor first/);
-    assert.match(await tool("preview_changes",{steps:[point("stone",[0,0,0])]},true),/connect_editor first/);
-    await tool("connect_editor",{},true);
-    await tool("connect_editor",{pairing_code:"bogus",path:cottage},true);
-    await tool("connect_editor",{pairing_code:"not a code"},true);
+    assert(tools.some(t=>t.name==="inspect_project") && !tools.some(t=>t.name==="apply_proposal"));
+    assert.match(await tool("read_region",{points:[[0,0,0]]},true),/Start with inspect_project/);
+    assert.match(await tool("preview_changes",{steps:[point("stone",[0,0,0])]},true),/Start with inspect_project/);
+    assert.match(await tool("inspect_project",{summary:true},true),/Let agents connect/);
     await rpc("tools/call",{name:"apply_proposal",arguments:{}},-32602);
   });
   await session(["--compact",cottage], async ({rpc,tool}) => {
     const {tools} = await rpc("tools/list");
     assert(size(tools) < 7400);
-    assert(!tools.some(t => ["modify_component","apply_proposal","connect_editor"].includes(t.name)));
+    assert(!tools.some(t => ["modify_component","apply_proposal"].includes(t.name)));
     const steps = tools.find(t => t.name === "preview_changes").inputSchema.properties.steps;
     for (const op of steps.items.properties.op.enum) {
       const schema = await tool("describe_step",{op});
@@ -812,7 +812,7 @@ function exportsFromDraft() {
   assert.match(agent(["help","export"]).usage,/export bp\|litematic/);
   agent(["export","bp"],{error:/Nothing to export/});
   agent([...draft,"export","strata"],{error:/export bp/});
-  agent(["--live","invalid","export","bp"],{error:/export bp/});
+  agent(["--editor","export","bp"],{error:/export bp/});
   let prev;
   for (const format of ["bp","litematic"]) {
     const args = [...draft,"export",format];

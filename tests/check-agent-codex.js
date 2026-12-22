@@ -30,7 +30,7 @@ async function check(root) {
     // Verify the exact GUI command, then call the executable directly
     // with an isolated home. Do not pass generated text to a shell.
     const options = {cwd:work,env,timeout:10000};
-    const setup = JSON.parse(execFileSync(binary,["--agent","help","live"],options));
+    const setup = JSON.parse(execFileSync(binary,["--agent","help","editor"],options));
     const {command,args} = setup.mcp_config.mcpServers.strata;
     assert.equal(command,fs.realpathSync(binary));
     assert.deepEqual(args,["--mcp","--compact","--editor"]);
@@ -120,21 +120,22 @@ async function check(root) {
       const server = "strata_editor";
       const {data:editors} = await rpc("mcpServerStatus/list",{threadId:thread.id,serverName:server});
       assert.equal(editors.length,1);
-      assert(editors[0].tools.connect_editor && !editors[0].tools.apply_proposal);
+      assert(editors[0].tools.inspect_project && !editors[0].tools.apply_proposal);
       const editorCall = async (tool,fields={}) => rpc("mcpServer/tool/call",
         {threadId:thread.id,server,tool,arguments:fields});
-      assert((await editorCall("inspect_project")).isError);
+      assert((await editorCall("inspect_project")).isError,"no project is open yet");
+      // The registered server looks for open projects here, below the scratch HOME.
+      const sharing = path.join(root,".local/share/Strata/Strata/sharing");
       const fixture = spawn(binary,["-platform","offscreen","--test-live","--fixture"],{
-        cwd:work,env:{HOME:root,PATH:process.env.PATH},timeout:20000
+        cwd:work,env:{HOME:root,PATH:process.env.PATH,STRATA_SHARING_DIR:sharing},timeout:20000
       });
       const finished = once(fixture,"close");
       let diagnostics = "";
       fixture.stderr.setEncoding("utf8").on("data",chunk => diagnostics=(diagnostics+chunk).slice(-1000));
       const lines = createInterface({input:fixture.stdout})[Symbol.asyncIterator]();
-      const code = (await lines.next()).value;
-      assert(code?.length===65,"Local test editor unavailable. "+diagnostics);
-      const result = await editorCall("connect_editor",{pairing_code:code});
-      assert(!JSON.stringify(result).includes(code) && !result.isError,"private one-use connection");
+      assert.equal((await lines.next()).value,"ready","Local test editor unavailable. "+diagnostics);
+      const result = await editorCall("inspect_project",{summary:true});
+      assert(!result.isError,"connect to the open project");
       const info = JSON.parse(result.content[0].text);
       assert(info.live && !info.output_enabled && info.blocks===274 && info.editor.hotbar.length===9);
       assert(info.snapshot_id && !info.editor.last_review);
@@ -152,7 +153,7 @@ async function check(root) {
       const [exit] = await finished;
       assert.equal(exit,0,diagnostics);
       assert((await editorCall("inspect_project")).isError,"editor closure ends sharing");
-      console.log("Codex paired with a temporary editor, saw its unsaved edit and submitted a verified draft.");
+      console.log("Codex found a temporary editor, saw its unsaved edit and submitted a verified draft.");
     }
 
     // The desktop registers five independent snapshot tools with a smaller

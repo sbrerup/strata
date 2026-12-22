@@ -55,7 +55,8 @@ Array definitions(bool live, bool compact = false) {
             props["steps"] = list(step, 1, 12);
         }
         if (live && name == "inspect_project")
-            description += " Includes snapshot_id and editor tool, hotbar, work plane and last_review.";
+            description += " Shows the window the builder used last, with snapshot_id and editor tool, "
+                           "hotbar, work plane and last_review.";
         if (live &&
             (name == "preview_changes" || name == "modify_component" || name == "generate_structure")) {
             props["snapshot_id"] = string(64);
@@ -350,7 +351,8 @@ QString agentInstructions(bool live) {
                "Y up, north -Z. Scope by part name/UID or inclusive area [[x,y,z],[x,y,z]]. "
                "Use read_region to see exact states. preview_changes with steps both drafts and reviews. "
                "Read the draft with proposal_id. A successful new draft replaces the previous one. ") +
-           (live ? "Only the builder can apply in the editor."
+           (live ? "Inspect again after the builder switches projects. Only the builder can apply in the "
+                   "editor."
                  : "Get the builder's explicit approval before saving to the configured copy.");
 }
 

@@ -29,16 +29,16 @@ Object help(const QString &name) {
                 {"same_design", "Compares block states and data, clear cells, objects and part layout. "
                                 "Metadata and internal part IDs are reported separately."},
                 {"limits", "Up to 64 transitions and eight sample locations. File inputs only."}};
-    if (name == "live")
-        return {{"start", "Plan → Local agent… → Start sharing. Keep CODE private."},
+    if (name == "editor")
+        return {{"use", "Put --editor in place of a file to work on the project open in Strata. With several "
+                        "windows open this is the one used last."},
+                {"inspect", "strata --agent --editor inspect_project '{\"summary\":true}'"},
+                {"see", "strata --agent --editor render_view '{\"viewport\":true}' --png view.png"},
+                {"pick", "strata --agent --editor read_region "
+                         "'{\"view_id\":\"ID\",\"pixels\":[[30,50]]}'"},
                 {"claude_setup", editorClaudeSetup()},
                 {"codex_setup", editorCodexSetup()},
                 {"mcp_config", editorMcpConfig()},
-                {"pair", "After setup call connect_editor with pairing_code from Copy pairing code."},
-                {"inspect", "strata --agent --live CODE inspect_project '{\"summary\":true}'"},
-                {"see", "strata --agent --live CODE render_view '{\"viewport\":true}' --png view.png"},
-                {"pick", "strata --agent --live CODE read_region "
-                         "'{\"view_id\":\"ID\",\"pixels\":[[30,50]]}'"},
                 {"snapshot", "Pass inspect_project's snapshot_id to preview_changes to require that state."},
                 {"review", "The builder reviews in Assist. Match editor.last_review.proposal_id to the "
                            "draft and check outcome, revised and current_revision."}};
@@ -55,9 +55,9 @@ Object help(const QString &name) {
         if (item.toObject()["name"] != "apply_proposal")
             tools.append(item.toObject()["name"]);
     return {
-        {"usage", "strata --agent [input.strata | input.bp | input.litematic | --live CODE] "
+        {"usage", "strata --agent [input.strata | input.bp | input.litematic | --editor] "
                   "[tool | operation] [JSON | @file | -]"},
-        {"help", "help NAME [NAME ...] for schemas. See help live for pairing."},
+        {"help", "help NAME [NAME ...] for schemas. See help editor for the project open in Strata."},
         {"diff", "[--draft @plan.json] diff saved.strata checks a copy."},
         {"export", "[--draft @plan.json] export bp|litematic. See help export."},
         {"batch", "blocks ID [ID ...] for 32 lookups. batch {queries:[{tool,...fields}]} for 16 reads. "
@@ -101,7 +101,7 @@ Object topics(const QStringList &names) {
     Object output;
     for (auto name : names) {
         const auto topic = help(name);
-        if (name == "live" || name == "diff" || name == "export") {
+        if (name == "editor" || name == "diff" || name == "export") {
             output[name] = topic;
             continue;
         }
@@ -253,7 +253,7 @@ Object checks(const QString &input) {
 
 Object exportDesign(const QString &input, const QString &format, const QMap<QString, QString> &options) {
     const bool save = options.contains("--approve");
-    if ((format != "bp" && format != "litematic") || options.contains("--live"))
+    if ((format != "bp" && format != "litematic") || options.contains("--editor"))
         fail("Use export bp or export litematic with a file or --draft. See --agent help export.");
     if (save && options.contains("--png"))
         fail("Omit --png when approving an export.");
@@ -361,15 +361,19 @@ Object run(QStringList args) {
             positional << arg;
             continue;
         }
-        if (!QStringList{"--png", "--approve", "--output", "--draft", "--live", "--checks"}.contains(arg) ||
+        if (arg == "--editor") {
+            options[arg] = {};
+            continue;
+        }
+        if (!QStringList{"--png", "--approve", "--output", "--draft", "--checks"}.contains(arg) ||
             options.contains(arg) || ++i >= args.size() || args.at(i).isEmpty())
             fail("Invalid or missing option. Run strata --agent help.");
         options[arg] = args.at(i);
     }
-    auto code = options.value("--live");
-    if (!code.isEmpty() && (options.contains("--draft") || options.contains("--approve") ||
-                            options.contains("--output") || isBuildPath(positional.value(0))))
-        fail("Live sessions cannot use a project path, --draft, --approve or --output.");
+    const bool live = options.contains("--editor");
+    if (live && (options.contains("--draft") || options.contains("--approve") ||
+                 options.contains("--output") || isBuildPath(positional.value(0))))
+        fail("--editor cannot use a project path, --draft, --approve or --output.");
     const auto input = isBuildPath(positional.value(0)) ? positional.takeFirst() : QString{};
     if (positional.value(0) == "blocks") {
         const auto queries = Array::fromStringList(positional.mid(1));
@@ -409,7 +413,7 @@ Object run(QStringList args) {
             name = "preview_changes";
         }
     }
-    if (code.isEmpty() && (name == "generate_structure" || name == "modify_component")) {
+    if (!live && (name == "generate_structure" || name == "modify_component")) {
         schema::validate(arguments, toolInfo(name)["inputSchema"].toObject());
         if (name == "generate_structure")
             arguments["op"] = "generate";
@@ -424,7 +428,7 @@ Object run(QStringList args) {
             fail("Use --checks with a preview and one batch object containing only queries.");
         arguments["queries"] = checks(options.value("--checks")).value("queries");
     }
-    if (code.isEmpty() && (name == "apply_proposal" || arguments.contains("proposal_id")))
+    if (!live && (name == "apply_proposal" || arguments.contains("proposal_id")))
         fail("A file command runs once. Use --draft to inspect a plan or --approve and --output to save a "
              "reviewed preview.");
     QByteArray digest;
@@ -459,10 +463,10 @@ Object run(QStringList args) {
             arguments["views"] = Array{2};
     } else if (name == "render_view" || arguments.contains("views") || arguments.value("compare").toBool())
         fail("Choose a new PNG path with --png new.png.");
-    auto result = code.isEmpty() ? session.call(name, arguments) : callLive(code, name, arguments);
+    auto result = live ? callLive(openSession(), name, arguments) : session.call(name, arguments);
     if (save && (!session.draft || result.value("inspection").toBool()))
         fail("An inspection has no edits to save.");
-    if (editing && code.isEmpty() && session.draft && !result.value("inspection").toBool()) {
+    if (editing && !live && session.draft && !result.value("inspection").toBool()) {
         auto token = reviewToken(digest, *session.draft);
         if (save) {
             if (options.value("--approve") != token)
@@ -484,7 +488,7 @@ Object run(QStringList args) {
         writeNew(png, image);
         result["png"] = png;
     }
-    if (code.isEmpty())
+    if (!live)
         removeSessionFields(result);
     return result;
 }
